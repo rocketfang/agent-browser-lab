@@ -11,3 +11,9 @@ The MIT license in this repository applies to the original lab code, synthetic e
 | [Rattle](https://github.com/anthropics/rattle/blob/main/LICENSE) | Apache-2.0 | Feasibility study and original test vectors only. |
 
 Runtime dependencies include [Pillow](https://github.com/python-pillow/Pillow/blob/main/LICENSE), [websockets](https://github.com/python-websockets/websockets/blob/main/LICENSE) and, for the C++ experiment, [json-c](https://github.com/json-c/json-c/blob/master/COPYING). Their licenses apply independently. No compiler or engine performance is inferred from its license or implementation language.
+
+## Agent loop study
+
+[Bloodwright 0.1.1](https://www.npmjs.com/package/bloodwright/v/0.1.1) and [Playwright Core 1.66.1](https://www.npmjs.com/package/playwright-core/v/1.66.1) are external Apache-2.0 dependencies used only by the optional experiment. The upstream [license](https://github.com/Thimorrow/bloodwright/blob/main/LICENSE) and [notices](https://github.com/Thimorrow/bloodwright/blob/main/NOTICE) accompany the package. No native driver or browser is vendored.
+
+The [runner samples](benchmarks/agent-loop/runner-samples.json) are selected numeric measurements from [Thimorrow's published data](https://github.com/Thimorrow/bloodwright/blob/5a7401996aa0c129503b4e8a4cb1b6b0fb045f65/evidence/runner.json). We paired the rows and retained only the run index, order, durations and peak process-tree memory. This is a reanalysis of external measurements. The linked project retains its own terms.

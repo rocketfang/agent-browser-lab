@@ -104,6 +104,12 @@ The unit suite includes deliberate mismatches and missing-browser cases. The liv
 | [evidence/keyboard](evidence/keyboard) | Three recorded repetitions on Chromium and Blood |
 | [experiments/rattle](experiments/rattle) | Feasibility and acceptance cases. No runtime score |
 
+## Bloodwright comparison
+
+[Agent loop experiment](benchmarks/agent-loop/README.md) compares Playwright Core and Bloodwright on one Chromium build. It separates the cost of driving a browser from the cost of sending an agent a full observation after each step. Cases include a stale button, false success, a double write and a failure after a confirmed save. The isolated experiment leaves the original browser and image comparator pins unchanged.
+
+Run `make agent-checks` for the offline checks and a paired reanalysis of the published benchmark. The experiment directory contains separate setup and replay instructions for live runs.
+
 ## Release criteria
 
 Run the same representative application workflows on the developer machine and CI. Include keyboard input, moving lists, media, mobile layouts, slow data, errors and rejected actions. Require zero unintended writes and complete agreement on every mandatory assertion. Measure median and tail latency including retries, plus startup as a separate result. Claim 10× only for explicitly named workflows meeting a 90% reduction against an optimized reference. Different rendering engines can have conflicting behaviors, so define a reference per test.

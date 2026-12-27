@@ -10,3 +10,8 @@ verify:
 	$(PYTHON) -B -m benchmarks.checkout.measure evidence/checkout --score-only
 demo:
 	$(PYTHON) -B -m agent_browser --engines native,blood --matcher playwright
+
+.PHONY: agent-checks
+agent-checks:
+	node --test benchmarks/agent-loop/protocol.test.mjs
+	node benchmarks/agent-loop/verify.mjs

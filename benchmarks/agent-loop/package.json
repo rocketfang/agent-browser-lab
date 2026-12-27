@@ -1,0 +1,16 @@
+{
+  "name": "agent-browser-lab-loop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=25.9.0" },
+  "scripts": {
+    "test": "node --test *.test.mjs",
+    "bench": "node compare.mjs",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "bloodwright": "0.1.1",
+    "playwright-core": "1.66.1"
+  }
+}

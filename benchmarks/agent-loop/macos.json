@@ -1,0 +1,1759 @@
+{
+  "version": 1,
+  "started": "2026-12-27T17:42:59.748Z",
+  "blocks": 4,
+  "node": "v26.15.0",
+  "platform": "darwin-arm64",
+  "browserVersion": "Google Chrome for Testing 161.0.8219.4",
+  "chromiumSha256": "b2385885acf7cf1ce8623b8e47eb8512b148a5ba48faa821f2da0bbaad70fb3b",
+  "driverSha256": "8cfc8e82b28a99d96ca66e09a5bd033428c6cee592edb105397fa087a5e0705b",
+  "playwright": "1.66.1",
+  "bloodwright": "0.1.1",
+  "launches": [
+    {
+      "block": 0,
+      "label": "playwright",
+      "firstSaveMs": 383.763
+    },
+    {
+      "block": 0,
+      "label": "bloodwright",
+      "firstSaveMs": 789.441
+    },
+    {
+      "block": 1,
+      "label": "bloodwright",
+      "firstSaveMs": 300.512
+    },
+    {
+      "block": 1,
+      "label": "playwright",
+      "firstSaveMs": 274.97
+    },
+    {
+      "block": 2,
+      "label": "playwright",
+      "firstSaveMs": 283.798
+    },
+    {
+      "block": 2,
+      "label": "bloodwright",
+      "firstSaveMs": 314.808
+    },
+    {
+      "block": 3,
+      "label": "bloodwright",
+      "firstSaveMs": 311.919
+    },
+    {
+      "block": 3,
+      "label": "playwright",
+      "firstSaveMs": 258.927
+    }
+  ],
+  "rows": [
+    {
+      "block": 0,
+      "visit": 0,
+      "arm": "playwright",
+      "openMs": 65.387,
+      "actionMs": 100.999,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 1,
+      "arm": "playwright",
+      "openMs": 66.187,
+      "actionMs": 100.479,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 2,
+      "arm": "playwright",
+      "openMs": 58.505,
+      "actionMs": 91.271,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 3,
+      "arm": "playwright",
+      "openMs": 57.703,
+      "actionMs": 92.2,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 4,
+      "arm": "playwright",
+      "openMs": 61.886,
+      "actionMs": 88.159,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 0,
+      "arm": "step-full",
+      "openMs": 52.741,
+      "actionMs": 80.908,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5256,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 0,
+      "arm": "step-delta",
+      "openMs": 47.974,
+      "actionMs": 84.24,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 706,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 0,
+      "arm": "batch-delta",
+      "openMs": 49.752,
+      "actionMs": 82.875,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 239,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 0,
+      "arm": "batch-none",
+      "openMs": 49.399,
+      "actionMs": 82.281,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 1,
+      "arm": "step-delta",
+      "openMs": 50.503,
+      "actionMs": 83.466,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 1,
+      "arm": "batch-delta",
+      "openMs": 49.96,
+      "actionMs": 82.662,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 1,
+      "arm": "batch-none",
+      "openMs": 55.372,
+      "actionMs": 76.49,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 1,
+      "arm": "step-full",
+      "openMs": 56.089,
+      "actionMs": 77.935,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 2,
+      "arm": "batch-delta",
+      "openMs": 51.566,
+      "actionMs": 80.793,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 2,
+      "arm": "batch-none",
+      "openMs": 52.455,
+      "actionMs": 79.357,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 2,
+      "arm": "step-full",
+      "openMs": 52.845,
+      "actionMs": 81.484,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 2,
+      "arm": "step-delta",
+      "openMs": 48.99,
+      "actionMs": 83.539,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 3,
+      "arm": "batch-none",
+      "openMs": 50.436,
+      "actionMs": 81.289,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 3,
+      "arm": "step-full",
+      "openMs": 49.558,
+      "actionMs": 84.039,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 3,
+      "arm": "step-delta",
+      "openMs": 49.458,
+      "actionMs": 83.271,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 3,
+      "arm": "batch-delta",
+      "openMs": 49.903,
+      "actionMs": 82.881,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 4,
+      "arm": "step-full",
+      "openMs": 49.701,
+      "actionMs": 83.052,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 4,
+      "arm": "step-delta",
+      "openMs": 50.456,
+      "actionMs": 81.91,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 4,
+      "arm": "batch-delta",
+      "openMs": 50.129,
+      "actionMs": 82.606,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 0,
+      "visit": 4,
+      "arm": "batch-none",
+      "openMs": 50.156,
+      "actionMs": 81.755,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 0,
+      "arm": "step-delta",
+      "openMs": 46.556,
+      "actionMs": 70.281,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 707,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 0,
+      "arm": "batch-delta",
+      "openMs": 50.18,
+      "actionMs": 83.074,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 239,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 0,
+      "arm": "batch-none",
+      "openMs": 46.59,
+      "actionMs": 84.921,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 0,
+      "arm": "step-full",
+      "openMs": 49.327,
+      "actionMs": 67.777,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 1,
+      "arm": "batch-delta",
+      "openMs": 51.362,
+      "actionMs": 82.223,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 1,
+      "arm": "batch-none",
+      "openMs": 55.632,
+      "actionMs": 75.575,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 1,
+      "arm": "step-full",
+      "openMs": 51.071,
+      "actionMs": 82.763,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 1,
+      "arm": "step-delta",
+      "openMs": 52.545,
+      "actionMs": 79.928,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 2,
+      "arm": "batch-none",
+      "openMs": 54.53,
+      "actionMs": 77.34,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 2,
+      "arm": "step-full",
+      "openMs": 55.018,
+      "actionMs": 79.81,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 2,
+      "arm": "step-delta",
+      "openMs": 53.913,
+      "actionMs": 77.761,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 2,
+      "arm": "batch-delta",
+      "openMs": 57.47,
+      "actionMs": 75.322,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 3,
+      "arm": "step-full",
+      "openMs": 57.977,
+      "actionMs": 73.695,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 3,
+      "arm": "step-delta",
+      "openMs": 53.845,
+      "actionMs": 78.454,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 3,
+      "arm": "batch-delta",
+      "openMs": 53.003,
+      "actionMs": 80.485,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 3,
+      "arm": "batch-none",
+      "openMs": 56.981,
+      "actionMs": 73.252,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 4,
+      "arm": "step-delta",
+      "openMs": 52.91,
+      "actionMs": 81.869,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 4,
+      "arm": "batch-delta",
+      "openMs": 56.563,
+      "actionMs": 76.001,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 4,
+      "arm": "batch-none",
+      "openMs": 51.612,
+      "actionMs": 80.106,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 4,
+      "arm": "step-full",
+      "openMs": 54.851,
+      "actionMs": 79.472,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 0,
+      "arm": "playwright",
+      "openMs": 53.156,
+      "actionMs": 96.762,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 1,
+      "arm": "playwright",
+      "openMs": 54.359,
+      "actionMs": 94.669,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 2,
+      "arm": "playwright",
+      "openMs": 58.011,
+      "actionMs": 92.73,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 3,
+      "arm": "playwright",
+      "openMs": 61.197,
+      "actionMs": 88.709,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 1,
+      "visit": 4,
+      "arm": "playwright",
+      "openMs": 58.868,
+      "actionMs": 90.495,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 0,
+      "arm": "playwright",
+      "openMs": 57.352,
+      "actionMs": 93.164,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 1,
+      "arm": "playwright",
+      "openMs": 59.281,
+      "actionMs": 90.598,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 2,
+      "arm": "playwright",
+      "openMs": 60.741,
+      "actionMs": 89.242,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 3,
+      "arm": "playwright",
+      "openMs": 56.779,
+      "actionMs": 92.594,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 4,
+      "arm": "playwright",
+      "openMs": 57.275,
+      "actionMs": 93.268,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 0,
+      "arm": "batch-delta",
+      "openMs": 55.057,
+      "actionMs": 78.737,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 239,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 0,
+      "arm": "batch-none",
+      "openMs": 57.431,
+      "actionMs": 74.818,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 0,
+      "arm": "step-full",
+      "openMs": 59.664,
+      "actionMs": 74.205,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5256,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 0,
+      "arm": "step-delta",
+      "openMs": 54.265,
+      "actionMs": 78.03,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 1,
+      "arm": "batch-none",
+      "openMs": 52.639,
+      "actionMs": 79.731,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 1,
+      "arm": "step-full",
+      "openMs": 59.274,
+      "actionMs": 73.713,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 1,
+      "arm": "step-delta",
+      "openMs": 52.394,
+      "actionMs": 80.981,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 1,
+      "arm": "batch-delta",
+      "openMs": 55.059,
+      "actionMs": 77.269,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 2,
+      "arm": "step-full",
+      "openMs": 53.772,
+      "actionMs": 78.345,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 2,
+      "arm": "step-delta",
+      "openMs": 53.523,
+      "actionMs": 79.271,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 2,
+      "arm": "batch-delta",
+      "openMs": 52.18,
+      "actionMs": 80.492,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 2,
+      "arm": "batch-none",
+      "openMs": 55.794,
+      "actionMs": 75.471,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 3,
+      "arm": "step-delta",
+      "openMs": 66.06,
+      "actionMs": 68.223,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 3,
+      "arm": "batch-delta",
+      "openMs": 53.961,
+      "actionMs": 78.546,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 3,
+      "arm": "batch-none",
+      "openMs": 52.607,
+      "actionMs": 78.185,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 3,
+      "arm": "step-full",
+      "openMs": 55.003,
+      "actionMs": 80.277,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 4,
+      "arm": "batch-delta",
+      "openMs": 57.774,
+      "actionMs": 73.181,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 4,
+      "arm": "batch-none",
+      "openMs": 54.96,
+      "actionMs": 77.843,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 4,
+      "arm": "step-full",
+      "openMs": 58.574,
+      "actionMs": 74.839,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 2,
+      "visit": 4,
+      "arm": "step-delta",
+      "openMs": 56.658,
+      "actionMs": 76.435,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 0,
+      "arm": "batch-none",
+      "openMs": 50.118,
+      "actionMs": 83.727,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 0,
+      "arm": "step-full",
+      "openMs": 53.557,
+      "actionMs": 80.689,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5256,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 0,
+      "arm": "step-delta",
+      "openMs": 53.583,
+      "actionMs": 78.536,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 706,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 0,
+      "arm": "batch-delta",
+      "openMs": 52.726,
+      "actionMs": 80.11,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 1,
+      "arm": "step-full",
+      "openMs": 54.251,
+      "actionMs": 77.644,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 1,
+      "arm": "step-delta",
+      "openMs": 59.196,
+      "actionMs": 73.511,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 1,
+      "arm": "batch-delta",
+      "openMs": 53.332,
+      "actionMs": 79.685,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 1,
+      "arm": "batch-none",
+      "openMs": 57.503,
+      "actionMs": 73.523,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 2,
+      "arm": "step-delta",
+      "openMs": 52.701,
+      "actionMs": 81.577,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 2,
+      "arm": "batch-delta",
+      "openMs": 53.323,
+      "actionMs": 78.09,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 2,
+      "arm": "batch-none",
+      "openMs": 49.64,
+      "actionMs": 83.089,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 2,
+      "arm": "step-full",
+      "openMs": 53.547,
+      "actionMs": 80.644,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 3,
+      "arm": "batch-delta",
+      "openMs": 53.738,
+      "actionMs": 77.946,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 3,
+      "arm": "batch-none",
+      "openMs": 56.097,
+      "actionMs": 76.458,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 3,
+      "arm": "step-full",
+      "openMs": 61.301,
+      "actionMs": 72.443,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 3,
+      "arm": "step-delta",
+      "openMs": 53.872,
+      "actionMs": 78.793,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 4,
+      "arm": "batch-none",
+      "openMs": 56.99,
+      "actionMs": 74.682,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 4,
+      "arm": "step-full",
+      "openMs": 56.399,
+      "actionMs": 76.396,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 5340,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 4,
+      "arm": "step-delta",
+      "openMs": 53.178,
+      "actionMs": 80.572,
+      "completed": 4,
+      "ok": true,
+      "calls": 4,
+      "bytes": 710,
+      "deltas": 4,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 4,
+      "arm": "batch-delta",
+      "openMs": 52.628,
+      "actionMs": 80.263,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 241,
+      "deltas": 1,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 0,
+      "arm": "playwright",
+      "openMs": 60.861,
+      "actionMs": 90.05,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 1,
+      "arm": "playwright",
+      "openMs": 59.346,
+      "actionMs": 89.926,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 2,
+      "arm": "playwright",
+      "openMs": 61.661,
+      "actionMs": 88.998,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 3,
+      "arm": "playwright",
+      "openMs": 62.433,
+      "actionMs": 86.809,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "block": 3,
+      "visit": 4,
+      "arm": "playwright",
+      "openMs": 58.035,
+      "actionMs": 92.654,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    }
+  ],
+  "probes": [
+    {
+      "fault": "wrong",
+      "arm": "playwright",
+      "openMs": 60.775,
+      "actionMs": 89.033,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "Other site"
+      ],
+      "reads": 1
+    },
+    {
+      "fault": "duplicate",
+      "arm": "playwright",
+      "openMs": 73.236,
+      "actionMs": 93.36,
+      "completed": 4,
+      "ok": true,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend",
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "fault": "partial",
+      "arm": "playwright",
+      "openMs": 63.655,
+      "actionMs": 3587.963,
+      "completed": 4,
+      "ok": false,
+      "calls": null,
+      "bytes": null,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "fault": "wrong",
+      "arm": "batch-none",
+      "openMs": 51.565,
+      "actionMs": 82.279,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "Other site"
+      ],
+      "reads": 1
+    },
+    {
+      "fault": "duplicate",
+      "arm": "batch-none",
+      "openMs": 53.254,
+      "actionMs": 79.645,
+      "completed": 4,
+      "ok": true,
+      "calls": 1,
+      "bytes": 77,
+      "deltas": 0,
+      "writes": [
+        "River Bend",
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "fault": "partial",
+      "arm": "batch-none",
+      "openMs": 50.732,
+      "actionMs": 3083.448,
+      "completed": 4,
+      "ok": false,
+      "calls": 1,
+      "bytes": 65,
+      "deltas": 0,
+      "writes": [
+        "River Bend"
+      ],
+      "reads": 1
+    },
+    {
+      "arm": "bloodwright",
+      "fault": "stale",
+      "moved": true,
+      "replaced": true,
+      "ok": false,
+      "completed": 0,
+      "writes": []
+    }
+  ]
+}
