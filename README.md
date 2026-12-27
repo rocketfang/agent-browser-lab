@@ -38,6 +38,22 @@ agent-browser-lab --engines native,blood --matcher playwright
 
 For just the direct drivers, install with `python -m pip install .` and use `agent-browser-lab --engines chromium,blood`. This defaults to exact screenshot matching. Expect a nonzero result when any pixel differs. For Linux x64, a pinned Blood Browser download with checksum is shown in [the CI workflow](.github/workflows/test.yml). See [Servo setup](benchmarks/servo/README.md) for the Rust build.
 
+### Apple Silicon smoke test
+
+Use Python 3.11 or later and Node 20 or later. From the repository root, install the pinned drivers and the matching Chromium headless shell. The last command tests a real save through direct Chromium and Playwright and requires an exact screenshot match.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[reference]'
+npm ci --ignore-scripts --no-audit --no-fund
+PLAYWRIGHT_SKIP_BROWSER_GC=1 ./node_modules/.bin/playwright install --only-shell chromium
+export CHROMIUM_BIN="$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+LAB_ENGINES=chromium,playwright make e2e
+```
+
+To include Blood, set `BLOOD_BIN` to the verified macOS arm64 executable from [Blood 0.1.3](https://github.com/context-dot-dev/blood-browser/releases/tag/v0.1.3) and run `LAB_ENGINES=chromium,playwright,blood make e2e`. The demo uses Arial when Liberation Sans is unavailable so both Chromium paths use the same fallback on macOS. The published timings and captures are from Linux. The CPU-pinned benchmark scripts require Linux.
+
 ### One interface
 
 | Engine option | Implementation |
