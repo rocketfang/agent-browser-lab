@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-browser-lab"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Local browser parity tests for agent workflows"
+dependencies = ["websockets>=15,<17", "Pillow>=11,<14"]
+license = "MIT"
+
+[project.scripts]
+agent-browser-lab = "agent_browser.__main__:main"
+
+[project.optional-dependencies]
+reference = ["playwright==1.62.0"]
+
+[tool.setuptools]
+packages = ["agent_browser"]
+
+[tool.setuptools.package-data]
+agent_browser = ["example.html", "match.cjs"]

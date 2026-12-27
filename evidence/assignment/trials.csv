@@ -1,0 +1,289 @@
+block,engine,driver,task,job,site,total_ms,load_read_check_ms,action_ms,image_ms,result,clicks
+0,blood,direct,act,4,North Ridge,4.766317,2.783699,1.982328,0,Assigned to North Ridge,2
+0,blood,direct,png,5,Oak Grove,8.23914,2.148535,1.905473,4.185132,Assigned to Oak Grove,2
+0,blood,direct,act,6,River Bend,5.0505,2.883267,2.166872,0,Assigned to River Bend,2
+0,blood,direct,read,7,North Ridge,1.830372,1.82954,0.000481,0,Choose a site,0
+0,blood,direct,read,8,North Ridge,1.683142,1.682491,0.000461,0,Choose a site,0
+0,blood,direct,read,9,Oak Grove,1.638175,1.637524,0.000461,0,Choose a site,0
+0,blood,direct,read,10,Oak Grove,1.611336,1.610635,0.000521,0,Choose a site,0
+0,blood,direct,act,11,River Bend,3.47042,1.673748,1.796071,0,Assigned to River Bend,2
+0,blood,direct,act,12,Oak Grove,3.488667,1.740037,1.748189,0,Assigned to Oak Grove,2
+0,blood,direct,act,13,Oak Grove,3.532672,1.71523,1.817102,0,Assigned to Oak Grove,2
+0,blood,direct,png,14,North Ridge,8.379088,2.171739,1.853696,4.353653,Assigned to North Ridge,2
+0,blood,direct,png,15,River Bend,8.161636,2.558464,1.960796,3.642376,Assigned to River Bend,2
+0,blood,direct,png,16,River Bend,8.006163,2.513757,1.967195,3.525211,Assigned to River Bend,2
+0,blood,direct,read,17,River Bend,2.931999,2.930637,0.001082,0,Choose a site,0
+0,blood,direct,png,18,North Ridge,7.200206,1.699727,1.897902,3.602577,Assigned to North Ridge,2
+0,blood,direct,read,19,River Bend,2.681818,2.680546,0.000971,0,Choose a site,0
+0,blood,direct,png,20,Oak Grove,7.5462,1.879445,1.798934,3.867821,Assigned to Oak Grove,2
+0,blood,direct,act,21,North Ridge,4.639187,2.594217,2.044439,0,Assigned to North Ridge,2
+0,chromium,playwright,act,4,North Ridge,204.634489,72.755887,131.877971,0,Assigned to North Ridge,2
+0,chromium,playwright,png,5,Oak Grove,247.750913,74.790864,124.898429,48.06162,Assigned to Oak Grove,2
+0,chromium,playwright,act,6,River Bend,182.381655,75.235596,107.145398,0,Assigned to River Bend,2
+0,chromium,playwright,read,7,North Ridge,78.617787,78.615754,0.001612,0,Choose a site,0
+0,chromium,playwright,read,8,North Ridge,98.484753,98.48288,0.001472,0,Choose a site,0
+0,chromium,playwright,read,9,Oak Grove,86.635816,86.634274,0.001111,0,Choose a site,0
+0,chromium,playwright,read,10,Oak Grove,84.005673,84.004241,0.000951,0,Choose a site,0
+0,chromium,playwright,act,11,River Bend,235.824745,98.962403,136.861611,0,Assigned to River Bend,2
+0,chromium,playwright,act,12,Oak Grove,197.74126,80.222495,117.518154,0,Assigned to Oak Grove,2
+0,chromium,playwright,act,13,Oak Grove,230.964666,98.934718,132.029137,0,Assigned to Oak Grove,2
+0,chromium,playwright,png,14,North Ridge,228.388518,65.793419,119.043078,43.552021,Assigned to North Ridge,2
+0,chromium,playwright,png,15,River Bend,353.909918,95.941279,199.031952,58.936687,Assigned to River Bend,2
+0,chromium,playwright,png,16,River Bend,239.981054,83.958295,117.553151,38.469608,Assigned to River Bend,2
+0,chromium,playwright,read,17,River Bend,71.655076,71.653313,0.001142,0,Choose a site,0
+0,chromium,playwright,png,18,North Ridge,214.462158,82.069925,85.498686,46.893547,Assigned to North Ridge,2
+0,chromium,playwright,read,19,River Bend,66.868766,66.867134,0.001232,0,Choose a site,0
+0,chromium,playwright,png,20,Oak Grove,223.143695,72.078495,106.899061,44.166139,Assigned to Oak Grove,2
+0,chromium,playwright,act,21,North Ridge,183.599254,77.095597,106.503076,0,Assigned to North Ridge,2
+0,chromium,direct,act,4,North Ridge,120.635096,75.468968,45.165377,0,Assigned to North Ridge,2
+0,chromium,direct,png,5,Oak Grove,239.018316,132.555709,50.054829,56.407778,Assigned to Oak Grove,2
+0,chromium,direct,act,6,River Bend,110.287946,76.443688,33.843577,0,Assigned to River Bend,2
+0,chromium,direct,read,7,North Ridge,50.301516,50.300164,0.000901,0,Choose a site,0
+0,chromium,direct,read,8,North Ridge,64.947945,64.946843,0.000852,0,Choose a site,0
+0,chromium,direct,read,9,Oak Grove,64.025759,64.023686,0.001452,0,Choose a site,0
+0,chromium,direct,read,10,Oak Grove,60.353636,60.352004,0.001222,0,Choose a site,0
+0,chromium,direct,act,11,River Bend,95.748441,56.997885,38.749865,0,Assigned to River Bend,2
+0,chromium,direct,act,12,Oak Grove,184.183702,63.161361,121.02169,0,Assigned to Oak Grove,2
+0,chromium,direct,act,13,Oak Grove,114.135068,83.153388,30.980738,0,Assigned to Oak Grove,2
+0,chromium,direct,png,14,North Ridge,142.789602,72.175936,29.324956,41.28871,Assigned to North Ridge,2
+0,chromium,direct,png,15,River Bend,138.379958,62.922867,34.927965,40.529126,Assigned to River Bend,2
+0,chromium,direct,png,16,River Bend,125.799978,57.541444,29.526245,38.732289,Assigned to River Bend,2
+0,chromium,direct,read,17,River Bend,58.005364,58.003681,0.001282,0,Choose a site,0
+0,chromium,direct,png,18,North Ridge,133.207835,58.804622,40.482522,33.920691,Assigned to North Ridge,2
+0,chromium,direct,read,19,River Bend,65.340504,65.339252,0.000852,0,Choose a site,0
+0,chromium,direct,png,20,Oak Grove,144.361604,66.163166,35.597316,42.601122,Assigned to Oak Grove,2
+0,chromium,direct,act,21,North Ridge,100.766013,72.956061,27.809301,0,Assigned to North Ridge,2
+0,blood,playwright,act,4,North Ridge,92.936228,10.240532,82.694905,0,Assigned to North Ridge,2
+0,blood,playwright,png,5,Oak Grove,109.702265,7.614316,83.234707,18.853242,Assigned to Oak Grove,2
+0,blood,playwright,act,6,River Bend,92.64791,10.924999,81.72219,0,Assigned to River Bend,2
+0,blood,playwright,read,7,North Ridge,7.319567,7.318736,0.000551,0,Choose a site,0
+0,blood,playwright,read,8,North Ridge,6.829778,6.828776,0.000701,0,Choose a site,0
+0,blood,playwright,read,9,Oak Grove,7.168212,7.16702,0.000891,0,Choose a site,0
+0,blood,playwright,read,10,Oak Grove,7.16015,7.159148,0.000701,0,Choose a site,0
+0,blood,playwright,act,11,River Bend,91.418411,7.779501,83.638419,0,Assigned to River Bend,2
+0,blood,playwright,act,12,Oak Grove,90.826709,7.881873,82.944356,0,Assigned to Oak Grove,2
+0,blood,playwright,act,13,Oak Grove,124.98116,7.162295,117.818254,0,Assigned to Oak Grove,2
+0,blood,playwright,png,14,North Ridge,107.891266,7.502051,84.084259,16.304956,Assigned to North Ridge,2
+0,blood,playwright,png,15,River Bend,108.226655,7.278158,89.612603,11.335894,Assigned to River Bend,2
+0,blood,playwright,png,16,River Bend,112.845757,11.417215,86.290632,15.13791,Assigned to River Bend,2
+0,blood,playwright,read,17,River Bend,12.582138,12.580646,0.000962,0,Choose a site,0
+0,blood,playwright,png,18,North Ridge,107.550829,6.942398,83.612152,16.996279,Assigned to North Ridge,2
+0,blood,playwright,read,19,River Bend,7.037309,7.036298,0.000721,0,Choose a site,0
+0,blood,playwright,png,20,Oak Grove,107.20471,7.297767,84.013724,15.893219,Assigned to Oak Grove,2
+0,blood,playwright,act,21,North Ridge,92.20837,11.772264,80.435595,0,Assigned to North Ridge,2
+1,chromium,playwright,read,1004,North Ridge,82.517508,82.515966,0.001121,0,Choose a site,0
+1,chromium,playwright,png,1005,River Bend,211.165218,66.884992,87.196665,57.083561,Assigned to River Bend,2
+1,chromium,playwright,act,1006,Oak Grove,184.269563,67.748744,116.520108,0,Assigned to Oak Grove,2
+1,chromium,playwright,png,1007,Oak Grove,220.913407,65.023762,118.249006,37.640639,Assigned to Oak Grove,2
+1,chromium,playwright,read,1008,River Bend,80.673736,80.672033,0.001132,0,Choose a site,0
+1,chromium,playwright,png,1009,North Ridge,259.856615,74.627148,131.505783,53.723684,Assigned to North Ridge,2
+1,chromium,playwright,act,1010,River Bend,187.791089,78.531415,109.258823,0,Assigned to River Bend,2
+1,chromium,playwright,png,1011,River Bend,240.104072,91.22745,107.085458,41.791164,Assigned to River Bend,2
+1,chromium,playwright,act,1012,North Ridge,222.607587,103.523484,119.083272,0,Assigned to North Ridge,2
+1,chromium,playwright,read,1013,Oak Grove,82.76398,82.762268,0.001332,0,Choose a site,0
+1,chromium,playwright,png,1014,Oak Grove,227.054166,77.736702,99.330239,49.987225,Assigned to Oak Grove,2
+1,chromium,playwright,act,1015,North Ridge,182.325929,74.174495,108.150953,0,Assigned to North Ridge,2
+1,chromium,playwright,read,1016,North Ridge,68.323381,68.321679,0.001201,0,Choose a site,0
+1,chromium,playwright,read,1017,Oak Grove,87.997395,87.995792,0.001242,0,Choose a site,0
+1,chromium,playwright,act,1018,Oak Grove,188.416517,100.274888,88.141029,0,Assigned to Oak Grove,2
+1,chromium,playwright,read,1019,River Bend,71.698661,71.696949,0.001322,0,Choose a site,0
+1,chromium,playwright,act,1020,River Bend,196.470213,63.143125,133.326587,0,Assigned to River Bend,2
+1,chromium,playwright,png,1021,North Ridge,259.589812,80.887549,135.804929,42.897334,Assigned to North Ridge,2
+1,chromium,direct,read,1004,North Ridge,62.704182,62.70279,0.001102,0,Choose a site,0
+1,chromium,direct,png,1005,River Bend,162.880815,64.048943,46.516172,52.3157,Assigned to River Bend,2
+1,chromium,direct,act,1006,Oak Grove,79.004729,45.155179,33.848678,0,Assigned to Oak Grove,2
+1,chromium,direct,png,1007,Oak Grove,121.207034,42.887525,39.016347,39.303162,Assigned to Oak Grove,2
+1,chromium,direct,read,1008,River Bend,48.784306,48.783204,0.000691,0,Choose a site,0
+1,chromium,direct,png,1009,North Ridge,111.08612,53.104112,18.222246,39.759762,Assigned to North Ridge,2
+1,chromium,direct,act,1010,River Bend,85.728766,46.530074,39.198121,0,Assigned to River Bend,2
+1,chromium,direct,png,1011,River Bend,122.295223,59.102134,24.217333,38.975756,Assigned to River Bend,2
+1,chromium,direct,act,1012,North Ridge,88.051456,49.231862,38.819004,0,Assigned to North Ridge,2
+1,chromium,direct,read,1013,Oak Grove,50.359129,50.357677,0.000931,0,Choose a site,0
+1,chromium,direct,png,1014,Oak Grove,121.10641,55.752306,26.024931,39.329173,Assigned to Oak Grove,2
+1,chromium,direct,act,1015,North Ridge,102.491655,74.875226,27.615808,0,Assigned to North Ridge,2
+1,chromium,direct,read,1016,North Ridge,54.283747,54.282045,0.001292,0,Choose a site,0
+1,chromium,direct,read,1017,Oak Grove,52.38348,52.382058,0.001021,0,Choose a site,0
+1,chromium,direct,act,1018,Oak Grove,77.205723,49.386372,27.818319,0,Assigned to Oak Grove,2
+1,chromium,direct,read,1019,River Bend,50.784441,50.783109,0.000882,0,Choose a site,0
+1,chromium,direct,act,1020,River Bend,80.016144,48.30924,31.706313,0,Assigned to River Bend,2
+1,chromium,direct,png,1021,North Ridge,124.242149,46.606748,37.642171,39.99323,Assigned to North Ridge,2
+1,blood,playwright,read,1004,North Ridge,7.513987,7.512895,0.000681,0,Choose a site,0
+1,blood,playwright,png,1005,River Bend,90.302536,5.016872,67.714317,17.571347,Assigned to River Bend,2
+1,blood,playwright,act,1006,Oak Grove,87.141672,7.110997,80.029894,0,Assigned to Oak Grove,2
+1,blood,playwright,png,1007,Oak Grove,92.015492,9.327625,66.317857,16.37001,Assigned to Oak Grove,2
+1,blood,playwright,read,1008,River Bend,6.619205,6.618244,0.000701,0,Choose a site,0
+1,blood,playwright,png,1009,North Ridge,106.610993,5.807168,84.712819,16.091006,Assigned to North Ridge,2
+1,blood,playwright,act,1010,River Bend,96.818317,7.009276,89.808219,0,Assigned to River Bend,2
+1,blood,playwright,png,1011,River Bend,109.16678,8.847831,82.103955,18.214994,Assigned to River Bend,2
+1,blood,playwright,act,1012,North Ridge,91.824478,7.285828,84.537999,0,Assigned to North Ridge,2
+1,blood,playwright,read,1013,Oak Grove,7.007183,7.005781,0.000982,0,Choose a site,0
+1,blood,playwright,png,1014,Oak Grove,91.157314,6.995194,67.118258,17.043862,Assigned to Oak Grove,2
+1,blood,playwright,act,1015,North Ridge,91.981983,6.982737,84.998695,0,Assigned to North Ridge,2
+1,blood,playwright,read,1016,North Ridge,6.497365,6.496464,0.000761,0,Choose a site,0
+1,blood,playwright,read,1017,Oak Grove,7.422541,7.421439,0.000831,0,Choose a site,0
+1,blood,playwright,act,1018,Oak Grove,91.278006,7.170106,84.107088,0,Assigned to Oak Grove,2
+1,blood,playwright,read,1019,River Bend,6.250498,6.249196,0.000871,0,Choose a site,0
+1,blood,playwright,act,1020,River Bend,73.213856,5.991492,67.221814,0,Assigned to River Bend,2
+1,blood,playwright,png,1021,North Ridge,108.848014,8.376701,81.342167,19.129146,Assigned to North Ridge,2
+1,blood,direct,read,1004,North Ridge,2.444136,2.443255,0.000731,0,Choose a site,0
+1,blood,direct,png,1005,River Bend,7.359818,1.665527,1.84176,3.852531,Assigned to River Bend,2
+1,blood,direct,act,1006,Oak Grove,4.189262,2.280563,1.908148,0,Assigned to Oak Grove,2
+1,blood,direct,png,1007,Oak Grove,7.638824,1.816262,1.800198,4.022364,Assigned to Oak Grove,2
+1,blood,direct,read,1008,River Bend,2.379309,2.377997,0.001012,0,Choose a site,0
+1,blood,direct,png,1009,North Ridge,7.111218,1.722953,1.798676,3.589589,Assigned to North Ridge,2
+1,blood,direct,act,1010,River Bend,3.889887,2.118873,1.770744,0,Assigned to River Bend,2
+1,blood,direct,png,1011,River Bend,7.581178,1.959745,1.891574,3.729859,Assigned to River Bend,2
+1,blood,direct,act,1012,North Ridge,4.379405,2.379189,1.999645,0,Assigned to North Ridge,2
+1,blood,direct,read,1013,Oak Grove,1.743083,1.742151,0.000772,0,Choose a site,0
+1,blood,direct,png,1014,Oak Grove,7.299709,1.61349,1.742142,3.944077,Assigned to Oak Grove,2
+1,blood,direct,act,1015,North Ridge,4.764958,2.676952,2.087546,0,Assigned to North Ridge,2
+1,blood,direct,read,1016,North Ridge,2.158641,2.157609,0.000601,0,Choose a site,0
+1,blood,direct,read,1017,Oak Grove,1.729984,1.729393,0.00031,0,Choose a site,0
+1,blood,direct,act,1018,Oak Grove,3.972539,1.69461,2.277318,0,Assigned to Oak Grove,2
+1,blood,direct,read,1019,River Bend,2.390627,2.389575,0.000771,0,Choose a site,0
+1,blood,direct,act,1020,River Bend,3.844469,2.024281,1.819587,0,Assigned to River Bend,2
+1,blood,direct,png,1021,North Ridge,7.063198,1.562585,1.86857,3.632043,Assigned to North Ridge,2
+2,chromium,direct,act,2004,North Ridge,114.950458,77.449642,37.500085,0,Assigned to North Ridge,2
+2,chromium,direct,read,2005,River Bend,65.910096,65.909004,0.000691,0,Choose a site,0
+2,chromium,direct,act,2006,Oak Grove,125.726849,81.176276,44.549993,0,Assigned to Oak Grove,2
+2,chromium,direct,png,2007,North Ridge,171.878933,83.004165,40.811811,48.062957,Assigned to North Ridge,2
+2,chromium,direct,read,2008,North Ridge,68.848917,68.847535,0.000942,0,Choose a site,0
+2,chromium,direct,read,2009,North Ridge,66.043475,66.041642,0.001232,0,Choose a site,0
+2,chromium,direct,read,2010,Oak Grove,61.524783,61.523811,0.000461,0,Choose a site,0
+2,chromium,direct,act,2011,River Bend,100.566581,69.136427,31.429383,0,Assigned to River Bend,2
+2,chromium,direct,png,2012,Oak Grove,139.471264,56.926532,39.324909,43.219823,Assigned to Oak Grove,2
+2,chromium,direct,png,2013,River Bend,151.896388,58.554254,37.486213,55.855921,Assigned to River Bend,2
+2,chromium,direct,png,2014,North Ridge,130.091952,55.36496,29.668244,45.058748,Assigned to North Ridge,2
+2,chromium,direct,read,2015,Oak Grove,72.712426,72.711024,0.001152,0,Choose a site,0
+2,chromium,direct,png,2016,Oak Grove,130.363687,61.904613,34.533847,33.925227,Assigned to Oak Grove,2
+2,chromium,direct,act,2017,Oak Grove,99.866861,65.046853,34.819177,0,Assigned to Oak Grove,2
+2,chromium,direct,read,2018,River Bend,60.106472,60.10503,0.001061,0,Choose a site,0
+2,chromium,direct,png,2019,River Bend,130.078833,64.784072,26.170837,39.123924,Assigned to River Bend,2
+2,chromium,direct,act,2020,River Bend,87.54496,61.009086,26.535284,0,Assigned to River Bend,2
+2,chromium,direct,act,2021,North Ridge,85.957307,66.272094,19.684642,0,Assigned to North Ridge,2
+2,blood,playwright,act,2004,North Ridge,94.545254,10.524367,84.020136,0,Assigned to North Ridge,2
+2,blood,playwright,read,2005,River Bend,10.583018,10.581315,0.001232,0,Choose a site,0
+2,blood,playwright,act,2006,Oak Grove,97.105513,8.863446,88.241226,0,Assigned to Oak Grove,2
+2,blood,playwright,png,2007,North Ridge,160.944628,9.363359,139.318733,12.262536,Assigned to North Ridge,2
+2,blood,playwright,read,2008,North Ridge,11.319148,11.317636,0.000941,0,Choose a site,0
+2,blood,playwright,read,2009,North Ridge,9.044665,9.042812,0.001392,0,Choose a site,0
+2,blood,playwright,read,2010,Oak Grove,10.885965,10.884312,0.001042,0,Choose a site,0
+2,blood,playwright,act,2011,River Bend,92.298545,11.384855,80.912839,0,Assigned to River Bend,2
+2,blood,playwright,png,2012,Oak Grove,109.160742,8.554636,85.264153,15.341953,Assigned to Oak Grove,2
+2,blood,playwright,png,2013,River Bend,113.043672,7.986811,85.282425,19.774436,Assigned to River Bend,2
+2,blood,playwright,png,2014,North Ridge,109.596654,9.917833,84.514653,15.164168,Assigned to North Ridge,2
+2,blood,playwright,read,2015,Oak Grove,10.373432,10.371559,0.001312,0,Choose a site,0
+2,blood,playwright,png,2016,Oak Grove,114.176287,10.821709,82.539824,20.814754,Assigned to Oak Grove,2
+2,blood,playwright,act,2017,Oak Grove,91.859933,9.627511,82.231761,0,Assigned to Oak Grove,2
+2,blood,playwright,read,2018,River Bend,7.869226,7.868025,0.000751,0,Choose a site,0
+2,blood,playwright,png,2019,River Bend,107.278065,6.598356,84.749,15.930709,Assigned to River Bend,2
+2,blood,playwright,act,2020,River Bend,94.883411,17.750274,77.132476,0,Assigned to River Bend,2
+2,blood,playwright,act,2021,North Ridge,94.558067,10.378519,84.178807,0,Assigned to North Ridge,2
+2,blood,direct,act,2004,North Ridge,4.390902,2.505347,1.885074,0,Assigned to North Ridge,2
+2,blood,direct,read,2005,River Bend,1.918284,1.917713,0.00041,0,Choose a site,0
+2,blood,direct,act,2006,Oak Grove,3.635458,1.63374,2.001437,0,Assigned to Oak Grove,2
+2,blood,direct,png,2007,North Ridge,7.528179,1.696924,2.085263,3.745992,Assigned to North Ridge,2
+2,blood,direct,read,2008,North Ridge,2.242856,2.242115,0.000581,0,Choose a site,0
+2,blood,direct,read,2009,North Ridge,1.755872,1.755071,0.000641,0,Choose a site,0
+2,blood,direct,read,2010,Oak Grove,1.604386,1.603886,0.00032,0,Choose a site,0
+2,blood,direct,act,2011,River Bend,3.346449,1.537427,1.808741,0,Assigned to River Bend,2
+2,blood,direct,png,2012,Oak Grove,7.404486,1.660931,1.942019,3.801536,Assigned to Oak Grove,2
+2,blood,direct,png,2013,River Bend,8.172386,2.472878,1.955129,3.744379,Assigned to River Bend,2
+2,blood,direct,png,2014,North Ridge,8.798549,2.423204,2.494411,3.880934,Assigned to North Ridge,2
+2,blood,direct,read,2015,Oak Grove,1.913727,1.912866,0.00063,0,Choose a site,0
+2,blood,direct,png,2016,Oak Grove,7.021835,1.672378,1.803352,3.546105,Assigned to Oak Grove,2
+2,blood,direct,act,2017,Oak Grove,3.789257,1.970982,1.817965,0,Assigned to Oak Grove,2
+2,blood,direct,read,2018,River Bend,1.578959,1.578458,0.000331,0,Choose a site,0
+2,blood,direct,png,2019,River Bend,7.153562,1.445941,1.800248,3.907373,Assigned to River Bend,2
+2,blood,direct,act,2020,River Bend,4.061752,2.161175,1.900276,0,Assigned to River Bend,2
+2,blood,direct,act,2021,North Ridge,3.479676,1.743864,1.735592,0,Assigned to North Ridge,2
+2,chromium,playwright,act,2004,North Ridge,180.570016,60.601579,119.967586,0,Assigned to North Ridge,2
+2,chromium,playwright,read,2005,River Bend,90.259304,90.257852,0.001051,0,Choose a site,0
+2,chromium,playwright,act,2006,Oak Grove,188.569857,69.793993,118.775383,0,Assigned to Oak Grove,2
+2,chromium,playwright,png,2007,North Ridge,233.934425,81.996797,100.838665,51.098963,Assigned to North Ridge,2
+2,chromium,playwright,read,2008,North Ridge,72.963038,72.960935,0.001542,0,Choose a site,0
+2,chromium,playwright,read,2009,North Ridge,71.757545,71.755802,0.001212,0,Choose a site,0
+2,chromium,playwright,read,2010,Oak Grove,71.883874,71.882011,0.001342,0,Choose a site,0
+2,chromium,playwright,act,2011,River Bend,191.625477,73.954373,117.670533,0,Assigned to River Bend,2
+2,chromium,playwright,png,2012,Oak Grove,243.645428,71.475516,128.268035,43.901877,Assigned to Oak Grove,2
+2,chromium,playwright,png,2013,River Bend,217.592711,69.27732,97.79633,50.519061,Assigned to River Bend,2
+2,chromium,playwright,png,2014,North Ridge,207.12316,62.744497,91.378088,53.000575,Assigned to North Ridge,2
+2,chromium,playwright,read,2015,Oak Grove,73.610692,73.608799,0.001382,0,Choose a site,0
+2,chromium,playwright,png,2016,Oak Grove,221.915672,71.375807,113.716103,36.823762,Assigned to Oak Grove,2
+2,chromium,playwright,act,2017,Oak Grove,155.384275,69.484392,85.899402,0,Assigned to Oak Grove,2
+2,chromium,playwright,read,2018,River Bend,68.726984,68.725151,0.001442,0,Choose a site,0
+2,chromium,playwright,png,2019,River Bend,203.633202,67.872223,96.223266,39.537713,Assigned to River Bend,2
+2,chromium,playwright,act,2020,River Bend,168.257142,72.30528,95.951382,0,Assigned to River Bend,2
+2,chromium,playwright,act,2021,North Ridge,168.444537,64.575297,103.868649,0,Assigned to North Ridge,2
+3,blood,playwright,png,3004,Oak Grove,90.509854,6.292575,67.288744,16.928535,Assigned to Oak Grove,2
+3,blood,playwright,read,3005,North Ridge,5.984467,5.983505,0.000701,0,Choose a site,0
+3,blood,playwright,act,3006,River Bend,72.277649,5.18731,67.089588,0,Assigned to River Bend,2
+3,blood,playwright,act,3007,Oak Grove,89.89032,8.473301,81.416338,0,Assigned to Oak Grove,2
+3,blood,playwright,read,3008,River Bend,5.225904,5.224992,0.000611,0,Choose a site,0
+3,blood,playwright,read,3009,North Ridge,4.360687,4.360046,0.00047,0,Choose a site,0
+3,blood,playwright,png,3010,North Ridge,89.223205,5.038485,67.820497,16.364223,Assigned to North Ridge,2
+3,blood,playwright,read,3011,Oak Grove,6.875949,6.874997,0.000671,0,Choose a site,0
+3,blood,playwright,png,3012,Oak Grove,89.757756,4.81311,68.134078,16.810568,Assigned to Oak Grove,2
+3,blood,playwright,png,3013,North Ridge,90.329616,7.013774,68.209179,15.106663,Assigned to North Ridge,2
+3,blood,playwright,read,3014,Oak Grove,6.770953,6.770192,0.000591,0,Choose a site,0
+3,blood,playwright,act,3015,Oak Grove,89.400875,7.81767,81.582644,0,Assigned to Oak Grove,2
+3,blood,playwright,read,3016,River Bend,5.710525,5.709273,0.000851,0,Choose a site,0
+3,blood,playwright,png,3017,River Bend,106.218412,5.704717,83.549228,16.964467,Assigned to River Bend,2
+3,blood,playwright,act,3018,North Ridge,90.688241,7.561169,83.126541,0,Assigned to North Ridge,2
+3,blood,playwright,act,3019,River Bend,72.320321,5.759318,66.560352,0,Assigned to River Bend,2
+3,blood,playwright,act,3020,North Ridge,73.211847,6.407693,66.803623,0,Assigned to North Ridge,2
+3,blood,playwright,png,3021,River Bend,89.763063,5.90201,67.478563,16.38249,Assigned to River Bend,2
+3,blood,direct,png,3004,Oak Grove,7.703309,2.099974,1.904763,3.698572,Assigned to Oak Grove,2
+3,blood,direct,read,3005,North Ridge,1.897102,1.896341,0.000541,0,Choose a site,0
+3,blood,direct,act,3006,River Bend,3.634246,1.66036,1.973626,0,Assigned to River Bend,2
+3,blood,direct,act,3007,Oak Grove,3.548408,1.661271,1.886697,0,Assigned to Oak Grove,2
+3,blood,direct,read,3008,River Bend,2.427381,2.4269,0.000341,0,Choose a site,0
+3,blood,direct,read,3009,North Ridge,1.991983,1.991603,0.00026,0,Choose a site,0
+3,blood,direct,png,3010,North Ridge,7.772372,1.761521,2.299751,3.7111,Assigned to North Ridge,2
+3,blood,direct,read,3011,Oak Grove,2.093124,2.092313,0.000651,0,Choose a site,0
+3,blood,direct,png,3012,Oak Grove,7.055786,1.469095,1.913246,3.673445,Assigned to Oak Grove,2
+3,blood,direct,png,3013,North Ridge,8.103455,2.206853,1.944202,3.9524,Assigned to North Ridge,2
+3,blood,direct,read,3014,Oak Grove,2.208896,2.208415,0.000341,0,Choose a site,0
+3,blood,direct,act,3015,Oak Grove,3.651622,1.721491,1.929901,0,Assigned to Oak Grove,2
+3,blood,direct,read,3016,River Bend,1.609845,1.609424,0.00026,0,Choose a site,0
+3,blood,direct,png,3017,River Bend,7.523542,1.636575,2.130689,3.756278,Assigned to River Bend,2
+3,blood,direct,act,3018,North Ridge,3.950828,2.123459,1.827098,0,Assigned to North Ridge,2
+3,blood,direct,act,3019,River Bend,3.691461,1.711195,1.979986,0,Assigned to River Bend,2
+3,blood,direct,act,3020,North Ridge,3.323024,1.520792,1.801801,0,Assigned to North Ridge,2
+3,blood,direct,png,3021,River Bend,7.236786,1.745477,1.744335,3.746974,Assigned to River Bend,2
+3,chromium,playwright,png,3004,Oak Grove,259.882956,90.841377,117.099268,51.942311,Assigned to Oak Grove,2
+3,chromium,playwright,read,3005,North Ridge,80.787356,80.785413,0.001532,0,Choose a site,0
+3,chromium,playwright,act,3006,River Bend,154.942275,62.644,92.297734,0,Assigned to River Bend,2
+3,chromium,playwright,act,3007,Oak Grove,180.600804,60.558729,120.041585,0,Assigned to Oak Grove,2
+3,chromium,playwright,read,3008,River Bend,59.374676,59.373084,0.001202,0,Choose a site,0
+3,chromium,playwright,read,3009,North Ridge,64.013809,64.012216,0.001162,0,Choose a site,0
+3,chromium,playwright,png,3010,North Ridge,215.32043,70.509161,95.232574,49.578695,Assigned to North Ridge,2
+3,chromium,playwright,read,3011,Oak Grove,61.471075,61.469613,0.000811,0,Choose a site,0
+3,chromium,playwright,png,3012,Oak Grove,205.982237,65.078972,100.730128,40.173137,Assigned to Oak Grove,2
+3,chromium,playwright,png,3013,North Ridge,190.335267,67.645731,85.491969,37.197567,Assigned to North Ridge,2
+3,chromium,playwright,read,3014,Oak Grove,72.623941,72.622129,0.001382,0,Choose a site,0
+3,chromium,playwright,act,3015,Oak Grove,166.21831,69.239592,96.978137,0,Assigned to Oak Grove,2
+3,chromium,playwright,read,3016,River Bend,64.268387,64.266454,0.001122,0,Choose a site,0
+3,chromium,playwright,png,3017,River Bend,213.695978,71.482308,96.742256,45.471414,Assigned to River Bend,2
+3,chromium,playwright,act,3018,North Ridge,169.86197,71.506204,98.355165,0,Assigned to North Ridge,2
+3,chromium,playwright,act,3019,River Bend,164.335638,75.546103,88.788734,0,Assigned to River Bend,2
+3,chromium,playwright,act,3020,North Ridge,164.548393,67.986337,96.561315,0,Assigned to North Ridge,2
+3,chromium,playwright,png,3021,River Bend,207.506842,65.255896,102.728361,39.522585,Assigned to River Bend,2
+3,chromium,direct,png,3004,Oak Grove,143.319855,50.646489,40.721115,51.952251,Assigned to Oak Grove,2
+3,chromium,direct,read,3005,North Ridge,60.450283,60.448901,0.000881,0,Choose a site,0
+3,chromium,direct,act,3006,River Bend,106.919698,65.286297,41.63242,0,Assigned to River Bend,2
+3,chromium,direct,act,3007,Oak Grove,80.411756,46.743623,33.667212,0,Assigned to Oak Grove,2
+3,chromium,direct,read,3008,River Bend,48.02175,47.94778,0.001352,0,Choose a site,0
+3,chromium,direct,read,3009,North Ridge,48.628527,48.626965,0.000841,0,Choose a site,0
+3,chromium,direct,png,3010,North Ridge,142.860712,65.501466,36.426226,40.93302,Assigned to North Ridge,2
+3,chromium,direct,read,3011,Oak Grove,51.348873,51.347021,0.001362,0,Choose a site,0
+3,chromium,direct,png,3012,Oak Grove,122.91094,47.732905,34.836495,40.34154,Assigned to Oak Grove,2
+3,chromium,direct,png,3013,North Ridge,110.322281,43.500529,27.703621,39.118131,Assigned to North Ridge,2
+3,chromium,direct,read,3014,Oak Grove,39.861627,39.860004,0.000771,0,Choose a site,0
+3,chromium,direct,act,3015,Oak Grove,78.449156,57.533463,20.914812,0,Assigned to Oak Grove,2
+3,chromium,direct,read,3016,River Bend,49.601254,49.599712,0.001011,0,Choose a site,0
+3,chromium,direct,png,3017,River Bend,114.877045,45.567975,23.318607,45.990463,Assigned to River Bend,2
+3,chromium,direct,act,3018,North Ridge,78.08125,47.425758,30.655001,0,Assigned to North Ridge,2
+3,chromium,direct,act,3019,River Bend,83.099335,45.063835,38.034949,0,Assigned to River Bend,2
+3,chromium,direct,act,3020,North Ridge,83.926594,46.314305,37.611668,0,Assigned to North Ridge,2
+3,chromium,direct,png,3021,River Bend,107.420599,43.612396,24.228701,39.579502,Assigned to River Bend,2

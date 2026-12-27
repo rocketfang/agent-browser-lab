@@ -1,0 +1,2987 @@
+[
+  {
+    "engine": "chromium",
+    "variant": "candidate",
+    "case": "surface-to-pause-repeat",
+    "round": 1,
+    "states": {
+      "initial": {
+        "ability": false,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "surface",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": []
+      },
+      "down": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "surface",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "surface",
+            "trusted": true,
+            "code": "Space",
+            "repeat": false,
+            "defaultPrevented": true,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "surface",
+            "focus": true,
+            "time": 1382.5
+          }
+        ]
+      },
+      "tab-mute": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "mute",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "surface",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "surface",
+            "focus": true,
+            "time": 1390.7999999998137
+          },
+          {
+            "type": "blur",
+            "target": "surface",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "BODY",
+            "focus": true,
+            "time": 1391.2999999998137
+          },
+          {
+            "type": "focus",
+            "target": "mute",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 1391.2999999998137
+          },
+          {
+            "type": "keyup",
+            "target": "mute",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 1392
+          }
+        ]
+      },
+      "tab-pause": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "mute",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 1395.5999999996275
+          },
+          {
+            "type": "blur",
+            "target": "mute",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "BODY",
+            "focus": true,
+            "time": 1395.7999999998137
+          },
+          {
+            "type": "focus",
+            "target": "pause",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 1395.8999999994412
+          },
+          {
+            "type": "keyup",
+            "target": "pause",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 1397.0999999996275
+          }
+        ]
+      },
+      "repeat": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "pause",
+            "trusted": true,
+            "code": "Space",
+            "repeat": true,
+            "defaultPrevented": true,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 1401.0999999996275
+          }
+        ]
+      },
+      "up": {
+        "ability": false,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keyup",
+            "target": "pause",
+            "trusted": true,
+            "code": "Space",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 1407.7999999998137
+          }
+        ]
+      }
+    },
+    "errors": [],
+    "delivery": [],
+    "checks": {
+      "origin ability": true,
+      "tab-mute destination mute": true,
+      "during transfer mute ability": true,
+      "tab-pause destination pause": true,
+      "during transfer pause ability": true,
+      "repeat ability": true,
+      "cross-target repeat suppressed": true,
+      "after transfer active": true,
+      "after transfer ability": true,
+      "after transfer keys": true,
+      "after transfer owner": true,
+      "end native clicks": true
+    },
+    "screens": {
+      "up": {
+        "path": "chromium-candidate-surface-to-pause-repeat-up.png",
+        "brake_fill": [
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    "emulation": {
+      "panel": "accepted",
+      "other": "accepted"
+    },
+    "command_ms": [
+      [
+        "key",
+        1.0089
+      ],
+      [
+        "tab",
+        2.5575
+      ],
+      [
+        "tab",
+        2.9191
+      ],
+      [
+        "key",
+        1.3845
+      ],
+      [
+        "key",
+        1.4684
+      ]
+    ],
+    "failures": [],
+    "status": "pass"
+  },
+  {
+    "engine": "blood",
+    "variant": "candidate",
+    "case": "surface-to-pause-repeat",
+    "round": 1,
+    "states": {
+      "initial": {
+        "ability": false,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "surface",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": []
+      },
+      "down": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "surface",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "surface",
+            "trusted": true,
+            "code": "Space",
+            "repeat": false,
+            "defaultPrevented": true,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "surface",
+            "focus": true,
+            "time": 334.9
+          }
+        ]
+      },
+      "tab-mute": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "mute",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "surface",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "surface",
+            "focus": true,
+            "time": 336.7
+          },
+          {
+            "type": "blur",
+            "target": "surface",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "BODY",
+            "focus": true,
+            "time": 336.9
+          },
+          {
+            "type": "focus",
+            "target": "mute",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 336.9
+          },
+          {
+            "type": "keyup",
+            "target": "mute",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 337.3
+          }
+        ]
+      },
+      "tab-pause": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "mute",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 339.3
+          },
+          {
+            "type": "blur",
+            "target": "mute",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "BODY",
+            "focus": true,
+            "time": 339.5
+          },
+          {
+            "type": "focus",
+            "target": "pause",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 339.6
+          },
+          {
+            "type": "keyup",
+            "target": "pause",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 339.8
+          }
+        ]
+      },
+      "repeat": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "pause",
+            "trusted": true,
+            "code": "Space",
+            "repeat": true,
+            "defaultPrevented": true,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 341.8
+          }
+        ]
+      },
+      "up": {
+        "ability": false,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [
+          {
+            "target": "pause",
+            "trusted": true,
+            "detail": 0,
+            "kind": ""
+          }
+        ],
+        "trace": [
+          {
+            "type": "keyup",
+            "target": "pause",
+            "trusted": true,
+            "code": "Space",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 343.5
+          },
+          {
+            "type": "click",
+            "target": "pause",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": -1,
+            "pointer": "",
+            "x": 0,
+            "y": 0,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 343.5
+          }
+        ]
+      }
+    },
+    "errors": [],
+    "delivery": [],
+    "checks": {
+      "origin ability": true,
+      "tab-mute destination mute": true,
+      "during transfer mute ability": true,
+      "tab-pause destination pause": true,
+      "during transfer pause ability": true,
+      "repeat ability": true,
+      "cross-target repeat suppressed": true,
+      "after transfer active": true,
+      "after transfer ability": true,
+      "after transfer keys": true,
+      "after transfer owner": true,
+      "end native clicks": false
+    },
+    "screens": {
+      "up": {
+        "path": "blood-candidate-surface-to-pause-repeat-up.png",
+        "brake_fill": [
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    "emulation": {
+      "panel": "accepted",
+      "other": "accepted"
+    },
+    "command_ms": [
+      [
+        "key",
+        0.5307
+      ],
+      [
+        "tab",
+        1.0621
+      ],
+      [
+        "tab",
+        0.9849
+      ],
+      [
+        "key",
+        0.4619
+      ],
+      [
+        "key",
+        0.5453
+      ]
+    ],
+    "failures": [
+      "end native clicks"
+    ],
+    "status": "fail"
+  },
+  {
+    "engine": "blood",
+    "variant": "candidate",
+    "case": "surface-to-pause-repeat",
+    "round": 2,
+    "states": {
+      "initial": {
+        "ability": false,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "surface",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": []
+      },
+      "down": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "surface",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "surface",
+            "trusted": true,
+            "code": "Space",
+            "repeat": false,
+            "defaultPrevented": true,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "surface",
+            "focus": true,
+            "time": 382.8
+          }
+        ]
+      },
+      "tab-mute": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "mute",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "surface",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "surface",
+            "focus": true,
+            "time": 384.6
+          },
+          {
+            "type": "blur",
+            "target": "surface",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "BODY",
+            "focus": true,
+            "time": 384.8
+          },
+          {
+            "type": "focus",
+            "target": "mute",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 384.8
+          },
+          {
+            "type": "keyup",
+            "target": "mute",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 385.3
+          }
+        ]
+      },
+      "tab-pause": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "mute",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 387.2
+          },
+          {
+            "type": "blur",
+            "target": "mute",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "BODY",
+            "focus": true,
+            "time": 387.4
+          },
+          {
+            "type": "focus",
+            "target": "pause",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 387.5
+          },
+          {
+            "type": "keyup",
+            "target": "pause",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 387.7
+          }
+        ]
+      },
+      "repeat": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "pause",
+            "trusted": true,
+            "code": "Space",
+            "repeat": true,
+            "defaultPrevented": true,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 389.8
+          }
+        ]
+      },
+      "up": {
+        "ability": false,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [
+          {
+            "target": "pause",
+            "trusted": true,
+            "detail": 0,
+            "kind": ""
+          }
+        ],
+        "trace": [
+          {
+            "type": "keyup",
+            "target": "pause",
+            "trusted": true,
+            "code": "Space",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 391.4
+          },
+          {
+            "type": "click",
+            "target": "pause",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": -1,
+            "pointer": "",
+            "x": 0,
+            "y": 0,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 391.4
+          }
+        ]
+      }
+    },
+    "errors": [],
+    "delivery": [],
+    "checks": {
+      "origin ability": true,
+      "tab-mute destination mute": true,
+      "during transfer mute ability": true,
+      "tab-pause destination pause": true,
+      "during transfer pause ability": true,
+      "repeat ability": true,
+      "cross-target repeat suppressed": true,
+      "after transfer active": true,
+      "after transfer ability": true,
+      "after transfer keys": true,
+      "after transfer owner": true,
+      "end native clicks": false
+    },
+    "screens": {},
+    "emulation": {
+      "panel": "accepted",
+      "other": "accepted"
+    },
+    "command_ms": [
+      [
+        "key",
+        0.7514
+      ],
+      [
+        "tab",
+        1.195
+      ],
+      [
+        "tab",
+        0.9572
+      ],
+      [
+        "key",
+        0.4702
+      ],
+      [
+        "key",
+        0.587
+      ]
+    ],
+    "failures": [
+      "end native clicks"
+    ],
+    "status": "fail"
+  },
+  {
+    "engine": "chromium",
+    "variant": "candidate",
+    "case": "surface-to-pause-repeat",
+    "round": 2,
+    "states": {
+      "initial": {
+        "ability": false,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "surface",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": []
+      },
+      "down": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "surface",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "surface",
+            "trusted": true,
+            "code": "Space",
+            "repeat": false,
+            "defaultPrevented": true,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "surface",
+            "focus": true,
+            "time": 1745
+          }
+        ]
+      },
+      "tab-mute": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "mute",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "surface",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "surface",
+            "focus": true,
+            "time": 1750
+          },
+          {
+            "type": "blur",
+            "target": "surface",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "BODY",
+            "focus": true,
+            "time": 1750.5
+          },
+          {
+            "type": "focus",
+            "target": "mute",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 1750.5999999996275
+          },
+          {
+            "type": "keyup",
+            "target": "mute",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 1752.7999999998137
+          }
+        ]
+      },
+      "tab-pause": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "mute",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 1756.8999999994412
+          },
+          {
+            "type": "blur",
+            "target": "mute",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "BODY",
+            "focus": true,
+            "time": 1757.2000000001863
+          },
+          {
+            "type": "focus",
+            "target": "pause",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 1757.3999999994412
+          },
+          {
+            "type": "keyup",
+            "target": "pause",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 1758.3999999994412
+          }
+        ]
+      },
+      "repeat": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "pause",
+            "trusted": true,
+            "code": "Space",
+            "repeat": true,
+            "defaultPrevented": true,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 1761.7999999998137
+          }
+        ]
+      },
+      "up": {
+        "ability": false,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keyup",
+            "target": "pause",
+            "trusted": true,
+            "code": "Space",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 1768.2999999998137
+          }
+        ]
+      }
+    },
+    "errors": [],
+    "delivery": [],
+    "checks": {
+      "origin ability": true,
+      "tab-mute destination mute": true,
+      "during transfer mute ability": true,
+      "tab-pause destination pause": true,
+      "during transfer pause ability": true,
+      "repeat ability": true,
+      "cross-target repeat suppressed": true,
+      "after transfer active": true,
+      "after transfer ability": true,
+      "after transfer keys": true,
+      "after transfer owner": true,
+      "end native clicks": true
+    },
+    "screens": {},
+    "emulation": {
+      "panel": "accepted",
+      "other": "accepted"
+    },
+    "command_ms": [
+      [
+        "key",
+        1.0496
+      ],
+      [
+        "tab",
+        5.3439
+      ],
+      [
+        "tab",
+        3.1039
+      ],
+      [
+        "key",
+        1.3712
+      ],
+      [
+        "key",
+        1.1498
+      ]
+    ],
+    "failures": [],
+    "status": "pass"
+  },
+  {
+    "engine": "chromium",
+    "variant": "candidate",
+    "case": "surface-to-pause-repeat",
+    "round": 3,
+    "states": {
+      "initial": {
+        "ability": false,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "surface",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": []
+      },
+      "down": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "surface",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "surface",
+            "trusted": true,
+            "code": "Space",
+            "repeat": false,
+            "defaultPrevented": true,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "surface",
+            "focus": true,
+            "time": 1494.199999999255
+          }
+        ]
+      },
+      "tab-mute": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "mute",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "surface",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "surface",
+            "focus": true,
+            "time": 1498.199999999255
+          },
+          {
+            "type": "blur",
+            "target": "surface",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "BODY",
+            "focus": true,
+            "time": 1498.7999999998137
+          },
+          {
+            "type": "focus",
+            "target": "mute",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 1498.8999999994412
+          },
+          {
+            "type": "keyup",
+            "target": "mute",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 1499.5999999996275
+          }
+        ]
+      },
+      "tab-pause": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "mute",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 1503.2999999998137
+          },
+          {
+            "type": "blur",
+            "target": "mute",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "BODY",
+            "focus": true,
+            "time": 1503.5
+          },
+          {
+            "type": "focus",
+            "target": "pause",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 1503.699999999255
+          },
+          {
+            "type": "keyup",
+            "target": "pause",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 1504.5
+          }
+        ]
+      },
+      "repeat": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "pause",
+            "trusted": true,
+            "code": "Space",
+            "repeat": true,
+            "defaultPrevented": true,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 1509.0999999996275
+          }
+        ]
+      },
+      "up": {
+        "ability": false,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keyup",
+            "target": "pause",
+            "trusted": true,
+            "code": "Space",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 1514.699999999255
+          }
+        ]
+      }
+    },
+    "errors": [],
+    "delivery": [],
+    "checks": {
+      "origin ability": true,
+      "tab-mute destination mute": true,
+      "during transfer mute ability": true,
+      "tab-pause destination pause": true,
+      "during transfer pause ability": true,
+      "repeat ability": true,
+      "cross-target repeat suppressed": true,
+      "after transfer active": true,
+      "after transfer ability": true,
+      "after transfer keys": true,
+      "after transfer owner": true,
+      "end native clicks": true
+    },
+    "screens": {},
+    "emulation": {
+      "panel": "accepted",
+      "other": "accepted"
+    },
+    "command_ms": [
+      [
+        "key",
+        3.8559
+      ],
+      [
+        "tab",
+        3.0663
+      ],
+      [
+        "tab",
+        2.6577
+      ],
+      [
+        "key",
+        3.5721
+      ],
+      [
+        "key",
+        1.4216
+      ]
+    ],
+    "failures": [],
+    "status": "pass"
+  },
+  {
+    "engine": "blood",
+    "variant": "candidate",
+    "case": "surface-to-pause-repeat",
+    "round": 3,
+    "states": {
+      "initial": {
+        "ability": false,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "surface",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": []
+      },
+      "down": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "surface",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "surface",
+            "trusted": true,
+            "code": "Space",
+            "repeat": false,
+            "defaultPrevented": true,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "surface",
+            "focus": true,
+            "time": 268.2
+          }
+        ]
+      },
+      "tab-mute": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "mute",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "surface",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "surface",
+            "focus": true,
+            "time": 270.1
+          },
+          {
+            "type": "blur",
+            "target": "surface",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "BODY",
+            "focus": true,
+            "time": 270.3
+          },
+          {
+            "type": "focus",
+            "target": "mute",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 270.3
+          },
+          {
+            "type": "keyup",
+            "target": "mute",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 270.8
+          }
+        ]
+      },
+      "tab-pause": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "mute",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "mute",
+            "focus": true,
+            "time": 273
+          },
+          {
+            "type": "blur",
+            "target": "mute",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "BODY",
+            "focus": true,
+            "time": 273.2
+          },
+          {
+            "type": "focus",
+            "target": "pause",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 273.2
+          },
+          {
+            "type": "keyup",
+            "target": "pause",
+            "trusted": true,
+            "code": "Tab",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 273.5
+          }
+        ]
+      },
+      "repeat": {
+        "ability": true,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [
+          "Space"
+        ],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [],
+        "trace": [
+          {
+            "type": "keydown",
+            "target": "pause",
+            "trusted": true,
+            "code": "Space",
+            "repeat": true,
+            "defaultPrevented": true,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 275.6
+          }
+        ]
+      },
+      "up": {
+        "ability": false,
+        "brake": false,
+        "gas": false,
+        "touch": false,
+        "owner": null,
+        "keys": [],
+        "pointers": {
+          "mute": [],
+          "pause": [],
+          "ability": [],
+          "brake": []
+        },
+        "active": "pause",
+        "focused": true,
+        "styles": {
+          "mute": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "pause": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "ability": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          },
+          "brake": {
+            "held": false,
+            "label": "Ready",
+            "color": "rgb(255, 255, 255)"
+          }
+        },
+        "clicks": [
+          {
+            "target": "pause",
+            "trusted": true,
+            "detail": 0,
+            "kind": ""
+          }
+        ],
+        "trace": [
+          {
+            "type": "keyup",
+            "target": "pause",
+            "trusted": true,
+            "code": "Space",
+            "repeat": false,
+            "defaultPrevented": false,
+            "id": null,
+            "pointer": null,
+            "x": null,
+            "y": null,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 277.2
+          },
+          {
+            "type": "click",
+            "target": "pause",
+            "trusted": true,
+            "code": null,
+            "repeat": null,
+            "defaultPrevented": false,
+            "id": -1,
+            "pointer": "",
+            "x": 0,
+            "y": 0,
+            "detail": 0,
+            "active": "pause",
+            "focus": true,
+            "time": 277.3
+          }
+        ]
+      }
+    },
+    "errors": [],
+    "delivery": [],
+    "checks": {
+      "origin ability": true,
+      "tab-mute destination mute": true,
+      "during transfer mute ability": true,
+      "tab-pause destination pause": true,
+      "during transfer pause ability": true,
+      "repeat ability": true,
+      "cross-target repeat suppressed": true,
+      "after transfer active": true,
+      "after transfer ability": true,
+      "after transfer keys": true,
+      "after transfer owner": true,
+      "end native clicks": false
+    },
+    "screens": {},
+    "emulation": {
+      "panel": "accepted",
+      "other": "accepted"
+    },
+    "command_ms": [
+      [
+        "key",
+        0.4396
+      ],
+      [
+        "tab",
+        1.2556
+      ],
+      [
+        "tab",
+        1.0947
+      ],
+      [
+        "key",
+        0.4726
+      ],
+      [
+        "key",
+        0.4939
+      ]
+    ],
+    "failures": [
+      "end native clicks"
+    ],
+    "status": "fail"
+  }
+]

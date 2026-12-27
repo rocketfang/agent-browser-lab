@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+node_modules/
+runs/
+.env*
+benchmarks/assignment/raw/
+benchmarks/assignment/scratch/
+*.tar.gz
+.DS_Store
+.ruff_cache/

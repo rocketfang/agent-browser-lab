@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Sample counter</title>
+<style>
+body {margin:0; background:#f2f5f2; font:15px sans-serif; color:#102d22}
+button {position:fixed;top:12px;left:16px;width:160px;height:44px;background:#1c563b;color:white;border:0;font-weight:bold}
+main {padding:72px 16px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+output {background:white;padding:6px}
+</style>
+<button id="step">Next group</button><main id="grid"></main>
+<script>
+(() => {
+ const grid=document.getElementById('grid'), step=document.getElementById('step');
+ const seed=__SEED__, stress=__STRESS__;
+ let v=0;
+ function publish(version) {
+   const parts=document.createDocumentFragment();
+   for(let j=0;j<64;j++) {
+     const i=(j*19+version*5)%64;
+     if((i+version*3)%13===7)continue;
+     const cell=document.createElement('output');
+     cell.id='k'+i;
+     const q=((i+11)*73+seed*29+version*211)%10007;
+     cell.textContent='Row '+i+' · group '+version+' · '+q;
+     parts.append(cell);
+   }
+   grid.replaceChildren(parts);
+   grid.dataset.version=String(version);
+   step.disabled=false;
+ }
+ step.addEventListener('click',event=>{
+    if(!event.isTrusted || step.disabled) return;
+    step.disabled=true;
+    const next=++v;
+    setTimeout(()=>publish(next),stress?140:[18,8,12][next%3]);
+ });
+ publish(0);
+})();
+</script></html>

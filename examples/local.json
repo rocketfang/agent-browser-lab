@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:3000/",
+  "steps": [
+    {"expect": "#state", "text": "Empty"},
+    {"click": "#choose"},
+    {"expect": "#state", "text": "Selected River Bend"},
+    {"click": "#save"},
+    {"expect": "#state", "text": "Saved River Bend"},
+    {"screenshot": true}
+  ]
+}

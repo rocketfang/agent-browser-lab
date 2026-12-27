@@ -1,0 +1,1966 @@
+{
+  "version": "Version: Servo 0.9.0-d3c09dcb1",
+  "summary": {
+    "read": {
+      "n": 24,
+      "median_ms": 24.5491045,
+      "p95_ms": 56.258133
+    },
+    "act": {
+      "n": 24,
+      "median_ms": 84.218793,
+      "p95_ms": 106.685576
+    },
+    "png": {
+      "n": 24,
+      "median_ms": 117.36292599999999,
+      "p95_ms": 138.542357
+    }
+  },
+  "rows": [
+    {
+      "job": 4,
+      "site": "North Ridge",
+      "task": "act",
+      "ms": 83.096914,
+      "result": {
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "visit": "4",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true,
+        "label": "Assigned to North Ridge"
+      }
+    },
+    {
+      "job": 5,
+      "site": "Oak Grove",
+      "task": "png",
+      "ms": 140.767836,
+      "result": {
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Assigned to Oak Grove",
+        "hit": true,
+        "visit": "5",
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 6,
+      "site": "River Bend",
+      "task": "act",
+      "ms": 63.08005,
+      "result": {
+        "label": "Assigned to River Bend",
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "hit": true,
+        "visit": "6",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 7,
+      "site": "North Ridge",
+      "task": "read",
+      "ms": 29.317655,
+      "result": {
+        "visit": "7",
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [],
+        "label": "Choose a site"
+      }
+    },
+    {
+      "job": 8,
+      "site": "North Ridge",
+      "task": "read",
+      "ms": 28.105293,
+      "result": {
+        "screen": [
+          960,
+          600
+        ],
+        "audit": [],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "8",
+        "label": "Choose a site",
+        "hit": true
+      }
+    },
+    {
+      "job": 9,
+      "site": "Oak Grove",
+      "task": "read",
+      "ms": 20.254488,
+      "result": {
+        "label": "Choose a site",
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "9",
+        "audit": []
+      }
+    },
+    {
+      "job": 10,
+      "site": "Oak Grove",
+      "task": "read",
+      "ms": 36.207727,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "10",
+        "label": "Choose a site",
+        "audit": [],
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true
+      }
+    },
+    {
+      "job": 11,
+      "site": "River Bend",
+      "task": "act",
+      "ms": 62.719454,
+      "result": {
+        "hit": true,
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "visit": "11",
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Assigned to River Bend"
+      }
+    },
+    {
+      "job": 12,
+      "site": "Oak Grove",
+      "task": "act",
+      "ms": 85.077309,
+      "result": {
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true,
+        "visit": "12",
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Assigned to Oak Grove"
+      }
+    },
+    {
+      "job": 13,
+      "site": "Oak Grove",
+      "task": "act",
+      "ms": 84.574608,
+      "result": {
+        "label": "Assigned to Oak Grove",
+        "visit": "13",
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true,
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ]
+      }
+    },
+    {
+      "job": 14,
+      "site": "North Ridge",
+      "task": "png",
+      "ms": 97.158984,
+      "result": {
+        "label": "Assigned to North Ridge",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "visit": "14",
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 15,
+      "site": "River Bend",
+      "task": "png",
+      "ms": 119.960662,
+      "result": {
+        "visit": "15",
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Assigned to River Bend"
+      }
+    },
+    {
+      "job": 16,
+      "site": "River Bend",
+      "task": "png",
+      "ms": 113.344874,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "hit": true,
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "visit": "16",
+        "label": "Assigned to River Bend"
+      }
+    },
+    {
+      "job": 17,
+      "site": "River Bend",
+      "task": "read",
+      "ms": 22.149777,
+      "result": {
+        "label": "Choose a site",
+        "audit": [],
+        "hit": true,
+        "visit": "17",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 18,
+      "site": "North Ridge",
+      "task": "png",
+      "ms": 130.74337,
+      "result": {
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "hit": true,
+        "visit": "18",
+        "label": "Assigned to North Ridge",
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 19,
+      "site": "River Bend",
+      "task": "read",
+      "ms": 98.718965,
+      "result": {
+        "screen": [
+          960,
+          600
+        ],
+        "audit": [],
+        "visit": "19",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Choose a site",
+        "hit": true
+      }
+    },
+    {
+      "job": 20,
+      "site": "Oak Grove",
+      "task": "png",
+      "ms": 138.542357,
+      "result": {
+        "screen": [
+          960,
+          600
+        ],
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "20",
+        "hit": true,
+        "label": "Assigned to Oak Grove"
+      }
+    },
+    {
+      "job": 21,
+      "site": "North Ridge",
+      "task": "act",
+      "ms": 84.195218,
+      "result": {
+        "hit": true,
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "21",
+        "label": "Assigned to North Ridge",
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 1004,
+      "site": "North Ridge",
+      "task": "read",
+      "ms": 19.739282,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [],
+        "label": "Choose a site",
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true,
+        "visit": "1004"
+      }
+    },
+    {
+      "job": 1005,
+      "site": "River Bend",
+      "task": "png",
+      "ms": 117.867218,
+      "result": {
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "visit": "1005",
+        "label": "Assigned to River Bend",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ]
+      }
+    },
+    {
+      "job": 1006,
+      "site": "Oak Grove",
+      "task": "act",
+      "ms": 89.967291,
+      "result": {
+        "visit": "1006",
+        "label": "Assigned to Oak Grove",
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "hit": true,
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 1007,
+      "site": "Oak Grove",
+      "task": "png",
+      "ms": 109.29405,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "visit": "1007",
+        "label": "Assigned to Oak Grove"
+      }
+    },
+    {
+      "job": 1008,
+      "site": "River Bend",
+      "task": "read",
+      "ms": 22.766604,
+      "result": {
+        "audit": [],
+        "hit": true,
+        "visit": "1008",
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Choose a site",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ]
+      }
+    },
+    {
+      "job": 1009,
+      "site": "North Ridge",
+      "task": "png",
+      "ms": 90.611449,
+      "result": {
+        "hit": true,
+        "label": "Assigned to North Ridge",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "1009",
+        "screen": [
+          960,
+          600
+        ],
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "job": 1010,
+      "site": "River Bend",
+      "task": "act",
+      "ms": 80.803254,
+      "result": {
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "visit": "1010",
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true,
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Assigned to River Bend"
+      }
+    },
+    {
+      "job": 1011,
+      "site": "River Bend",
+      "task": "png",
+      "ms": 111.462304,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "hit": true,
+        "visit": "1011",
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Assigned to River Bend"
+      }
+    },
+    {
+      "job": 1012,
+      "site": "North Ridge",
+      "task": "act",
+      "ms": 67.09224,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "hit": true,
+        "visit": "1012",
+        "label": "Assigned to North Ridge",
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 1013,
+      "site": "Oak Grove",
+      "task": "read",
+      "ms": 20.842031,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "1013",
+        "audit": [],
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true,
+        "label": "Choose a site"
+      }
+    },
+    {
+      "job": 1014,
+      "site": "Oak Grove",
+      "task": "png",
+      "ms": 117.943081,
+      "result": {
+        "visit": "1014",
+        "hit": true,
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "label": "Assigned to Oak Grove",
+        "screen": [
+          960,
+          600
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ]
+      }
+    },
+    {
+      "job": 1015,
+      "site": "North Ridge",
+      "task": "act",
+      "ms": 91.758199,
+      "result": {
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "visit": "1015",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Assigned to North Ridge",
+        "hit": true
+      }
+    },
+    {
+      "job": 1016,
+      "site": "North Ridge",
+      "task": "read",
+      "ms": 23.800171,
+      "result": {
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true,
+        "audit": [],
+        "visit": "1016",
+        "label": "Choose a site",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ]
+      }
+    },
+    {
+      "job": 1017,
+      "site": "Oak Grove",
+      "task": "read",
+      "ms": 33.139409,
+      "result": {
+        "audit": [],
+        "hit": true,
+        "label": "Choose a site",
+        "visit": "1017",
+        "screen": [
+          960,
+          600
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ]
+      }
+    },
+    {
+      "job": 1018,
+      "site": "Oak Grove",
+      "task": "act",
+      "ms": 161.487667,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "hit": true,
+        "visit": "1018",
+        "label": "Assigned to Oak Grove"
+      }
+    },
+    {
+      "job": 1019,
+      "site": "River Bend",
+      "task": "read",
+      "ms": 52.001876,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Choose a site",
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "visit": "1019",
+        "audit": []
+      }
+    },
+    {
+      "job": 1020,
+      "site": "River Bend",
+      "task": "act",
+      "ms": 103.435268,
+      "result": {
+        "visit": "1020",
+        "label": "Assigned to River Bend",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "job": 1021,
+      "site": "North Ridge",
+      "task": "png",
+      "ms": 124.113567,
+      "result": {
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "label": "Assigned to North Ridge",
+        "visit": "1021"
+      }
+    },
+    {
+      "job": 2004,
+      "site": "North Ridge",
+      "task": "act",
+      "ms": 81.579609,
+      "result": {
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "visit": "2004",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Assigned to North Ridge",
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "job": 2005,
+      "site": "River Bend",
+      "task": "read",
+      "ms": 20.701503,
+      "result": {
+        "audit": [],
+        "hit": true,
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Choose a site",
+        "visit": "2005",
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 2006,
+      "site": "Oak Grove",
+      "task": "act",
+      "ms": 83.112208,
+      "result": {
+        "label": "Assigned to Oak Grove",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "hit": true,
+        "visit": "2006",
+        "screen": [
+          960,
+          600
+        ],
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "job": 2007,
+      "site": "North Ridge",
+      "task": "png",
+      "ms": 134.547687,
+      "result": {
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "visit": "2007",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Assigned to North Ridge",
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 2008,
+      "site": "North Ridge",
+      "task": "read",
+      "ms": 25.298038,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Choose a site",
+        "audit": [],
+        "screen": [
+          960,
+          600
+        ],
+        "visit": "2008",
+        "hit": true
+      }
+    },
+    {
+      "job": 2009,
+      "site": "North Ridge",
+      "task": "read",
+      "ms": 41.402125,
+      "result": {
+        "hit": true,
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "2009",
+        "audit": [],
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Choose a site"
+      }
+    },
+    {
+      "job": 2010,
+      "site": "Oak Grove",
+      "task": "read",
+      "ms": 27.717476,
+      "result": {
+        "hit": true,
+        "audit": [],
+        "label": "Choose a site",
+        "screen": [
+          960,
+          600
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "2010"
+      }
+    },
+    {
+      "job": 2011,
+      "site": "River Bend",
+      "task": "act",
+      "ms": 84.242368,
+      "result": {
+        "hit": true,
+        "label": "Assigned to River Bend",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "visit": "2011"
+      }
+    },
+    {
+      "job": 2012,
+      "site": "Oak Grove",
+      "task": "png",
+      "ms": 86.032495,
+      "result": {
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Assigned to Oak Grove",
+        "visit": "2012",
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true
+      }
+    },
+    {
+      "job": 2013,
+      "site": "River Bend",
+      "task": "png",
+      "ms": 116.858634,
+      "result": {
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "2013",
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Assigned to River Bend",
+        "hit": true
+      }
+    },
+    {
+      "job": 2014,
+      "site": "North Ridge",
+      "task": "png",
+      "ms": 118.309886,
+      "result": {
+        "hit": true,
+        "visit": "2014",
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Assigned to North Ridge"
+      }
+    },
+    {
+      "job": 2015,
+      "site": "Oak Grove",
+      "task": "read",
+      "ms": 21.496665,
+      "result": {
+        "visit": "2015",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true,
+        "label": "Choose a site",
+        "audit": []
+      }
+    },
+    {
+      "job": 2016,
+      "site": "Oak Grove",
+      "task": "png",
+      "ms": 89.120508,
+      "result": {
+        "hit": true,
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Assigned to Oak Grove",
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "visit": "2016"
+      }
+    },
+    {
+      "job": 2017,
+      "site": "Oak Grove",
+      "task": "act",
+      "ms": 62.259627,
+      "result": {
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true,
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "label": "Assigned to Oak Grove",
+        "visit": "2017",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ]
+      }
+    },
+    {
+      "job": 2018,
+      "site": "River Bend",
+      "task": "read",
+      "ms": 19.429761,
+      "result": {
+        "screen": [
+          960,
+          600
+        ],
+        "audit": [],
+        "label": "Choose a site",
+        "visit": "2018",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "job": 2019,
+      "site": "River Bend",
+      "task": "png",
+      "ms": 130.028946,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Assigned to River Bend",
+        "visit": "2019"
+      }
+    },
+    {
+      "job": 2020,
+      "site": "River Bend",
+      "task": "act",
+      "ms": 95.721322,
+      "result": {
+        "label": "Assigned to River Bend",
+        "visit": "2020",
+        "hit": true,
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ]
+      }
+    },
+    {
+      "job": 2021,
+      "site": "North Ridge",
+      "task": "act",
+      "ms": 64.398758,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "hit": true,
+        "label": "Assigned to North Ridge",
+        "visit": "2021",
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 3004,
+      "site": "Oak Grove",
+      "task": "png",
+      "ms": 111.140119,
+      "result": {
+        "hit": true,
+        "visit": "3004",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Assigned to Oak Grove",
+        "screen": [
+          960,
+          600
+        ],
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "job": 3005,
+      "site": "North Ridge",
+      "task": "read",
+      "ms": 21.347032,
+      "result": {
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "audit": [],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "3005",
+        "label": "Choose a site"
+      }
+    },
+    {
+      "job": 3006,
+      "site": "River Bend",
+      "task": "act",
+      "ms": 92.616486,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "hit": true,
+        "label": "Assigned to River Bend",
+        "visit": "3006",
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 3007,
+      "site": "Oak Grove",
+      "task": "act",
+      "ms": 106.685576,
+      "result": {
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Assigned to Oak Grove",
+        "visit": "3007",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "job": 3008,
+      "site": "River Bend",
+      "task": "read",
+      "ms": 20.457309,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [],
+        "screen": [
+          960,
+          600
+        ],
+        "visit": "3008",
+        "label": "Choose a site",
+        "hit": true
+      }
+    },
+    {
+      "job": 3009,
+      "site": "North Ridge",
+      "task": "read",
+      "ms": 19.180872,
+      "result": {
+        "label": "Choose a site",
+        "hit": true,
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "3009",
+        "screen": [
+          960,
+          600
+        ],
+        "audit": []
+      }
+    },
+    {
+      "job": 3010,
+      "site": "North Ridge",
+      "task": "png",
+      "ms": 113.505297,
+      "result": {
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "hit": true,
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "3010",
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Assigned to North Ridge"
+      }
+    },
+    {
+      "job": 3011,
+      "site": "Oak Grove",
+      "task": "read",
+      "ms": 56.258133,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [],
+        "screen": [
+          960,
+          600
+        ],
+        "visit": "3011",
+        "hit": true,
+        "label": "Choose a site"
+      }
+    },
+    {
+      "job": 3012,
+      "site": "Oak Grove",
+      "task": "png",
+      "ms": 115.074615,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true,
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "visit": "3012",
+        "label": "Assigned to Oak Grove"
+      }
+    },
+    {
+      "job": 3013,
+      "site": "North Ridge",
+      "task": "png",
+      "ms": 110.373395,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "3013",
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Assigned to North Ridge",
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "job": 3014,
+      "site": "Oak Grove",
+      "task": "read",
+      "ms": 27.767674,
+      "result": {
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Choose a site",
+        "hit": true,
+        "visit": "3014",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": []
+      }
+    },
+    {
+      "job": 3015,
+      "site": "Oak Grove",
+      "task": "act",
+      "ms": 102.289945,
+      "result": {
+        "visit": "3015",
+        "label": "Assigned to Oak Grove",
+        "audit": [
+          [
+            "Oak Grove",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "job": 3016,
+      "site": "River Bend",
+      "task": "read",
+      "ms": 26.973718,
+      "result": {
+        "visit": "3016",
+        "audit": [],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Choose a site",
+        "hit": true
+      }
+    },
+    {
+      "job": 3017,
+      "site": "River Bend",
+      "task": "png",
+      "ms": 127.844033,
+      "result": {
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Assigned to River Bend",
+        "visit": "3017",
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true
+      }
+    },
+    {
+      "job": 3018,
+      "site": "North Ridge",
+      "task": "act",
+      "ms": 82.059424,
+      "result": {
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "visit": "3018",
+        "label": "Assigned to North Ridge",
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true
+      }
+    },
+    {
+      "job": 3019,
+      "site": "River Bend",
+      "task": "act",
+      "ms": 82.455292,
+      "result": {
+        "visit": "3019",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "label": "Assigned to River Bend",
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "hit": true,
+        "screen": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "job": 3020,
+      "site": "North Ridge",
+      "task": "act",
+      "ms": 96.259288,
+      "result": {
+        "screen": [
+          960,
+          600
+        ],
+        "label": "Assigned to North Ridge",
+        "audit": [
+          [
+            "North Ridge",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "hit": true,
+        "visit": "3020",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ]
+      }
+    },
+    {
+      "job": 3021,
+      "site": "River Bend",
+      "task": "png",
+      "ms": 132.137602,
+      "result": {
+        "label": "Assigned to River Bend",
+        "listed": [
+          "Oak Grove",
+          "River Bend",
+          "North Ridge"
+        ],
+        "audit": [
+          [
+            "River Bend",
+            true
+          ],
+          [
+            "confirm",
+            true
+          ]
+        ],
+        "screen": [
+          960,
+          600
+        ],
+        "hit": true,
+        "visit": "3021"
+      }
+    }
+  ]
+}

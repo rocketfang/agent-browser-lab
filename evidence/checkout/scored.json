@@ -1,0 +1,471 @@
+{
+  "summary": {
+    "chromium": {
+      "median_ms": 173.3385,
+      "p95_ms": 270.967,
+      "n": 24,
+      "launch_ms": 767.8786019969266
+    },
+    "blood": {
+      "median_ms": 25.521500000000003,
+      "p95_ms": 41.618,
+      "n": 24,
+      "launch_ms": 27.250826999079436,
+      "exact": 0,
+      "playwright": 24
+    },
+    "playwright": {
+      "median_ms": 291.9045,
+      "p95_ms": 366.858,
+      "n": 24,
+      "launch_ms": 1637.9574115017022,
+      "exact": 24,
+      "playwright": 24
+    },
+    "servo": {
+      "median_ms": 95.77799999999999,
+      "p95_ms": 123.326,
+      "n": 24,
+      "launch_ms": 140.1279420024366,
+      "exact": 0,
+      "playwright": 0
+    }
+  },
+  "comparator": {
+    "version": "1.62.1",
+    "pairs": [
+      {
+        "name": "0-0-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "0-1-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "0-2-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "0-3-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "0-4-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "0-5-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "0-0-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "0-1-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "0-2-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "0-3-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "0-4-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "0-5-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "0-0-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "0-1-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "0-2-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "0-3-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "0-4-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "0-5-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "1-0-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "1-1-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "1-2-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "1-3-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "1-4-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "1-5-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "1-0-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "1-1-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "1-2-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "1-3-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "1-4-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "1-5-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "1-0-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "1-1-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "1-2-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "1-3-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "1-4-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "1-5-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "2-0-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "2-1-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "2-2-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "2-3-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "2-4-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "2-5-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "2-0-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "2-1-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "2-2-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "2-3-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "2-4-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "2-5-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "2-0-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "2-1-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "2-2-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "2-3-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "2-4-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "2-5-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "3-0-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "3-1-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "3-2-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "3-3-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "3-4-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "3-5-servo-6.png",
+        "mismatch": 2042,
+        "defaultPass": false,
+        "passAtOnePerThousand": false
+      },
+      {
+        "name": "3-0-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "3-1-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "3-2-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "3-3-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "3-4-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "3-5-blood-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "3-0-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "3-1-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "3-2-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "3-3-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "3-4-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      },
+      {
+        "name": "3-5-playwright-6.png",
+        "mismatch": 0,
+        "defaultPass": true,
+        "passAtOnePerThousand": true
+      }
+    ]
+  }
+}

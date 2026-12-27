@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Control delivery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f4;font:17px/1.25 "Liberation Sans",sans-serif;color:#12383c;user-select:none}
+main{padding:34px 42px}
+header,.action{display:flex;justify-content:space-between;align-items:center}
+header{margin-bottom:23px}
+h1{font-size:26px;margin:0}
+#version{font-size:16px;font-weight:700;color:#416769}
+#surface{background:#163c41;border:2px solid #163c41;color:white;padding:24px 26px 25px;border-radius:12px}
+:focus-visible{outline:4px solid #298bb7;outline-offset:4px}
+#surface>span{font-size:14px;text-transform:uppercase;letter-spacing:1.4px;color:#b6dfd7;font-weight:700}
+#state{display:flex;gap:16px;margin-top:17px}
+.field{flex:1;border-left:1px solid #578083;padding-left:16px}
+.field:first-child{border:0;padding-left:0}
+.field span{font-size:15px;color:#cae0e0}
+.field strong{display:block;margin-top:5px;font-size:24px}
+.action{gap:16px;margin-top:23px}
+button{border:2px solid #98aaa9;background:white;touch-action:none;flex:1;border-radius:10px;height:112px;font:700 22px "Liberation Sans";color:#15363a}
+button b{display:block;font:400 15px "Liberation Sans";margin-top:6px}
+button.held{background:#bce8d7;color:#11443d;border-color:#198166}
+#brake.held{background:#fce0c9;border-color:#bc5529;color:#763016}
+footer{margin-top:24px;display:flex;gap:20px}
+footer div{background:#e2eae7;border-radius:7px;padding:14px 17px;flex:1;font-size:15px}
+footer output{display:block;font-size:18px;font-weight:700;margin-top:5px}
+</style>
+<main>
+<header><h1>Input controls</h1><div id="version"></div></header>
+<div id="surface" tabindex="0" role="group" aria-label="Control surface">
+<span>Control surface</span>
+<div id="state">
+<div class="field"><span>Input mode</span><strong id="mode"></strong></div>
+<div class="field"><span>Ability</span><strong id="abilityState"></strong></div>
+<div class="field"><span>Brake</span><strong id="brakeState"></strong></div>
+<div class="field"><span>Automatic gas</span><strong id="gas"></strong></div>
+</div></div>
+<div class="action">
+<button type="button" id="mute" data-control="mute">Mute<b></b></button>
+<button type="button" id="pause" data-control="pause">Pause<b></b></button>
+<button type="button" id="ability" data-control="ability">Ability<b></b></button>
+<button type="button" id="brake" data-control="brake">Brake<b></b></button>
+</div>
+<footer>
+<div>Gameplay keys held<output id="keys"></output></div>
+<div>Active touches<output id="touches"></output></div>
+<div>Last button click<output id="clicked"></output></div>
+</footer>
+</main>
+<script>
+const byId = name => document.getElementById(name);
+const controls = [...document.querySelectorAll('button')];
+const keyHolds = new Set();
+const holds = Object.fromEntries(controls.map(button=>[button.dataset.control,new Set()]));
+const clicks = [];
+const trace = [];
+let original = false, touch = false, owner = null;
+const targetName = node => node === window ? 'window' : node?.dataset?.control || node?.id || node?.tagName || '';
+const gameplay = new Set(['Space','KeyE','ArrowLeft','ArrowRight','ArrowDown','ArrowUp']);
+function state() {
+  const ability = keyHolds.has('Space') || keyHolds.has('KeyE') || holds.ability.size>0;
+  const brake = keyHolds.has('ArrowDown') || holds.brake.size>0;
+  return {ability, brake, gas:touch && !brake, touch, owner, keys:[...keyHolds].sort(),
+          pointers:Object.fromEntries(Object.entries(holds).map(([button,s])=>[button,[...s]])),
+          active:targetName(document.activeElement),focused:document.hasFocus()};
+}
+function render() {
+  const s=state();
+  byId('version').textContent=original?'Original behavior':'Candidate behavior';
+  byId('mode').textContent=touch?'Touch':'Keyboard';
+  byId('abilityState').textContent=s.ability?'Held':'Off';
+  byId('brakeState').textContent=s.brake?'Held':'Off';
+  byId('gas').textContent=s.gas?'On':'Off';
+  byId('keys').textContent=s.keys.join(' + ') || 'None';
+  byId('touches').textContent=Object.values(holds).reduce((acc,next)=>acc+next.size,0);
+  byId('clicked').textContent=clicks.length?clicks.at(-1).target:'None';
+  for (const button of controls) {
+    const name=button.dataset.control, count=holds[name].size;
+    button.classList.toggle('held',count>0);
+    button.querySelector('b').textContent=count ? count+' held':'Ready';
+  }
+}
+function reset(source='explicit'){
+  keyHolds.clear();
+  for(const pointers of Object.values(holds))pointers.clear();
+  owner=null;
+  touch=false;
+  render();
+  trace.push({type:'clear',source});
+}
+function keydown(event){
+  const {code,repeat}=event;
+  const button=event.target.closest?.('button');
+  const name=button?.dataset.control;
+  if(code==='Space' && button){
+    if(repeat){
+      if(!button.id || button.id!==owner)event.preventDefault();
+      return;
+    }
+    if(name!=='ability'){
+      owner=button.id || null;
+      // The original fault adds an ability hold while still allowing the native Pause click.
+      if(original && name==='pause'){
+        touch=false;
+        keyHolds.add('Space');
+      }
+      return;
+    }
+  }
+  if(!gameplay.has(code))return;
+  event.preventDefault();
+  if(repeat)return;
+  if(code==='Space')owner=null;
+  touch=false;
+  keyHolds.add(code);
+}
+window.addEventListener('keydown',event=>{keydown(event);render()});
+window.addEventListener('keyup',event=>{
+  if(event.code==='Space')owner=null;
+  keyHolds.delete(event.code);
+  render();
+});
+window.addEventListener('blur',()=>reset('window'));
+for(const button of controls){
+  const name=button.dataset.control;
+  const pointers=holds[name];
+  button.addEventListener('pointerdown',event=>{
+    event.preventDefault();
+    if(event.pointerType==='touch')touch=true;
+    pointers.add(event.pointerId);
+    let captured=false,error=null;
+    try{
+      button.setPointerCapture(event.pointerId);
+      captured=button.hasPointerCapture(event.pointerId);
+    }catch(e){error=e.name}
+    trace.push({type:'capture-request',button:name,id:event.pointerId,captured,error});
+    render();
+  });
+  function release(event) {
+    if(!pointers.has(event.pointerId))return;
+    if(original)pointers.clear();
+    else pointers.delete(event.pointerId);
+    render();
+  }
+  for(const evt of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(evt,release);
+  button.addEventListener('click',event=>{
+    clicks.push({target:name,trusted:event.isTrusted,detail:event.detail,kind:event.pointerType||''});
+    render();
+  });
+}
+function log(event){
+  trace.push({type:event.type,target:targetName(event.target),trusted:event.isTrusted,
+      code:event.code,repeat:event.repeat,defaultPrevented:event.defaultPrevented,
+      id:event.pointerId,pointer:event.pointerType,x:event.clientX,y:event.clientY,
+      detail:event.detail,active:targetName(document.activeElement),focus:document.hasFocus(),
+      time:performance.now()});
+}
+for (const event of ['keydown','keyup','click','pointerdown','pointermove','pointerup','pointercancel',
+       'gotpointercapture','lostpointercapture','touchstart','touchend','touchcancel']){
+  window.addEventListener(event,log);
+}
+for(const type of ['blur','focus'])window.addEventListener(type,log,true);
+function snapshot(){
+  const styles=Object.fromEntries(controls.map(b=>[b.dataset.control,{
+    held:b.classList.contains('held'),label:b.querySelector('b').textContent,
+    color:getComputedStyle(b).backgroundColor
+  }]));
+  return {...state(),styles,clicks:clicks.slice(),trace:trace.splice(0)};
+}
+function prepare(isOld){
+  original=isOld;
+  controls.forEach(b=>{b.id=b.dataset.control});
+  clicks.length=0;
+  reset('fixture');
+  byId('surface').focus();
+  trace.length=0;
+}
+render();
+</script>
+</html>

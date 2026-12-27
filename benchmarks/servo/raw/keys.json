@@ -1,0 +1,497 @@
+[
+  {
+    "styles": {
+      "mute": {
+        "held": false,
+        "color": "rgb(255, 255, 255)",
+        "label": "Ready"
+      },
+      "brake": {
+        "label": "Ready",
+        "held": false,
+        "color": "rgb(255, 255, 255)"
+      },
+      "ability": {
+        "color": "rgb(255, 255, 255)",
+        "label": "Ready",
+        "held": false
+      },
+      "pause": {
+        "label": "Ready",
+        "color": "rgb(255, 255, 255)",
+        "held": false
+      }
+    },
+    "owner": null,
+    "ability": false,
+    "keys": [],
+    "focused": true,
+    "trace": [
+      {
+        "focus": true,
+        "active": "surface",
+        "target": "surface",
+        "repeat": false,
+        "type": "keydown",
+        "detail": 0,
+        "code": "Space",
+        "trusted": true,
+        "defaultPrevented": true,
+        "time": 1522.27
+      },
+      {
+        "repeat": false,
+        "code": "Tab",
+        "type": "keydown",
+        "time": 1541.57,
+        "trusted": true,
+        "defaultPrevented": false,
+        "focus": true,
+        "active": "surface",
+        "detail": 0,
+        "target": "surface"
+      },
+      {
+        "focus": true,
+        "target": "surface",
+        "detail": 0,
+        "defaultPrevented": false,
+        "type": "blur",
+        "time": 1542.45,
+        "active": "BODY",
+        "trusted": true
+      },
+      {
+        "detail": 0,
+        "type": "focus",
+        "time": 1542.48,
+        "defaultPrevented": false,
+        "target": "mute",
+        "active": "mute",
+        "trusted": true,
+        "focus": true
+      },
+      {
+        "defaultPrevented": false,
+        "trusted": true,
+        "time": 1562.08,
+        "detail": 0,
+        "type": "keyup",
+        "target": "mute",
+        "active": "mute",
+        "code": "Tab",
+        "repeat": false,
+        "focus": true
+      },
+      {
+        "target": "mute",
+        "type": "keydown",
+        "active": "mute",
+        "detail": 0,
+        "focus": true,
+        "repeat": false,
+        "defaultPrevented": false,
+        "code": "Tab",
+        "time": 1582,
+        "trusted": true
+      },
+      {
+        "active": "BODY",
+        "detail": 0,
+        "trusted": true,
+        "defaultPrevented": false,
+        "focus": true,
+        "target": "mute",
+        "type": "blur",
+        "time": 1582.8
+      },
+      {
+        "target": "pause",
+        "focus": true,
+        "detail": 0,
+        "trusted": true,
+        "type": "focus",
+        "time": 1582.85,
+        "defaultPrevented": false,
+        "active": "pause"
+      },
+      {
+        "code": "Tab",
+        "detail": 0,
+        "trusted": true,
+        "repeat": false,
+        "type": "keyup",
+        "target": "pause",
+        "defaultPrevented": false,
+        "focus": true,
+        "time": 1601.94,
+        "active": "pause"
+      },
+      {
+        "target": "pause",
+        "repeat": true,
+        "focus": true,
+        "detail": 0,
+        "time": 1622.28,
+        "type": "keydown",
+        "code": "Space",
+        "active": "pause",
+        "trusted": true,
+        "defaultPrevented": true
+      },
+      {
+        "trusted": true,
+        "defaultPrevented": false,
+        "type": "keyup",
+        "detail": 0,
+        "code": "Space",
+        "target": "pause",
+        "active": "pause",
+        "focus": true,
+        "time": 1642.2,
+        "repeat": false
+      }
+    ],
+    "active": "pause",
+    "gas": false,
+    "clicks": [],
+    "touch": false,
+    "pointers": {
+      "ability": [],
+      "brake": [],
+      "pause": [],
+      "mute": []
+    },
+    "brake": false
+  },
+  {
+    "styles": {
+      "mute": {
+        "label": "Ready",
+        "color": "rgb(255, 255, 255)",
+        "held": false
+      },
+      "pause": {
+        "color": "rgb(255, 255, 255)",
+        "held": false,
+        "label": "Ready"
+      },
+      "ability": {
+        "color": "rgb(255, 255, 255)",
+        "held": false,
+        "label": "Ready"
+      },
+      "brake": {
+        "color": "rgb(255, 255, 255)",
+        "held": false,
+        "label": "Ready"
+      }
+    },
+    "gas": false,
+    "focused": true,
+    "clicks": [],
+    "pointers": {
+      "pause": [],
+      "ability": [],
+      "brake": [],
+      "mute": []
+    },
+    "brake": false,
+    "ability": false,
+    "touch": false,
+    "owner": null,
+    "active": "pause",
+    "trace": [
+      {
+        "defaultPrevented": true,
+        "repeat": false,
+        "active": "surface",
+        "code": "Space",
+        "time": 296.58,
+        "focus": true,
+        "type": "keydown",
+        "trusted": true,
+        "target": "surface",
+        "detail": 0
+      },
+      {
+        "target": "surface",
+        "detail": 0,
+        "active": "surface",
+        "focus": true,
+        "code": "Tab",
+        "type": "keydown",
+        "defaultPrevented": false,
+        "time": 316.01,
+        "trusted": true,
+        "repeat": false
+      },
+      {
+        "target": "surface",
+        "time": 316.79,
+        "active": "BODY",
+        "focus": true,
+        "type": "blur",
+        "trusted": true,
+        "defaultPrevented": false,
+        "detail": 0
+      },
+      {
+        "active": "mute",
+        "trusted": true,
+        "target": "mute",
+        "defaultPrevented": false,
+        "focus": true,
+        "type": "focus",
+        "time": 316.82,
+        "detail": 0
+      },
+      {
+        "target": "mute",
+        "detail": 0,
+        "code": "Tab",
+        "trusted": true,
+        "focus": true,
+        "type": "keyup",
+        "repeat": false,
+        "time": 336.39,
+        "defaultPrevented": false,
+        "active": "mute"
+      },
+      {
+        "trusted": true,
+        "focus": true,
+        "code": "Tab",
+        "target": "mute",
+        "repeat": false,
+        "defaultPrevented": false,
+        "time": 356.28,
+        "active": "mute",
+        "type": "keydown",
+        "detail": 0
+      },
+      {
+        "defaultPrevented": false,
+        "detail": 0,
+        "type": "blur",
+        "focus": true,
+        "time": 356.94,
+        "trusted": true,
+        "target": "mute",
+        "active": "BODY"
+      },
+      {
+        "detail": 0,
+        "active": "pause",
+        "focus": true,
+        "defaultPrevented": false,
+        "time": 356.97,
+        "trusted": true,
+        "type": "focus",
+        "target": "pause"
+      },
+      {
+        "trusted": true,
+        "target": "pause",
+        "repeat": false,
+        "detail": 0,
+        "code": "Tab",
+        "type": "keyup",
+        "focus": true,
+        "time": 376.27,
+        "defaultPrevented": false,
+        "active": "pause"
+      },
+      {
+        "type": "keydown",
+        "repeat": true,
+        "target": "pause",
+        "detail": 0,
+        "trusted": true,
+        "defaultPrevented": true,
+        "time": 396.54,
+        "focus": true,
+        "code": "Space",
+        "active": "pause"
+      },
+      {
+        "repeat": false,
+        "code": "Space",
+        "type": "keyup",
+        "defaultPrevented": false,
+        "active": "pause",
+        "trusted": true,
+        "time": 416.5,
+        "detail": 0,
+        "target": "pause",
+        "focus": true
+      }
+    ],
+    "keys": []
+  },
+  {
+    "keys": [],
+    "focused": true,
+    "gas": false,
+    "pointers": {
+      "brake": [],
+      "mute": [],
+      "ability": [],
+      "pause": []
+    },
+    "active": "pause",
+    "owner": null,
+    "touch": false,
+    "ability": false,
+    "brake": false,
+    "trace": [
+      {
+        "time": 164.48,
+        "type": "keydown",
+        "trusted": true,
+        "active": "surface",
+        "code": "Space",
+        "repeat": false,
+        "defaultPrevented": true,
+        "focus": true,
+        "target": "surface",
+        "detail": 0
+      },
+      {
+        "trusted": true,
+        "time": 184.03,
+        "code": "Tab",
+        "detail": 0,
+        "target": "surface",
+        "focus": true,
+        "defaultPrevented": false,
+        "active": "surface",
+        "type": "keydown",
+        "repeat": false
+      },
+      {
+        "trusted": true,
+        "defaultPrevented": false,
+        "time": 185,
+        "focus": true,
+        "detail": 0,
+        "target": "surface",
+        "active": "BODY",
+        "type": "blur"
+      },
+      {
+        "detail": 0,
+        "type": "focus",
+        "time": 185.02,
+        "defaultPrevented": false,
+        "trusted": true,
+        "active": "mute",
+        "target": "mute",
+        "focus": true
+      },
+      {
+        "repeat": false,
+        "active": "mute",
+        "target": "mute",
+        "focus": true,
+        "type": "keyup",
+        "trusted": true,
+        "detail": 0,
+        "defaultPrevented": false,
+        "code": "Tab",
+        "time": 204.46
+      },
+      {
+        "active": "mute",
+        "target": "mute",
+        "focus": true,
+        "repeat": false,
+        "trusted": true,
+        "time": 224.25,
+        "detail": 0,
+        "defaultPrevented": false,
+        "type": "keydown",
+        "code": "Tab"
+      },
+      {
+        "detail": 0,
+        "active": "BODY",
+        "type": "blur",
+        "time": 224.99,
+        "focus": true,
+        "defaultPrevented": false,
+        "target": "mute",
+        "trusted": true
+      },
+      {
+        "focus": true,
+        "trusted": true,
+        "detail": 0,
+        "type": "focus",
+        "time": 225.01,
+        "active": "pause",
+        "target": "pause",
+        "defaultPrevented": false
+      },
+      {
+        "type": "keyup",
+        "focus": true,
+        "detail": 0,
+        "repeat": false,
+        "time": 244.3,
+        "active": "pause",
+        "code": "Tab",
+        "target": "pause",
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      {
+        "repeat": true,
+        "trusted": true,
+        "detail": 0,
+        "active": "pause",
+        "type": "keydown",
+        "time": 264.77,
+        "target": "pause",
+        "defaultPrevented": true,
+        "code": "Space",
+        "focus": true
+      },
+      {
+        "active": "pause",
+        "code": "Space",
+        "repeat": false,
+        "time": 284.85,
+        "target": "pause",
+        "focus": true,
+        "detail": 0,
+        "defaultPrevented": false,
+        "trusted": true,
+        "type": "keyup"
+      }
+    ],
+    "clicks": [],
+    "styles": {
+      "pause": {
+        "label": "Ready",
+        "held": false,
+        "color": "rgb(255, 255, 255)"
+      },
+      "ability": {
+        "label": "Ready",
+        "color": "rgb(255, 255, 255)",
+        "held": false
+      },
+      "brake": {
+        "held": false,
+        "label": "Ready",
+        "color": "rgb(255, 255, 255)"
+      },
+      "mute": {
+        "held": false,
+        "label": "Ready",
+        "color": "rgb(255, 255, 255)"
+      }
+    }
+  }
+]

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Field desk</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f2f5f3;color:#183730;font:16px/1.4 system-ui;margin:0}
+main{margin:6vh auto;max-width:700px;width:90%;padding:24px;border:1px solid #ccd9d1;border-radius:14px;background:white}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:25px;margin:0}
+.row{padding:20px 0;border-bottom:1px solid #d8e1de}small{display:block;color:#58665e}
+button{background:#e9f2ec;color:#135446;font:600 15px system-ui;padding:10px 15px;border:0;border-radius:6px}
+footer{margin-top:24px}#confirm{background:#134f43;color:white}
+#glass{position:fixed;inset:0;z-index:10;background:transparent}
+@media(max-width:480px){header,footer{align-items:flex-start;flex-direction:column}main{padding:18px}h1{font-size:22px}}
+</style>
+<main>
+<header><h1>Field assignments</h1><small>Thursday · 3 sites</small></header>
+<section class="row"><div>Oak Grove<small>Trail markings</small></div><button data-site="Oak Grove">Choose</button></section>
+<section class="row"><div>River Bend<small>Count nesting birds</small></div><button data-site="River Bend">Choose</button></section>
+<section class="row"><div>North Ridge<small>Map the path</small></div><button data-site="North Ridge">Choose</button></section>
+<footer><output>Choose a site</output><button id="confirm">Confirm</button></footer>
+</main>
+<div id="glass" hidden></div>
+<script>
+const statusNode = document.querySelector('output');
+let selected = '';
+for (const b of document.querySelectorAll('[data-site]')) {
+  b.onclick = () => {selected=b.dataset.site;statusNode.textContent='Selected '+selected};
+}
+document.querySelector('#confirm').onclick=()=>{
+  if (selected) statusNode.textContent='Assigned to '+selected;
+};
+</script>
+</html>
