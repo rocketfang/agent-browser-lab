@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { actionsFor, apply, reference, receipt, arms, faults, groups, verified, steps } from './protocol.mjs';
+import { actionsFor, apply, reference, receipt, arms, fleshArms, faults, groups, verified, steps } from './protocol.mjs';
+import { bloodPin, driverPin, measure } from './flesh-data.mjs';
 import { trial } from './trial.mjs';
 import { paired, score, probes } from './verify.mjs';
 
@@ -127,14 +128,14 @@ test('a failed step stops dispatch and a failed batch is never replayed', async 
   assert.throws(() => actionsFor('stale'));
 });
 
-function matrix() {
+function matrix(modes = arms) {
   const rows = [];
-  for (const arm of arms) for (const fault of faults) {
+  for (const arm of modes) for (const fault of faults) {
     const stale = fault === 'stale';
     const ok = !stale && fault !== 'partial';
     const completed = stale ? 1 : 4;
     const step = arm.startsWith('step-');
-    const observe = arm.endsWith('delta') ? 'delta' : arm === 'step-full' ? 'full' : 'none';
+    const observe = arm.endsWith('delta') ? 'delta' : arm.endsWith('-full') ? 'full' : 'none';
     const calls = step ? completed + Number(!ok) : 1;
     const trace = Array.from({ length: calls }, (_, i) => {
       const success = ok || i < calls - 1;
@@ -194,4 +195,52 @@ test('recompute warm runner ratios from paired published measurements', () => {
   assert.equal(paired(warm).medianRatio.toFixed(2), '4.20');
   assert.equal(paired(warm).ratioOfMedians.toFixed(2), '4.32');
   assert.throws(() => paired(warm.slice(1)));
+});
+
+test('Flesh measures only the verified native driver and its private browser', () => {
+  const ps = ' 40 1 900 /other\n 41 1 6000 /form-test\n 42 41 30000 /blood-browser\n';
+  const read = input => measure(input, 41, '/form-test', '/blood-browser', 40000);
+  assert.deepEqual(read(ps), { browser: 30000, browserProcesses: 1, driver: 6000, harness: 40000 });
+  assert.deepEqual(read(ps + '43 42 12000 /blood-browser\n'),
+    { browser: 42000, browserProcesses: 2, driver: 6000, harness: 40000 });
+  const named = ps + '43 42 12000 blood-browser\n';
+  assert.throws(() => read(named));
+  assert.equal(measure(named, 41, '/form-test', '/blood-browser', 40000,
+    pid => pid === 43 ? '/blood-browser' : '').browser, 42000);
+  assert.throws(() => measure(named, 41, '/form-test', '/blood-browser', 40000,
+    () => '/old/blood-browser'));
+  assert.throws(() => read(ps.replace('blood-browser', 'chrome-headless-shell')));
+  assert.throws(() => read(ps.replace('42 41', '42 40')));
+  assert.throws(() => read(ps + '43 42 110 /unaccounted\n'));
+});
+
+test('Flesh verifies its own 100 saves and 20 probes without accepting a reference run', () => {
+  const rssKiB = { browser: 32000, browserProcesses: 2, driver: 6500, harness: 41000 };
+  const make = () => {
+    const data = { version: 3, platform: 'darwin-arm64', bloodwright: '0.1.1',
+      browserVersion: 'blood-browser 0.1.10', driverSha256: driverPin, browserSha256: bloodPin,
+      blocks: 4, launches: [], rows: [], probes: matrix(fleshArms) };
+    for (let block = 0; block < 4; block++) {
+      data.launches.push({ block, label: 'bloodwright', firstSaveMs: 10, rssKiB });
+      for (let visit = 0; visit < 5; visit++) for (const arm of fleshArms) {
+        data.rows.push({ ...saved, arm, block, visit, openMs: 5, actionMs: 3,
+          calls: arm.startsWith('step-') ? 4 : 1, bytes: 110, deltas: 0, rssKiB });
+      }
+    }
+    return data;
+  };
+  const summary = score(make());
+  assert.equal(summary['batch-full'].saves, 20);
+  assert.equal(summary['batch-delta'].pairRssKiB, 38500);
+  assert.equal(summary.playwright, undefined);
+  for (const mutate of [
+    d => { d.chromiumSha256 = bloodPin; }, d => { d.browserSha256 = driverPin; },
+    d => { d.rows[0].arm = 'playwright'; }, d => { d.rows[0].rssKiB = {}; },
+    d => d.probes.pop(), d => { d.probes.at(-1).trace[0].observe = 'none'; },
+    d => { d.rows[2].writes = ['Wrong']; }, d => d.rows.pop(),
+  ]) {
+    const data = make();
+    mutate(data);
+    assert.throws(() => score(data));
+  }
 });

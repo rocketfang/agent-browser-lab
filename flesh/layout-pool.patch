@@ -1,0 +1,167 @@
+Local build experiment for Blood 0.0.21 (37743b769c9addf5c6ed0357caede6d6e8979992).
+Deduplicate nominal layout keys during a single program build.
+Keep query inputs intact and skip the shared close snapshot.
+
+MIT License
+
+Copyright (c) 2026 Anomaly
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- a/compiler/query/close.blood
++++ b/compiler/query/close.blood
+@@ -73,0 +74 @@
++    flesh_seen_layouts: Set<u64> = Set.new()
+@@ -106,0 +108 @@
++    flesh_pool: FleshLayoutPool = FleshLayoutPool {}
+@@ -301 +303,6 @@
+-                close_nominals(mut ctx, mut f.rows, answer.nominals)?
++                if from_pre && !pre.flesh_pool.order.is_empty() {
++                    let at = pre.index.get_cloned(key) ?? fail blood_core.ReadFault.Inconsistent
++                    flesh_read_layouts(mut ctx, mut f.rows, pre.flesh_pool, at.to_u64())?
++                } else {
++                    close_nominals(mut ctx, mut f.rows, answer.nominals)?
++                }
+@@ -313,0 +321,10 @@
++    }
++    // Keep one copy in first walk order for the program's ordered union.
++    // Input and output hashes of each unmodified unit stay the same.
++    if from_pre && !pre.flesh_pool.order.is_empty() {
++        let at = pre.index.get_cloned(key) ?? fail blood_core.ReadFault.Inconsistent
++        let kept: Vec<blood.link.CanonInstKey> = []
++        for pos in pre.flesh_pool.order[at.to_u64()] {
++            if cone.flesh_seen_layouts.insert(pos) { kept.push(pre.flesh_pool.keys[pos].clone()) }
++        }
++        answer.nominals = move kept
+@@ -3049,0 +3067,35 @@
++
++/// Local Flesh experiment. One canonical copy of each nominal key for this
++/// close. Keep the per-slot order on failure so retries see the same reads.
++struct FleshLayoutPool {
++    ids: Map<Vec<u8>, u64> = Map.new()
++    keys: Vec<blood.link.CanonInstKey> = []
++    order: Vec<Vec<u64>> = []
++}
++
++fn FleshLayoutPool.save(mut pool: FleshLayoutPool, at: u64, mut value: PredecodedUnit) {
++    let incoming = std.mem.replace<Vec<blood.link.CanonInstKey>>(mut value.body.nominals, [])
++    let order = Vec.with_capacity<u64>(incoming.len())
++    for k in move incoming {
++        let wire = blood_core.packed(k)
++        if pool.ids.get_cloned(wire) is .Some(pos) {
++            order.push(pos)
++        } else {
++            let pos = pool.keys.len()
++            pool.ids.insert(move wire, pos)
++            pool.keys.push(move k)
++            order.push(pos)
++        }
++    }
++    pool.order[at] = move order
++}
++
++priv fn flesh_read_layouts<R: blood_core.Reads + FrontReads>(mut ctx: R, mut rows: SigsView, pool: FleshLayoutPool, at: u64) fails { blood_core.ReadFault } {
++    let waiting: Option<blood_core.ReadFault> = .None
++    for pos in pool.order[at] {
++        let key: view blood.link.CanonInstKey = pool.keys[pos]
++        unit_layout_row(mut ctx, mut rows, key.def, mut waiting)?
++        for dep in key.defs { unit_layout_row(mut ctx, mut rows, dep, mut waiting)? }
++    }
++    if waiting is .Some(fault) { fail fault }
++}
+--- a/compiler/query/session/close.blood
++++ b/compiler/query/session/close.blood
+@@ -351,20 +351,6 @@
+-priv fn flush_lazy_close_batch(mut wave: Wave, mut raw_batch: Vec<RawLazyChecked>, mut slots: Vec<Option<PredecodedUnit>>, mut index: Map<DevKey, u32>) fails { QueryFault } {
+-    if raw_batch.len() == 0 { return }
+-    if raw_batch.len() < CLOSE_PREDECODE_PAR_MIN {
+-        for item in raw_batch {
+-            let .Some(hit) = predecode_lazy_close_unit(wave.computed, item.key, item.bytes.view_of()) else { continue }
+-            index.insert(item.key, item.slot.to_u32())
+-            slots[item.slot] = .Some(move hit)
+-        }
+-        raw_batch.clear()
+-        return
+-    }
+-    let decoded = predecode_close_parallel(mut wave, raw_batch.len(), .Lazy { items: raw_batch.view_of() })?
+-    let j: u64 = 0
+-    for slot in move decoded {
+-        let target = raw_batch[j].slot
+-        let key = raw_batch[j].key
+-        j += 1
+-        let hit = match move slot { .Some(v) => v, .None => continue }
+-        index.insert(key, target.to_u32())
+-        slots[target] = .Some(move hit)
++priv fn flush_lazy_close_batch(mut wave: Wave, mut raw_batch: Vec<RawLazyChecked>, mut slots: Vec<Option<PredecodedUnit>>, mut index: Map<DevKey, u32>, mut pool: FleshLayoutPool) fails { QueryFault } {
++    for item in raw_batch {
++        let .Some(hit) = predecode_lazy_close_unit(wave.computed, item.key, item.bytes.view_of()) else { continue }
++        pool.save(item.slot, mut hit)
++        index.insert(item.key, item.slot.to_u32())
++        slots[item.slot] = .Some(move hit)
+@@ -500,5 +486 @@
+-    if lazy_jobs.len() == 0 && raw_batch.len() == 0 && resident_indices.len() == n {
+-        let pre = predecode_close_units(mut wave, resident_keys.view_of())?
+-        pre.track_reads = track_reads
+-        return (move pre, move reads)
+-    }
++    // Decode one at a time, interning before accepting the next row.
+@@ -507,10 +489,8 @@
+-    if resident_keys.len() != 0 {
+-        let res_pre = predecode_close_units(mut wave, resident_keys.view_of())?
+-        let ri: u64 = 0
+-        for slot in move res_pre.slots {
+-            let target = resident_indices[ri]
+-            ri += 1
+-            let hit = match move slot { .Some(v) => v, .None => continue }
+-            index.insert(units[target].key, target.to_u32())
+-            slots[target] = .Some(move hit)
+-        }
++    let pool = FleshLayoutPool { order: [Vec.new<u64>() for _ in 0..n] }
++    for ri in 0..resident_keys.len() {
++        let key = resident_keys[ri]
++        let target = resident_indices[ri]
++        let .Some(hit) = predecode_close_unit(wave.computed, key) else { continue }
++        pool.save(target, mut hit)
++        index.insert(key, target.to_u32())
++        slots[target] = .Some(move hit)
+@@ -519 +499 @@
+-        flush_lazy_close_batch(mut wave, mut raw_batch, mut slots, mut index)?
++        flush_lazy_close_batch(mut wave, mut raw_batch, mut slots, mut index, mut pool)?
+@@ -545 +525 @@
+-                    flush_lazy_close_batch(mut wave, mut raw_batch, mut slots, mut index)?
++                    flush_lazy_close_batch(mut wave, mut raw_batch, mut slots, mut index, mut pool)?
+@@ -551,2 +531,3 @@
+-    flush_lazy_close_batch(mut wave, mut raw_batch, mut slots, mut index)?
+-    (ClosePredecoded { slots: move slots, index, track_reads }, move reads)
++    flush_lazy_close_batch(mut wave, mut raw_batch, mut slots, mut index, mut pool)?
++    pool.ids = Map.new()
++    (ClosePredecoded { slots: move slots, index, track_reads, flesh_pool: move pool }, move reads)
+@@ -669 +650,2 @@
+-            for key in hit.body.nominals {
++            for pos in pre.flesh_pool.order[at.to_u64()] {
++                let key: view blood.link.CanonInstKey = pre.flesh_pool.keys[pos]
+@@ -685 +667,2 @@
+-            for key in hit.body.nominals {
++            for pos in pre.flesh_pool.order[i] {
++                let key: view blood.link.CanonInstKey = pre.flesh_pool.keys[pos]
+@@ -767,2 +750,2 @@
+-    let disk_dir = if !bypass { cs.cache_dir.clone() } else { "" }
+-    let writable = !bypass && cs.close_cache_writable
++    let disk_dir = ""
++    let writable = false

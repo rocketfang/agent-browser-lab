@@ -1,0 +1,289 @@
+/// Flesh adapter for Blood Browser 0.1.12. Compiled in the web namespace
+/// to reuse the engine's input pipeline without evaluating helper scripts.
+namespace web
+
+/// A disabled JS binding must fail explicitly, including when invoked via
+/// an iterator or frame proxy. The full platform profile never calls this.
+pub fn flesh_unavailable(mut rt: js.Runtime, _id: u32, _base: u32, _argc: u32) -> bool {
+    rt.threw(rt.type_error("Unsupported API in Flesh forms").v)
+}
+
+priv fn unavailable() -> LoadError {
+    LoadError { kind: .NoSuchElement, message: "target unavailable" }
+}
+
+priv fn flesh_hidden(d: dom.Document, node: base.NodeId) -> bool {
+    let at = node
+    while at.is_some() {
+        if has_html(d, at, "hidden") || ha(d, at, "aria-hidden") == "true" { return true }
+        at = d.at(at).parent
+    }
+    false
+}
+
+pub fn flesh_visible(mut h: Host, node: base.NodeId) -> bool {
+    !flesh_hidden(h.doc, node) && input_bounds(mut h, node).is_some()
+}
+
+pub fn Page.flesh_connected(mut p: Page, node: base.NodeId, root: js.Root) -> bool {
+    let top = p.top
+    let h = p.open_heap(top) ?? return false
+    let own = p.runtimes[h.ix].owns(root)
+    p.close_heap(h)
+    own && node.ix < p.host.doc.nodes.len() && connected(p.host.doc, node)
+}
+
+pub fn Page.flesh_release(mut p: Page, root: js.Root) {
+    let top = p.top
+    if p.open_heap(top) is .Some(h) {
+        p.runtimes[h.ix].unroot(root)
+        p.close_heap(h)
+    }
+}
+
+priv fn flesh_text_field(d: dom.Document, node: base.NodeId) -> bool {
+    let tag = html_tag(d, node)
+    tag == "textarea" || tag == "input" && (input_type(d, node) is "text" | "url" | "search" | "tel" | "email")
+}
+
+pub fn Page.flesh_value_is(mut p: Page, node: base.NodeId, value: str) -> bool {
+    if !flesh_text_field(p.host.doc, node) { return false }
+    let top = p.top
+    let h = p.open_heap(top) ?? return false
+    let ok = edit_value(p.runtimes[h.ix], node) == value
+    p.close_heap(h)
+    ok
+}
+
+pub fn flesh_blocked(d: dom.Document, node: base.NodeId) -> bool {
+    if control_disabled(d, node) { return true }
+    let ancestor = node
+    while ancestor.is_some() {
+        if has_html(d, ancestor, "inert") || ha(d, ancestor, "aria-disabled") == "true" { return true }
+        ancestor = d.at(ancestor).parent
+    }
+    false
+}
+
+/// A list can recycle a DOM node for another record between events. Keep
+/// the locator as well as the node. An empty guard preserves raw input.
+priv struct FleshGuard {
+    owner: base.NodeId = base.NO_NODE
+    point: base.Point = base.Point { x: 0.0, y: 0.0 }
+    rule: Option<css.SelectorList> = .None
+}
+
+priv fn flesh_contact(mut h: Host, node: base.NodeId, guard: FleshGuard) -> bool {
+    if guard.owner.is_none() { return true }
+    if node.is_none() || !connected(h.doc, node) || h.view.phase is .Requested { return false }
+    if !h.doc.is_inclusive_ancestor(guard.owner, node) { return false }
+    if guard.rule is .Some(list) {
+        let matches = css.query(h.doc, h.doc.root, list, false)
+        if matches.len() != 1 || matches[0] != guard.owner { return false }
+    }
+    if flesh_hidden(h.doc, node) || flesh_blocked(h.doc, node) { return false }
+    pointer_hit(mut h, guard.point.x, guard.point.y) == node
+}
+
+priv fn flesh_pointer_click(mut rt: js.Runtime, node: base.NodeId, owner: base.NodeId, point: base.Point, selector: str, twice: bool) -> bool {
+    let guard = FleshGuard { owner: if owner.is_none() { node } else { owner }, point }
+    if !selector.is_empty() {
+        let list = css.parse_selector(selector) ?? return false
+        guard.rule = .Some(move list)
+    }
+    if !flesh_contact(mut rt.host, node, guard) { return false }
+    // The hit can be a descendant of the locator. Keep both nodes alive
+    // through event handlers to prevent reuse of the arena slot.
+    let wrapper = wrap_node(mut rt, node)
+    let pin = rt.root(wrapper)
+    defer { rt.unroot(pin) }
+    input_move(mut rt, node, point)
+    if !input_click(mut rt, node, guard, 1) { return false }
+    if twice { return input_click(mut rt, node, guard, 2) }
+    true
+}
+
+priv fn type_field(mut rt: js.Runtime, node: base.NodeId, value: str) -> bool {
+    if !flesh_text_field(rt.host.doc, node) || has_html(rt.host.doc, node, "readonly") { return false }
+    user_focus(mut rt, node)
+    if !connected(rt.host.doc, node) || key_node(rt.host) != node { return false }
+    select_all(mut rt, node)
+    if value.is_empty() {
+        let _ = input_key(mut rt, node, "Backspace")
+    } else { user_text(mut rt, value) }
+    connected(rt.host.doc, node) && edit_value(rt, node) == value
+}
+
+pub fn flesh_focused(h: Host, n: base.NodeId) -> bool { input_focused(h) == n }
+
+/// Link a Space activation to its original, uncanceled down. Repeats never
+/// arm a new target. Blurring the control disarms it, even on focus return.
+priv struct FleshSpace { owner: base.NodeId = base.NO_NODE, moves: u64 = 0 }
+
+priv fn flesh_key_event(mut rt: js.Runtime, initial: base.NodeId, key: str, down: bool, repeat: bool,
+    mut space: FleshSpace) -> bool {
+    rt.host.events.input.pointer_focus = false
+    let old = rt.host.events.input.keyboard_focus
+    rt.host.events.input.keyboard_focus = true
+    defer { rt.host.events.input.keyboard_focus = old }
+    if initial.is_some() {
+        if !can_focus(rt.host.doc, initial) || !modal_focusable(rt.host, active_modal(rt.host.doc), initial) { return false }
+        input_focus(mut rt, initial)
+        if input_focused(rt.host) != initial { return false }
+    }
+    let k = key_info(key)
+    k.repeat = repeat
+    let n = key_node(rt.host)
+    if down {
+        if k.key != "Escape" { dialog_gesture(mut rt.host) }
+        let moves = rt.host.html_api.focus_moves
+        if !key_notify(mut rt, n, "keydown", k) { return true }
+        // A handler can focus a different button or replace the first one.
+        if key_node(rt.host) != n || moves != rt.host.html_api.focus_moves || !connected(rt.host.doc, n) { return true }
+        if k.character != 0 && !k.ctrl && !k.meta && !k.alt && !key_notify(mut rt, n, "keypress", k) { return true }
+        if key_node(rt.host) != n || moves != rt.host.html_api.focus_moves || !connected(rt.host.doc, n) { return true }
+        if k.key == " " && !repeat { space.owner = n; space.moves = moves }
+        key_default(mut rt, n, k)
+        return true
+    }
+    let allowed = key_notify(mut rt, n, "keyup", k)
+    if k.key == " " {
+        let armed = space.owner == n && space.moves == rt.host.html_api.focus_moves
+        space.owner = base.NO_NODE
+        if allowed && armed && input_focused(rt.host) == n && !flesh_blocked(rt.host.doc, n) &&
+            ((html_tag(rt.host.doc, n) is "button" | "summary") ||
+             (html_tag(rt.host.doc, n) == "input" && input_type(rt.host.doc, n) is "checkbox" | "radio" | "button" | "submit" | "reset")) {
+            synthetic_click(mut rt, n, true)
+        }
+    }
+    true
+}
+
+/// Run one native input task per event, including its microtask checkpoint.
+/// A navigation during the sequence must never deliver its tail to a new page.
+priv fn flesh_keys(mut p: Page, node: base.NodeId, root: js.Root, events: Vec<(str, bool, bool)>, until: u64)
+    fails { LoadError } {
+    let first = node
+    let space = FleshSpace {}
+    for (key, down, repeat) in events {
+        if now() >= until || pending_navigation(mut p) { fail unavailable() }
+        let top = p.top
+        let h = p.open_heap(top) ?? fail unavailable()
+        p.runtimes[h.ix].set_deadline(until)
+        let ok = p.runtimes[h.ix].owns(root) &&
+            flesh_key_event(mut p.runtimes[h.ix], first, key, down, repeat, mut space)
+        p.close_heap(h)
+        if !ok || now() >= until { fail unavailable() }
+        first = base.NO_NODE
+    }
+    if pending_navigation(mut p) {
+        while p.host.view.phase is .Requested {
+            if !p.pump(until) { fail unavailable() }
+        }
+        let now_ns = now()
+        if now_ns >= until { fail unavailable() }
+        p.wait(.Load, (until - now_ns) / 1_000_000)?
+    }
+}
+
+/// Ask the scheduler for a frame, then wait for its completion, including
+/// callbacks and layout. A network event alone never proves stability.
+/// An idle page may have a frame available immediately.
+priv fn flesh_frame(mut p: Page, until: u64) fails { LoadError } {
+    let doc = p.host.at
+    let start = now()
+    p.host.request_frame(0.0)
+    while p.pump(until) {
+        if p.host.at != doc { fail unavailable() }
+        if p.host.scheduler.frames.lookup(doc) is .Some(done) && done.0 > start { return }
+    }
+    fail unavailable()
+}
+
+/// Keep the original node pinned while scrolling and rechecking its locator.
+/// Nothing in the readiness loop dispatches the requested input.
+pub struct FleshAim {
+    pub hit: base.NodeId
+    pub point: base.Point
+    pub revealed: bool
+}
+
+pub fn Page.flesh_ready(mut p: Page, node: base.NodeId, root: js.Root, op: str, until: u64)
+    -> FleshAim fails { LoadError } {
+    p.host.deadline = until
+    let before: Option<base.Rect> = .None
+    let revealed = false
+    loop {
+        if now() >= until || !p.flesh_connected(node, root) { fail unavailable() }
+        // Wait only before dispatch. A click or input already attempted may
+        // have changed the page, even when it returned an error.
+        if flesh_hidden(p.host.doc, node) || flesh_blocked(p.host.doc, node) ||
+            (op == "fill" && has_html(p.host.doc, node, "readonly")) {
+            before = .None
+            input_frame(mut p, until)
+            continue
+        }
+        let .Some(r) = input_bounds(mut p.host, node) else {
+            before = .None
+            input_frame(mut p, until)
+            continue
+        }
+        let screen = base.Rect { x: 0.0, y: 0.0, w: p.host.view.size.w, h: p.host.view.size.h }
+        let rect = r.intersect(screen)
+        if !rect.is_empty() {
+            let stable = if before is .Some(old) { old == r } else { false }
+            if !stable {
+                before = .Some(r)
+                flesh_frame(mut p, until)?
+                continue
+            }
+            let x = rect.x + rect.w * 0.5
+            let y = rect.y + rect.h * 0.5
+            let hit = hit_test(mut p.host, x, y)
+            if hit.is_some() && p.host.doc.is_inclusive_ancestor(node, hit) {
+                return FleshAim { hit, point: base.Point { x, y }, revealed }
+            }
+        }
+        // A point inside the viewport can still be clipped by an ancestor.
+        // The engine reveals inner scrollports first and leaves visible axes
+        // alone. Let scroll handlers run before measuring fresh stable bounds.
+        scroll_to_node(mut p.host, node)
+        revealed = true
+        before = .None
+        flesh_frame(mut p, until)?
+    }
+}
+
+/// Dispatch once. An error after this boundary may already have had effects.
+pub fn Page.flesh_input(mut p: Page, node: base.NodeId, root: js.Root, aim: FleshAim, op: str, value: str, selector: str, events: Vec<(str, bool, bool)>, until: u64)
+    fails { LoadError } {
+    if now() >= until { fail unavailable() }
+    if op == "fill" {
+        let top = p.top
+        let h = p.open_heap(top) ?? fail unavailable()
+        p.runtimes[h.ix].set_deadline(until)
+        let ok = type_field(mut p.runtimes[h.ix], node, value)
+        p.close_heap(h)
+        if !ok { fail unavailable() }
+        return
+    }
+    if op == "keySequence" {
+        flesh_keys(mut p, node, root, events, until)?
+        return
+    }
+    if op == "press" && key_info(value).key == " " {
+        flesh_keys(mut p, node, root, [(base.own(value), true, false), (base.own(value), false, false)], until)?
+        return
+    }
+    if op == "press" {
+        send_input(mut p, InputAction { kind: .Key, node, text: base.own(value) })?
+        return
+    }
+    let kind: InputKind = match op {
+        "hover" => .Move
+        "dblclick" => .Double
+        "click" => .Click
+        _ => fail unavailable()
+    }
+    send_input(mut p, InputAction { kind, node: aim.hit, flesh_owner: node, text: base.own(selector), at: aim.point })?
+}

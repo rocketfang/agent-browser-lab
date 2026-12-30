@@ -1,0 +1,24 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f6fa; color: #192632; font: 15px/1.35 Arial, sans-serif }
+header { display: flex; align-items: center; justify-content: space-between; padding: 18px 6%; background: #183046; color: white }
+header strong { font-size: 20px }
+main { width: 88%; max-width: 1060px; margin: 24px auto }
+section, article { background: white; border: 1px solid #d5dde5; border-radius: 8px; padding: 16px; margin: 12px 0 }
+h1 { font-size: 26px; margin: 0 0 16px }
+h2 { font-size: 18px; margin: 6px 0 10px }
+p, output { display: block; margin: 8px 0 }
+#receipt { color: #11613d; font-weight: bold }
+#problem { color: #aa351e }
+input, button { font: inherit; border-radius: 5px; padding: 7px 12px; margin: 3px 8px 3px 0 }
+input { border: 1px solid #9aacbd; width: 245px; color: inherit; background: white }
+button { background: #215cac; border: 1px solid #1a4a87; color: white; cursor: pointer }
+button:disabled { background: #65788a }
+table { border-collapse: collapse; width: 100% }
+th, td { padding: 4px 12px; text-align: left; border-bottom: 1px solid #d5dde5 }
+th { background: #e0eaf5; position: sticky; top: 0; z-index: 1 }
+tr:nth-child(even) { background: #f4f7fb }
+.scroll { overflow: auto; max-height: 305px; background: white; border: 1px solid #d5dde5 }
+.cards { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr) }
+.cards article { margin: 0 }
+.CodeMirror { height: 240px; border: 1px solid #b9cada; padding: 10px; font-size: 16px }
+small { font-size: 13px }

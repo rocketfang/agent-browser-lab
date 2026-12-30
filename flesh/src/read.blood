@@ -1,0 +1,44 @@
+namespace flesh
+
+/// A single read observes all requested nodes without advancing the event
+/// loop. Never click, run a supplied script or disturb the delta baseline.
+priv fn read_selectors(args: std.json.Cursor) -> Vec<css.SelectorList> fails { std.json.Bad, BrowserError } {
+    let items = args.field("selectors")?
+    let selectors: Vec<css.SelectorList> = []
+    while items.next_elem()? is .Some(item) {
+        let s = item.as_str()?
+        if selectors.len() >= 64 || s.is_empty() || s.len() > 2048 { fail problem("selector limit") }
+        let list = css.parse_selector(s) ?? fail problem("bad selector")
+        selectors.push(move list)
+    }
+    if selectors.is_empty() { fail problem("empty read") }
+    selectors
+}
+
+priv struct TextRead { texts: Vec<str> = [], index: u64 = 0, error: str = "" }
+
+priv fn read_text(d: dom.Document, selectors: Vec<css.SelectorList>) -> Receipt {
+    let read = collect_text(d, selectors)
+    if !read.error.is_empty() {
+        return Receipt { ok: false, body: "{\"ok\":false,\"index\":${read.index},\"error\":${std.json.encode(read.error)}}" }
+    }
+    Receipt { ok: true, body: "{\"ok\":true,\"texts\":[${std.text.join(read.texts, ",")}]}" }
+}
+
+priv fn collect_text(d: dom.Document, selectors: Vec<css.SelectorList>) -> TextRead {
+    let texts: Vec<str> = []
+    let total: u64 = 0
+    for list in selectors {
+        let nodes = css.query(d, d.root, list, false)
+        if nodes.len() > 1 { return TextRead { index: texts.len(), error: "ambiguous target" } }
+        if nodes.is_empty() {
+            texts.push("null")
+            continue
+        }
+        let content = d.text_content(nodes[0])
+        total += content.len()
+        if content.len() > 4096 || total > 65536 { return TextRead { index: texts.len(), error: "text limit" } }
+        texts.push(std.json.encode(content))
+    }
+    TextRead { texts: move texts }
+}

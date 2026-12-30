@@ -1,0 +1,168 @@
+namespace flesh
+
+priv const TEST_ORIGIN: str = "http://127.0.0.1:8171"
+
+priv fn test_call(args: str) -> str {
+    "{\"jsonrpc\":\"2.0\",\"id\":\"probe\",\"method\":\"tools/call\",\"params\":{\"name\":\"flesh_step\",\"arguments\":$args}}"
+}
+
+test "legacy lifecycle gates all dispatch, including notifications" {
+    let client = Client {}
+    let call = test_call("{}")
+    assert parse_rpc(mut client, call, TEST_ORIGIN)?.reply.contains("-32600")
+    let start = r#"{"jsonrpc":"2.0","id":8,"method":"initialize","params":{"protocolVersion":"2025-11-25"}}"#
+    let ready = r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#
+    assert parse_rpc(mut client, start, TEST_ORIGIN)?.reply.contains(r#""id":8,"result""#)
+    assert parse_rpc(mut client, call, TEST_ORIGIN)?.plan.is_none()
+    assert parse_rpc(mut client, ready, TEST_ORIGIN)?.reply == ""
+    let no_id = call.replace(r#""id":"probe","#, "")
+    let ignored = parse_rpc(mut client, no_id, TEST_ORIGIN)?
+    assert ignored.reply == "" && ignored.plan.is_none()
+    assert parse_rpc(mut client, call, TEST_ORIGIN)?.plan.is_some()
+    assert parse_rpc(mut client, start, TEST_ORIGIN)?.reply.contains("-32600")
+}
+
+test "modern discovery and tool catalog are parseable JSON-RPC" {
+    let client = Client {}
+    let discovery = r#"{"jsonrpc":"2.0","id":"d","method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}}"#
+    let reply = parse_rpc(mut client, discovery, TEST_ORIGIN)?
+    let payload = std.json.Cursor.new(reply.reply).field("result")?
+    assert payload.field("resultType")?.as_str()? == "complete"
+    assert payload.field("_meta")?.field("io.modelcontextprotocol/serverInfo")?.field("name")?.as_str()? == "flesh"
+    let list = discovery.replace("server/discover", "tools/list")
+    let catalog = parse_rpc(mut client, list, TEST_ORIGIN)?
+    let items = std.json.Cursor.new(catalog.reply).field("result")?.field("tools")?
+    let names: Vec<str> = []
+    while items.next_elem()? is .Some(tool) { names.push(tool.field("name")?.as_str()?) }
+    assert names == ["flesh_step", "flesh_screenshot", "flesh_read"]
+    let invalid = list.replace("2026-07-28", "unsupported")
+    assert parse_rpc(mut client, invalid, TEST_ORIGIN)?.reply.contains("-32022")
+}
+
+test "reject an invalid suffix before dispatching a valid prefix" {
+    let client = Client { initialized: true, ready: true }
+    let cases: Vec<str> = [
+        r#"{"reset":false,"reset":true}"#
+        r##"{"actions":[{"op":"click","selector":"#save"},{"op":"unknown"}]}"##
+        r#"{"actions":[{"op":"goto","url":"http://127.0.0.1:8171@other/"}]}"#
+        r#"{"actions":[{"op":"goto","url":"http://127.0.0.1:81710/"}]}"#
+        r#"{"actions":[{"op":"goto","url":"file:///tmp/"}]}"#
+        r##"{"actions":[{"op":"fill","selector":"#field"}]}"##
+        r#"{"actions":[{"op":"click","role":"button","name":"Save","ref":"e1"}]}"#
+        r#"{"actions":[{"op":"click","role":"button"}]}"#
+        r##"{"actions":[{"op":"click","selector":"#one","selector":"#two"}]}"##
+        r#"{"actions":[{"op":"press","ref":"e1","value":""}]}"#
+        r#"{"actions":[{"op":"press","ref":"e1","events":[],"value":"Space"}]}"#
+        r#"{"actions":[{"op":"keySequence","ref":"e1","events":[]}]}"#
+        r#"{"actions":[{"op":"keySequence","ref":"e1","events":[{"type":"down","key":"Space"}]}]}"#
+        r#"{"actions":[{"op":"keySequence","ref":"e1","events":[{"type":"up","key":"Tab"}]}]}"#
+        r#"{"actions":[{"op":"keySequence","ref":"e1","events":[{"type":"down","key":"Space","key":"Tab"}]}]}"#
+        r#"{"actions":{},"observe":"delta"}"#
+        r#"{"observe":"raw"}"#
+    ]
+    for args in cases {
+        let request = parse_rpc(mut client, test_call(args), TEST_ORIGIN)?
+        assert request.plan.is_none() && !request.screenshot
+        assert request.reply.contains("-32602")
+    }
+}
+
+test "JSON escapes, Unicode and role names survive parsing" {
+    let client = Client { initialized: true, ready: true }
+    let args = r#"{"reset":true,"actions":[{"op":"goto","url":"http://127.0.0.1:8171/app"},{"op":"fill","role":"textbox","name":"Team   name","value":"S\u00e3o 午"},{"op":"click","ref":"e8"}]}"#
+    let request = parse_rpc(mut client, test_call(args), TEST_ORIGIN)?
+    if request.plan is .Some(p) {
+        assert p.reset && p.observe == "delta" && p.steps.len() == 3
+        assert p.steps[1].value == "São 午" && p.steps[1].name == "Team name"
+        assert p.steps[2].key == "e8"
+    } else { assert false }
+}
+
+test "a partial batch loses its delta baseline and never claims the write is safe to repeat" {
+    let doc = DocumentState {}
+    let page = r#"{"title":"Draft","elements":[],"truncated":false}"#
+    let _ = observe_changes(mut doc.previous, page, false)?
+    let receipt = failed(mut doc, 4, "missing \"record\"")
+    assert !receipt.ok && doc.previous.is_none()
+    let text = tool_result("32", receipt, false)
+    let payload = std.json.Cursor.new(text).field("result")?
+    assert payload.field("isError")?.as_bool()?
+    let cursor = std.json.Cursor.new(receipt.body)
+    assert cursor.field("completed")?.as_i64()? == 4
+    assert !cursor.field("retrySafe")?.as_bool()?
+    assert cursor.field("error")?.as_str()? == "missing \"record\""
+    assert observe_changes(mut doc.previous, page, false)?.contains(r#""kind":"full""#)
+}
+
+test "an explicit origin is one canonical loopback authority" {
+    assert allowed_origin(TEST_ORIGIN)
+    assert !allowed_origin("http://127.0.0.1:08171")
+    assert !allowed_origin("http://127.0.0.1:65536")
+    assert !allowed_origin("http://127.0.0.1:0")
+    assert !allowed_origin("https://127.0.0.1:8171")
+    assert !allowed_origin("http://127.0.0.1:8171/")
+}
+
+test "viewport dimensions are canonical and bounded before allocation" {
+    let size = parse_viewport("390x844") ?? Viewport {}
+    assert size.w == 390 && size.h == 844
+    assert parse_viewport("1920x1080").is_some()
+    for bad in ["", "0x480", "800X600", "800x", "200x0199", "960x600x2", "1920x1081", "9999999999x400"] {
+        assert parse_viewport(bad).is_none()
+    }
+}
+
+test "a read validates every selector without claiming an operation ID" {
+    let client = Client { initialized: true, ready: true, history_bytes: 2097152 }
+    let call = test_call(r##"{"selectors":["#answer", "main h1"]}"##).replace("flesh_step", "flesh_read")
+    let request = parse_rpc(mut client, call, TEST_ORIGIN)?
+    assert request.selectors.len() == 2 && request.plan.is_none() && !request.screenshot
+    for args in [r#"{}"#, r#"{"selectors":[]}"#, r#"{"selectors":["a", 2]}"#,
+                 r#"{"selectors":["a"],"reset":true}"#, r#"{"selectors":["a"],"selectors":["b"]}"#] {
+        let bad = test_call(args).replace("flesh_step", "flesh_read")
+        assert parse_rpc(mut client, bad, TEST_ORIGIN)?.reply.contains("-32602")
+    }
+    assert client.dispatched.len() == 0
+}
+
+test "only reserve valid plans, then refuse repeated request or operation identities" {
+    let client = Client { initialized: true, ready: true }
+    let call = test_call(r##"{"operationId":"one","actions":[{"op":"click","selector":"#save"}]}"##)
+    for bad in [r#"{"operationId":"one","actions":[{"op":"unknown"}]}"#,
+                r#"{"operationId":""}"#, r#"{"operationId":"one"}"#, r#"{"operationId":42}"#] {
+        assert parse_rpc(mut client, test_call(bad), TEST_ORIGIN)?.reply.contains("-32602")
+    }
+    assert client.dispatched.len() == 0
+    assert parse_rpc(mut client, call, TEST_ORIGIN)?.plan.is_some()
+    // An escaped spelling is the same JSON-RPC string.
+    let replay = call.replace("probe", r#"pro\u0062e"#).replace("one", "two")
+    let duplicate = parse_rpc(mut client, replay, TEST_ORIGIN)?
+    assert duplicate.plan.is_none() && duplicate.reply.contains("-32600")
+    let reset = test_call(r#"{"reset":true}"#).replace("probe", "reset-id")
+    assert parse_rpc(mut client, reset, TEST_ORIGIN)?.plan.is_some()
+    let fresh = call.replace("probe", "fresh")
+    assert parse_rpc(mut client, fresh, TEST_ORIGIN)?.plan.is_none()
+    assert parse_rpc(mut client, fresh.replace("one", "two"), TEST_ORIGIN)?.plan.is_some()
+    assert client.dispatched.len() == 5
+}
+
+test "a full replay history still permits read-only recovery" {
+    let client = Client { initialized: true, ready: true, history_bytes: 2097152 }
+    let reset = test_call(r#"{"reset":true}"#)
+    let denied = parse_rpc(mut client, reset, TEST_ORIGIN)?
+    assert denied.plan.is_none() && denied.reply.contains("-32000")
+    let read = test_call(r#"{"observe":"full","actions":[]}"#)
+    assert parse_rpc(mut client, read, TEST_ORIGIN)?.plan.is_some()
+}
+
+test "a repeated key is balanced within one action" {
+    let client = Client { initialized: true, ready: true }
+    let args = r#"{"actions":[{"op":"keySequence","ref":"e5","events":[{"type":"down","key":"Space"},{"type":"down","key":"Space"},{"type":"up","key":"Space"}]}]}"#
+    let request = parse_rpc(mut client, test_call(args), TEST_ORIGIN)?
+    if request.plan is .Some(p) {
+        assert p.steps[0].events.len() == 3
+        assert p.steps[0].events[0].1 && !p.steps[0].events[0].2
+        assert p.steps[0].events[1].1 && p.steps[0].events[1].2
+        assert !p.steps[0].events[2].1 && !p.steps[0].events[2].2
+    } else { assert false }
+}

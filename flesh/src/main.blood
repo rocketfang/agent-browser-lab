@@ -1,0 +1,143 @@
+/// One client, one in-process page. The engine owns a network thread for the
+/// duration of the connection. A reset discards the JS heap and network state.
+namespace flesh
+
+priv const USAGE: str = "Usage: flesh mcp --origin http://127.0.0.1:PORT [--viewport WIDTHxHEIGHT]\n       flesh --version | --notices\n"
+
+@derive(Copy)
+priv struct Viewport { w: u32 = 1280, h: u32 = 720 }
+
+priv fn parse_viewport(value: str) -> Option<Viewport> {
+    let parts = value.split("x")
+    if parts.len() != 2 { return .None }
+    let w = std.num.parse_u32(parts[0]) ?? return .None
+    let h = std.num.parse_u32(parts[1]) ?? return .None
+    if w < 200 || w > 1920 || h < 200 || h > 1920 { return .None }
+    if w * h > 2073600 || value != "${w}x$h" { return .None }
+    .Some(Viewport { w, h })
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host, std.tasks.PoolTasks } {
+        let args = std.os.args()
+        if args.len() == 1 && args[0] == "--notices" {
+            std.sys.Stdio.write_out(NOTICES) ?? return 1
+            return 0
+        }
+        if args.len() == 1 && args[0] == "--version" {
+            std.sys.Stdio.write_out("flesh 0.1.0 (Blood Browser $ENGINE_VERSION) $SOURCE_ID $PROFILE\n") ?? return 1
+            return 0
+        }
+        if args.len() == 1 && args[0] == "--help" {
+            std.sys.Stdio.write_out(USAGE) ?? return 1
+            return 0
+        }
+        if (args.len() != 3 && args.len() != 5) || args[0] != "mcp" || args[1] != "--origin" || !allowed_origin(args[2]) {
+            std.sys.Stdio.eprintln(USAGE)
+            return 2
+        }
+        let viewport = Viewport {}
+        if args.len() == 5 {
+            if args[3] != "--viewport" { std.sys.Stdio.eprintln(USAGE); return 2 }
+            let .Some(size) = parse_viewport(args[4]) else { std.sys.Stdio.eprintln(USAGE); return 2 }
+            viewport = size
+        }
+        let origin = args[2].clone()
+        let config = net.Config {
+            allow_file: false, allow_private: true, allow_origins: [origin.clone()],
+            font_dirs: ["/System/Library/Fonts"],
+            cache_bytes: 0, timeout_ms: 5000, max_time_ms: 10000, max_body: 8388608
+        }
+        net.with_io(config, { move io => serve(move io, config, origin, viewport) })
+    }
+}
+
+priv fn allowed_origin(origin: str) -> bool {
+    let prefix = "http://127.0.0.1:"
+    if !origin.starts_with(prefix) { return false }
+    let port = std.num.parse_u64(origin[prefix.len()..]) ?? return false
+    port > 0 && port <= 65535 && origin == "$prefix$port"
+}
+
+priv struct Reader { bytes: std.bytes.Bytes = std.bytes.Bytes.new(), offset: u64 = 0 }
+
+priv fn Reader.line(mut r: Reader) -> Option<str> needs { std.sys.Stdio }
+    fails { std.sys.IoError, std.Malformed, BrowserError } {
+    loop {
+        let end = std.bytes.find_byte(r.bytes, r.offset, r.bytes.len(), 10)
+        if end > 1048576 { fail problem("message too large") }
+        if end == r.bytes.len() {
+            r.offset = end
+            // Only complete newline-delimited requests may cause a write.
+            if std.sys.Stdio.read_in(mut r.bytes)? == 0 {
+                if !r.bytes.is_empty() { fail problem("incomplete message") }
+                return .None
+            }
+            continue
+        }
+        let line = std.text.from_utf8_slice(r.bytes.view_of()[0..end])?
+        let rest = std.bytes.Bytes.new()
+        rest.push_bytes(r.bytes.view_of()[end + 1..r.bytes.len()])
+        r.bytes = move rest
+        r.offset = 0
+        return .Some(line)
+    }
+}
+
+priv fn fresh_page(move io: net.Handle, mut fonts: web.WorkerFonts, viewport: Viewport) -> web.Page {
+    let p = web.Page.open(move io, web.PageOptions {
+        scripts: true, visuals: true, width: viewport.w.to_f32(), height: viewport.h.to_f32()
+    })
+    // Only the UA stylesheet and verified installed fonts may survive a
+    // reset. Never retain script, author stylesheet or web font caches.
+    fonts.begin_assets(false, false)
+    p.host.borrow_fonts(mut fonts)
+    move p
+}
+
+priv fn ensure_document(mut p: web.Page) {
+    if p.host.view.phase is .Empty { let _ = p.set_content("", "about:blank") }
+}
+
+priv fn serve(move pipe: net.Handle, config: net.Config, origin: str, viewport: Viewport) -> u8
+    needs { std.sys.Stdio, std.sys.Clock, std.tasks.Tasks } {
+    let fonts = web.WorkerFonts.new(true)
+    let p = fresh_page(move pipe, mut fonts, viewport)
+    let input = Reader {}
+    let client = Client {}
+    let doc = DocumentState {}
+    let code: u8 = 0
+    loop {
+        let line = input.line() catch { _ => { code = 1; break } }
+        let .Some(message) = line else { break }
+        let request = parse_rpc(mut client, message, origin) ?? rpc_error("null", -32700, "Parse error")
+        let out = request.reply.clone()
+        if request.screenshot {
+            ensure_document(mut p)
+            out = screenshot_result(mut p, request.id, request.modern, viewport)
+        } else if !request.selectors.is_empty() {
+            ensure_document(mut p)
+            out = tool_result(request.id, read_text(p.host.doc, request.selectors), request.modern)
+        } else if request.plan is .Some(plan) {
+            let start = std.perf.now_ns()
+            if plan.reset {
+                p.host.return_fonts(mut fonts)
+                let io = web.Page.release_io(move p)
+                io.send(.ParkPage(0))
+                if net.next_page(mut io, config, 0) != .Some(false) {
+                    io.close()
+                    return 1
+                }
+                p = fresh_page(move io, mut fonts, viewport)
+                forget(mut doc)
+            }
+            // A direct navigation already creates a document and its heap.
+            if plan.steps.is_empty() || plan.steps[0].op != "goto" { ensure_document(mut p) }
+            let receipt = run(mut p, mut doc, plan, start)
+            out = tool_result(request.id, receipt, request.modern)
+        }
+        if !out.is_empty() { std.sys.Stdio.write_out("$out\n") catch { _ => { code = 1; break } } }
+    }
+    p.close()
+    code
+}

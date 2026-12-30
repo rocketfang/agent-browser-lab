@@ -108,6 +108,10 @@ The unit suite includes deliberate mismatches and missing-browser cases. The liv
 
 [Agent loop experiment](benchmarks/agent-loop/README.md) compares Playwright Core and Bloodwright on one Chromium build. It separates the cost of driving a browser from the cost of sending an agent a full observation after each step. Cases include a stale button, false success, a double write and a failure after a confirmed save. The isolated experiment leaves the original browser and image comparator pins unchanged.
 
+[Flesh](flesh/README.md#grouped-build-results) puts an MCP server, a native driver and Blood Browser 0.1.12 into one Apple Silicon executable. The nested scrolling build passed 100 saves in five modes, 20 fault probes and 11 additional click cases on trusted local pages. The [recordings](benchmarks/agent-loop/README.md#standalone-flesh) are separate from the Linux study.
+
+In the [five-app comparison](benchmarks/apps/README.md), all three drivers completed 120/120 workflows. Flesh reached all 24 inventory rows missed by the earlier build. It finished every matched visit sooner than both Chromium drivers, using 18.23 seconds of visit time versus 37.35 with Playwright and 38.03 with direct Chromium. Keep Chromium for visual checks, frames, shadow controls, file inputs and release verification.
+
 Run `make agent-checks` for the offline checks and a paired reanalysis of the published benchmark. The experiment directory contains separate setup and replay instructions for live runs.
 
 ## Release criteria

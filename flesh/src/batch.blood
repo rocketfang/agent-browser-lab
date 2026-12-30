@@ -1,0 +1,176 @@
+namespace flesh
+
+struct BrowserError { message: str }
+priv fn problem(message: str) -> BrowserError { BrowserError { message: base.own(message) } }
+priv struct Step { op: str, selector: str = "", key: str = "", role: str = "", name: str = "", value: str = "", events: Vec<(str, bool, bool)> = [] }
+priv struct Plan {
+    reset: bool, observe: str, steps: Vec<Step>, operation: str
+    selectors: Vec<css.SelectorList> = []
+}
+priv struct Receipt { ok: bool, body: str }
+
+/// Scan keys explicitly. A duplicate field can otherwise change which target
+/// was validated depending on the parser used by the client.
+priv fn checked_keys(object: std.json.Cursor, allowed: Vec<str>) -> Vec<str>
+    fails { std.json.Bad, BrowserError } {
+    if object.kind()? != .Object { fail problem("expected object") }
+    let keys: Vec<str> = []
+    let scan = object
+    while scan.next_field()? is .Some(field) {
+        let key = field.key_str()?
+        if !allowed.contains(key) || keys.contains(key) { fail problem("unknown or duplicate key") }
+        keys.push(key)
+    }
+    keys
+}
+
+/// Keep held keys scoped to one action. An incomplete sequence is invalid
+/// before the first action in the batch can touch the page.
+priv fn key_events(item: std.json.Cursor) -> Vec<(str, bool, bool)> fails { std.json.Bad, BrowserError } {
+    let input = item.field("events")?
+    let events: Vec<(str, bool, bool)> = []
+    let held: Vec<str> = []
+    while input.next_elem()? is .Some(ev) {
+        if events.len() >= 32 { fail problem("too many key events") }
+        let _ = checked_keys(ev, ["type", "key"])?
+        let kind = ev.field("type")?.as_str()?
+        let key = ev.field("key")?.as_str()?
+        if !(key is "Tab" | "Space" | "Enter" | "Escape" | "ArrowUp" | "ArrowRight" | "ArrowDown" | "ArrowLeft" | "Home" | "End" | "Backspace" | "Delete") {
+            fail problem("unsupported sequence key")
+        }
+        let pressed = held.contains(key)
+        if kind == "down" {
+            if !pressed { held.push(key.clone()) }
+        } else if kind == "up" && pressed {
+            held.retain { other => other != key }
+        } else { fail problem("unbalanced key release") }
+        events.push((key, kind == "down", kind == "down" && pressed))
+    }
+    if events.is_empty() || !held.is_empty() { fail problem("unfinished key sequence") }
+    events
+}
+
+priv fn parse_plan(args: std.json.Cursor, origin: str) -> Plan fails { std.json.Bad, BrowserError } {
+    let names = checked_keys(args, ["actions", "observe", "reset", "operationId", "selectors"])?
+    // Validate the read before navigation or any earlier action can take effect.
+    let selectors: Vec<css.SelectorList> = if names.contains("selectors") { read_selectors(args)? } else { [] }
+    let reset = if names.contains("reset") { args.field("reset")?.as_bool()? } else { false }
+    let operation = if names.contains("operationId") {
+        let token = args.field("operationId")?.as_str()?
+        if token.is_empty() || token.len() > 128 { fail problem("invalid operation id") }
+        token
+    } else { "" }
+    let observe = if names.contains("observe") { args.field("observe")?.as_str()? } else { "delta" }
+    if !(observe is "delta" | "full" | "none") { fail problem("unknown observation") }
+    let steps: Vec<Step> = []
+    if names.contains("actions") {
+        let items = args.field("actions")?
+        while items.next_elem()? is .Some(item) {
+            if steps.len() >= 32 { fail problem("batch too large") }
+            let keys = checked_keys(item, ["op", "url", "ref", "selector", "role", "name", "value", "events"])?
+            let op = item.field("op")?.as_str()?
+            if op == "goto" {
+                let url = item.field("url")?.as_str()?
+                if keys.len() != 2 || url.len() > 8192 || !url.starts_with("$origin/") {
+                    fail problem("outside origin")
+                }
+                let u = std.url.parse(url) ?? fail problem("invalid URL")
+                if u.origin() != origin || !u.userinfo.is_empty() { fail problem("invalid origin") }
+                steps.push(Step { op, value: url })
+                continue
+            }
+            if !(op is "click" | "dblclick" | "hover" | "press" | "keySequence" | "fill" | "expectText" | "expectValue" | "expectVisible" | "expectHidden" | "expectFocused") { fail problem("unknown action") }
+            if keys.contains("url") || keys.contains("role") != keys.contains("name") { fail problem("invalid target") }
+            if keys.contains("role") {
+                if keys.contains("ref") || keys.contains("selector") { fail problem("need one target") }
+            } else if keys.contains("ref") == keys.contains("selector") { fail problem("need one target") }
+            let key = item.str_or("ref", "")?
+            let selector = item.str_or("selector", "")?
+            let role = item.str_or("role", "")?
+            let name = web.collapse(item.str_or("name", "")?)
+            if keys.contains("role") && (!supported_role(role) || name.is_empty() || name.len() > 512) { fail problem("invalid role or name") }
+            if key.is_empty() && selector.is_empty() && role.is_empty() || key.len() > 80 || selector.len() > 2048 { fail problem("invalid target") }
+            if !selector.is_empty() { let _ = css.parse_selector(selector) ?? fail problem("bad selector") }
+            let takes_value = op is "press" | "fill" | "expectText" | "expectValue"
+            if keys.contains("value") != takes_value { fail problem("unexpected or missing value") }
+            let value = if takes_value { item.field("value")?.as_str()? } else { "" }
+            if value.len() > 32768 || op == "press" && value.is_empty() { fail problem("invalid value") }
+            if keys.contains("events") != (op == "keySequence") { fail problem("unexpected or missing events") }
+            let events: Vec<(str, bool, bool)> = if op == "keySequence" { key_events(item)? } else { [] }
+            steps.push(Step { op, key, selector, role, name, value, events })
+        }
+    }
+    if !operation.is_empty() && !reset && steps.is_empty() { fail problem("operation id without actions") }
+    Plan { reset, observe, steps, operation, selectors: move selectors }
+}
+
+priv fn failed(mut doc: DocumentState, completed: u64, message: str) -> Receipt {
+    // The page can still be inspected. Never infer that the failing step had
+    // no effect. Drop the delta base so a subsequent read can resynchronize.
+    doc.previous = .None
+    Receipt { ok: false, body: "{\"ok\":false,\"completed\":$completed,\"error\":${std.json.encode(message)},\"retrySafe\":false}" }
+}
+
+priv fn run(mut p: web.Page, mut doc: DocumentState, plan: Plan, start: u64) -> Receipt {
+    let completed: u64 = 0
+    for step in plan.steps {
+        act(mut p, mut doc, step) catch {
+            BrowserError { message } => return failed(mut doc, completed, message)
+            web.LoadError { .. } => return failed(mut doc, completed, "engine action failed")
+        }
+        completed += 1
+    }
+    let fields = ""
+    if !plan.selectors.is_empty() {
+        let read = collect_text(p.host.doc, plan.selectors)
+        if !read.error.is_empty() {
+            return failed(mut doc, completed, "read index ${read.index}: ${read.error}")
+        }
+        fields = ",\"texts\":[${std.text.join(read.texts, ",")}]"
+    }
+    let observation = "null"
+    if plan.observe != "none" {
+        let page = snapshot(mut p, mut doc) ?? return failed(mut doc, completed, "snapshot failed")
+        observation = observe_changes(mut doc.previous, page, plan.observe == "full") ?? return failed(mut doc, completed, "observation failed")
+    }
+    let elapsed = (std.perf.now_ns() - start) / 1000
+    Receipt { ok: true, body: "{\"ok\":true,\"completed\":$completed,\"elapsedUs\":$elapsed,\"observation\":$observation$fields}" }
+}
+
+priv fn act(mut p: web.Page, mut doc: DocumentState, step: Step) fails { BrowserError, web.LoadError } {
+    if step.op == "goto" {
+        before_navigation(mut p, mut doc)
+        let loaded = p.goto_timed(step.value, 10000)?
+        if loaded.status < 200 || loaded.status >= 400 { fail problem("navigation failed") }
+        p.wait(.Load, 10000)?
+        return
+    }
+    let deadline = web.deadline_in(3000)
+    loop {
+        let n = resolve(mut p, doc, step)?
+        if step.op is "expectVisible" | "expectHidden" {
+            let visible = n.is_some() && web.flesh_visible(mut p.host, n)
+            if visible == (step.op == "expectVisible") { return }
+        } else if n.is_some() {
+            if step.op == "expectText" {
+                if web.collapse(p.host.doc.text_content(n)) == web.collapse(step.value) { return }
+            } else if step.op == "expectFocused" {
+                if web.flesh_focused(p.host, n) { return }
+            } else if step.op == "expectValue" {
+                if p.flesh_value_is(n, step.value) { return }
+            } else {
+                let pin = hold(mut p, n)?
+                defer p.flesh_release(pin)
+                let aim = p.flesh_ready(n, pin, step.op, deadline)?
+                // A scroll handler may have recycled the same node for a
+                // different record. Never transfer an action to a new match.
+                if aim.revealed && resolve(mut p, doc, step)? != n {
+                    fail problem("target changed during scroll")
+                }
+                p.flesh_input(n, pin, aim, step.op, step.value, step.selector, step.events, deadline)?
+                return
+            }
+        }
+        if !p.pump(deadline) { fail problem("target or expected text not found") }
+    }
+}

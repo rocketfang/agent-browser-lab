@@ -1,0 +1,15 @@
+namespace flesh
+
+/// Keep screenshots out of ordinary action receipts. Only the configured
+/// viewport is exposed. The client receives the pixels, never a file path.
+priv fn screenshot_result(mut p: web.Page, id: str, modern: bool, viewport: Viewport) -> str {
+    let failure = r#"{"isError":true,"content":[{"type":"text","text":"Viewport capture failed"}]}"#
+    let bitmap = p.screenshot(web.ShotOptions {}) ?? return result(id, failure, modern)
+    let raster.Bitmap { w, h, px } = move bitmap
+    if w != viewport.w || h != viewport.h { return result(id, failure, modern) }
+    let img = image.Image { w, h, pixels: move px }
+    let bytes = image.png_encode(img) ?? return result(id, failure, modern)
+    if bytes.len() > 4194304 { return result(id, failure, modern) }
+    let payload = std.enc.base64_str(bytes, .Standard)
+    result(id, "{\"isError\":false,\"content\":[{\"type\":\"image\",\"mimeType\":\"image/png\",\"data\":\"$payload\"}]}", modern)
+}

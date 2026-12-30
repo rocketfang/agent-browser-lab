@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { arms, faults, steps, groups, observationMode, verified, expected } from './protocol.mjs';
+import { arms, fleshArms, faults, steps, groups, observationMode, verified, expected } from './protocol.mjs';
+import { bloodPin, driverPin, checkMemory } from './flesh-data.mjs';
 
 const positive = value => Number.isFinite(value) && value > 0;
 export function quantile(values, q = 0.5) {
@@ -63,9 +64,10 @@ function checkTrace(row) {
 // The archived v1 run has six transaction probes and one shared identity
 // check. Never allow that evidence to qualify as a complete five-mode run.
 export function probes(rows, version = 2) {
-  assert(version === 1 || version === 2, 'unknown report version');
-  const required = version === 2
-    ? new Set(arms.flatMap(arm => faults.map(fault => arm + '/' + fault)))
+  assert([1, 2, 3].includes(version), 'unknown report version');
+  const modes = version === 3 ? fleshArms : arms;
+  const required = version >= 2
+    ? new Set(modes.flatMap(arm => faults.map(fault => arm + '/' + fault)))
     : new Set(['bloodwright/stale', 'playwright/wrong', 'playwright/duplicate', 'playwright/partial',
       'batch-none/wrong', 'batch-none/duplicate', 'batch-none/partial']);
   for (const row of rows) {
@@ -74,8 +76,8 @@ export function probes(rows, version = 2) {
     if (row.fault === 'stale') {
       assert(row.moved === true && row.replaced === true && row.ok === false);
       // v2 includes the replacement click in the attempted sequence.
-      assert.equal(row.completed, version === 2 ? 1 : 0);
-      if (version === 2) assert.equal(row.reads, 0);
+      assert.equal(row.completed, version >= 2 ? 1 : 0);
+      if (version >= 2) assert.equal(row.reads, 0);
       assert.deepEqual(row.writes, []);
     } else {
       const partial = row.fault === 'partial';
@@ -85,7 +87,7 @@ export function probes(rows, version = 2) {
       }[row.fault]);
     }
     assert(!verified(row), 'accepted a faulty transaction');
-    if (version === 2) {
+    if (version >= 2) {
       assert.equal(row.pageTitle, 'Assignments', 'unexpected click in ' + key);
       if (row.fault !== 'stale') assert.equal(row.confirmed, true, 'missing confirmation in ' + key);
       assert.deepEqual(row.submitted, row.fault === 'stale' ? [] : [expected]);
@@ -97,40 +99,58 @@ export function probes(rows, version = 2) {
 }
 
 export function score(data) {
-  assert(data.version === 1 || data.version === 2, 'unknown report version');
-  assert.equal(data.playwright, '1.66.1');
+  assert([1, 2, 3].includes(data.version), 'unknown report version');
+  const flesh = data.version === 3;
+  const modes = flesh ? fleshArms : arms;
   assert.equal(data.bloodwright, '0.1.1');
-  assert(data.browserVersion.includes('161.0.8219.4'));
-  for (const hash of [data.driverSha256, data.chromiumSha256]) assert(/^[a-f0-9]{64}$/.test(hash));
+  if (flesh) {
+    assert.equal(data.platform, 'darwin-arm64');
+    assert.equal(data.browserVersion, 'blood-browser 0.1.10');
+    assert.equal(data.browserSha256, bloodPin);
+    assert.equal(data.driverSha256, driverPin);
+    assert(!('playwright' in data || 'chromiumSha256' in data));
+    assert.equal(data.blocks, 4);
+  } else {
+    assert.equal(data.playwright, '1.66.1');
+    assert(data.browserVersion.includes('161.0.8219.4'));
+    for (const hash of [data.driverSha256, data.chromiumSha256]) assert(/^[a-f0-9]{64}$/.test(hash));
+  }
   const blocks = data.blocks;
   assert(Number.isInteger(blocks) && blocks >= 2 && blocks <= 12 && blocks % 2 === 0);
   const required = new Set();
-  assert.equal(data.launches.length, 2 * blocks);
+  const launchCount = flesh ? 1 : 2;
+  assert.equal(data.launches.length, launchCount * blocks);
   for (let b = 0; b < blocks; b++) {
-    for (let i = 0; i < 2; i++) {
-      const l = data.launches[2 * b + i];
+    for (let i = 0; i < launchCount; i++) {
+      const l = data.launches[launchCount * b + i];
       assert(l.block === b && positive(l.firstSaveMs));
-      assert.equal(l.label, (b + i) % 2 ? 'bloodwright' : 'playwright');
+      assert.equal(l.label, flesh || (b + i) % 2 ? 'bloodwright' : 'playwright');
+      if (flesh) checkMemory(l.rssKiB);
     }
-    for (let v = 0; v < 5; v++) for (const arm of arms) required.add([b, v, arm].join('/'));
+    for (let v = 0; v < 5; v++) for (const arm of modes) required.add([b, v, arm].join('/'));
   }
   for (const row of data.rows) {
     const { block, visit, arm, openMs, actionMs } = row;
-    assert(Number.isInteger(block) && Number.isInteger(visit) && arms.includes(arm));
+    assert(Number.isInteger(block) && Number.isInteger(visit) && modes.includes(arm));
     assert(required.delete([block, visit, arm].join('/')), 'duplicate or unexpected sample');
     assert(positive(openMs) && positive(actionMs), 'invalid time');
     assert(verified(row), 'save failed verification');
+    if (flesh) checkMemory(row.rssKiB);
     checkTransport(row, groups(arm).length);
   }
   assert.equal(required.size, 0, 'missing sample');
   probes(data.probes, data.version);
-  return Object.fromEntries(arms.map(arm => {
+  return Object.fromEntries(modes.map(arm => {
     const rows = data.rows.filter(r => r.arm === arm);
     const times = rows.map(r => r.actionMs);
     return [arm, { saves: rows.length, openP50: quantile(rows.map(r => r.openMs)),
       actionP50: quantile(times), actionP95: quantile(times, .95),
       calls: rows[0].calls, bytesP50: rows[0].bytes === null ? null : quantile(rows.map(r => r.bytes)),
-      deltaReplies: rows.reduce((n, r) => n + r.deltas, 0) }];
+      deltaReplies: rows.reduce((n, r) => n + r.deltas, 0),
+      ...(flesh ? {
+        openAndActionP50: quantile(rows.map(r => Math.round((r.openMs + r.actionMs) * 1000) / 1000)),
+        pairRssKiB: quantile(rows.map(r => r.rssKiB.browser + r.rssKiB.driver)),
+      } : {}) }];
   }));
 }
 

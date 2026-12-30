@@ -1,0 +1,127 @@
+// Geometry only. Keep each tree alive through the entire sequence, including
+// the rewind. The outer scroller clips, the panel owns the sticky inset even
+// with zero travel, and the table owns the vertical displacement limit.
+namespace layout
+
+priv fn scene(part:u32) -> Tree {
+    let t = Tree { boxes: [
+        LBox { kind:.Viewport,style:0,w:100.0,h:900.0 },
+        LBox { kind:.Block,style:0,origin:0,w:100.0,h:180.0,scroll_h:440.0 },
+        LBox { kind:.Block,style:0,origin:1,w:100.0,y:60.0,h:180.0,scroll_h:580.0 },
+        LBox { kind:.Table,style:0,origin:2,w:100.0,y:40.0,h:300.0 },
+        LBox { kind:.TableGroup,style:0,origin:3,w:100.0,h:30.0 },
+        LBox { kind:.TableRow,style:0,origin:4,w:100.0,h:30.0 },
+        LBox { kind:.TableCell,style:0,origin:5,w:30.0,h:30.0 }
+    ] }
+    if part != 0 {
+        let auto = std.f32.NAN
+        t.pins.push(Pin { box:part,port:2,x:0.0,y:0.0,fixed:false,
+            inset:base.Edges { t:10.0,r:auto,b:auto,l:auto } })
+    }
+    t
+}
+
+priv fn measure(mut t:Tree, candidate:bool, outer:f32, inner:f32, panel:f32, probe:f32) -> str {
+    t.boxes[2].h = panel
+    t.boxes[1].scroll_h = panel + 260.0
+    if candidate {
+        t.scroll_to(1,0.0,outer)
+        t.scroll_to(2,0.0,inner)
+    } else {
+        t.old_scroll_to(1,0.0,outer)
+        t.old_scroll_to(2,0.0,inner)
+    }
+    let cell = t.page_rect(6)
+    let clip = cell.intersect(t.page_rect(2)).intersect(t.page_rect(1))
+    let inside = clip.contains(15.0,probe)
+    "[${cell.y},${clip.h},$inside]"
+}
+
+// Deliberately vary the geometry beyond the nine scroll positions. A fix that
+// merely adds the height of the whole table to the old limit fails these.
+priv fn guards() -> bool {
+    for part in [5u32,6u32] {
+        let t = scene(part)
+        t.boxes[4].y = 70.0
+        t.boxes[4].h = 60.0
+        t.boxes[5].y = 30.0
+        if part == 5 { t.pins[0].y = 30.0 }
+        t.scroll_to(1,0.0,60.0)
+        t.scroll_to(2,0.0,200.0)
+        if t.page_rect(6).y != 10.0 { return false }
+        t.scroll_to(2,0.0,320.5)
+        if t.page_rect(6).y != -10.5 { return false }
+        t.scroll_to(2,0.0,0.0)
+        if t.page_rect(6).y != 140.0 { return false }
+        // Row directly in table. Inner table edge, including its border and
+        // padding, wins even when an enclosing table is much larger.
+        t.boxes[5].origin = 3
+        t.boxes[3].origin = 4
+        t.boxes[4].kind = .Table
+        t.boxes[4].origin = 2
+        t.boxes[4].h = 900.0
+        t.boxes[4].y = 0.0
+        t.boxes[3].border.b = 2.0
+        t.boxes[3].padding.b = 3.0
+        t.scroll_to(2,0.0,320.5)
+        if t.page_rect(6).y != -15.5 { return false }
+        // No matching table. Restore ordinary parent containment.
+        t.boxes[3].kind = .Block
+        t.boxes[3].h = 60.0
+        t.scroll_to(2,0.0,100.0)
+        if t.page_rect(6).y != -30.0 { return false }
+    }
+    // Nearest scrollport can be the table itself. Neither the outer scroll
+    // nor the table's own scroll can be counted twice.
+    let local = scene(6)
+    local.pins[0].port = 3
+    local.boxes[3].h = 180.0
+    local.boxes[3].scroll_h = 300.0
+    local.scroll_to(1,0.0,60.0)
+    local.scroll_to(3,0.0,80.0)
+    if local.page_rect(6).y != 50.0 { return false }
+    // Bottom insets can lift a later row up to the table's leading edge.
+    let foot = scene(6)
+    foot.boxes[4].y = 270.0
+    foot.pins[0].inset.t = std.f32.NAN
+    foot.pins[0].inset.b = 10.0
+    foot.scroll_to(1,0.0,60.0)
+    if foot.page_rect(6).y != 140.0 { return false }
+    foot.boxes[3].y = 155.0
+    foot.scroll_to(2,0.0,0.0)
+    if foot.page_rect(6).y != 155.0 { return false }
+    // Preserve the separate fixed-pin and ordinary block paths.
+    let t = scene(6)
+    t.boxes[6].kind = .Block
+    t.scroll_to(2,0.0,100.0)
+    if t.page_rect(6).y != 0.0 { return false }
+    t.pins[0].fixed = true
+    t.pins[0].port = 0
+    t.pins[0].y = 5.0
+    t.repin(base.Point { x:0.0,y:90.0 })
+    t.boxes[6].y == 95.0
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    if !guards() { return 2 }
+    for part in [6u32,5u32,4u32,0u32] {
+        let before = scene(part)
+        let after = scene(part)
+        for (outer,inner,panel,probe) in [
+            (60.0f32,0.0f32,180.0f32,55.0f32),
+            (60.0,100.0,180.0,25.0),
+            (20.0,320.5,180.0,35.25),
+            (110.0,0.0,580.0,-4.75),
+            (60.0,20.0,180.0,29.0),
+            (60.0,30.0,180.0,19.0),
+            (60.0,300.0,180.0,15.0),
+            (40.0,60.5,180.0,35.25),
+            (20.0,399.0,180.0,20.0)
+        ] {
+            let old = measure(mut before,false,outer,inner,panel,probe)
+            let new = measure(mut after,true,outer,inner,panel,probe)
+            std.sys.Stdio.write_out("[$part,$outer,$inner,$panel,$probe,$old,$new]\n") ?? return 1
+        }
+    }
+    0
+}

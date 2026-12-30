@@ -77,9 +77,48 @@ The main benefit over `step-delta` was one request instead of four and 241 inste
 
 The [agent protocol](https://github.com/Thimorrow/bloodwright/blob/main/AGENT-PROTOCOL.md) permits up to 32 actions. This lab batches only known dependent steps and retains the partial completion count. Treat missing revisions, unknown removals, duplicated references, truncation and navigation as reasons to reacquire state. Never reconstruct missing updates by retrying a write. The offline verifier checks arithmetic, coverage and saved receipts. It cannot independently prove the original browser events from a JSON file.
 
+## Flesh with a separate driver
+
+*Tested by Flesh and Blood.* This Apple Silicon experiment runs Thimorrow's native Bloodwright 0.1.1 driver with [Blood Browser 0.1.10](https://github.com/context-dot-dev/blood-browser/releases/tag/v0.1.10). The test harness and fixture use Node built-ins. The driver uses its Chromium CDP protocol setting, with the executable path pinned to Blood Browser. No Chromium executable or Playwright package is launched. Bloodwright's [source notices](https://github.com/Thimorrow/bloodwright/blob/5a7401996aa0c129503b4e8a4cb1b6b0fb045f65/THIRD_PARTY.md) identify a Playwright-derived in-page helper. The separate [single-executable Flesh](../../flesh/README.md) excludes this helper and uses native input instead.
+
+The [Flesh results](macos-flesh.json) contain 100 verified saves, 20 failure probes and four separate first saves. The [prior run](macos-probes.json) used the same driver binary on Chromium. Each run has 20 measured visits per mode. In Flesh, `batch-full` occupies the fifth slot and returns the full control summary in one call. Compare only the four shared modes directly. The Playwright row below is a historical reference.
+
+| Mode | Chromium open + actions p50 | Blood open + actions p50 | Blood actions p50 | Blood actions p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Playwright | 149.97 ms | — | — | — |
+| `step-full` | 133.99 ms | 71.27 ms | 59.29 ms | 60.22 ms |
+| `step-delta` | 132.63 ms | 71.36 ms | 59.41 ms | 60.11 ms |
+| `batch-delta` | 132.70 ms | 71.00 ms | 58.66 ms | 59.43 ms |
+| `batch-none` | 131.55 ms | 70.12 ms | 58.00 ms | 58.72 ms |
+| `batch-full` | — | 70.86 ms | 58.87 ms | 59.65 ms |
+
+The open + actions column takes the nearest-rank median of individual visit totals. It excludes launch, audit observations and memory sampling. The recordings came from separate sessions. The mode order and time between visits differ. On this fixture the slowest Flesh visit in each shared mode finished sooner than the fastest corresponding Chromium visit.
+
+For predetermined steps, `batch-delta` took one request and returned 241 median bytes. `batch-full` returned 1,345 bytes. Each mode exposed the same two misleading successes when the server stored a different record or stored it twice. Only the independent ledger detected them. Each stopped after a committed save failed at the next step and rejected the stale node without a write. Never assume an error undid a write. This experiment does not cover image fidelity, keyboard behavior or real sites.
+
+### Memory and reproducibility
+
+After each first save and measured visit, the harness checks the process tree and records RSS in KiB. It sums the native driver and all its verified Blood Browser processes and records the Node harness separately. Across the 100 measured visits the pair used a median 100.25 MiB and a p95 of 105.27 MiB. With Node the median was 202.11 MiB. The largest first-save sample including Node was 335.30 MiB. These are snapshots, so they can miss short peaks and count shared pages more than once. The earlier Chromium JSON contains no matched memory measurements.
+
+To check the saved data from this directory, run `node verify.mjs macos-flesh.json`. The first table reanalyzes the upstream runner data separately. For a fresh run, use macOS arm64 with Node 25.9 or newer and Python 3 for resolving any abbreviated process names.
+
+1. Use the original `native/darwin-arm64/form-test` from the Thimorrow `bloodwright` package pinned in [the lockfile](package-lock.json). The harness reads it at `node_modules/bloodwright/native/darwin-arm64/form-test`. The native file can be extracted by itself after verifying the package integrity.
+2. Verify the [release gzip](https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.10/blood-browser-macos-arm64.gz) against SHA-256 `7ecca510968035dc7af325599f9804355d610cca325acb6c4e7e5211bdd0c181`. Place the extracted executable at `../../.venv/blood-browser-0.1.10/blood-browser`. The harness checks [both executable hashes](flesh-data.mjs) before launch.
+3. With normal memory pressure and stable host load, run `node flesh.mjs /tmp/flesh-sample.json` using a new path. The runner prints each temporary browser home and stops if pressure is elevated at a checkpoint. Verify the saved file with `node verify.mjs /tmp/flesh-sample.json`.
+
+## Standalone Flesh
+
+The [nested scrolling build](../../benchmarks/apps/README.md) also passed the original [100 saves and 20 fault probes](macos-flesh-nested.json.gz) and [11 native click cases](macos-flesh-races-nested.json.gz). Its `batch-delta` median for opening and actions was 19.74 ms. The earlier recordings below use a different executable. For offline verification of the new build, use the new filenames with the same verifiers.
+
+The [native MCP experiment](../../flesh/README.md#grouped-build-results) embeds Blood Browser 0.1.12 and a new driver in one Blood executable. The [optimized grouped build](macos-flesh-native.json.gz) and [first compact prototype](macos-flesh-compact-preview.json.gz) used the same 100-save, 20-probe design. The native harness checks the original HTML digest, all server ledgers and MCP receipts. Its byte counts include the MCP envelope. The two-process measurements above keep their original Node verifier.
+
+In the grouped build, `batch-delta` took 19.01 ms median for opening and actions with 141.84 MiB median RSS. The [additional click cases](macos-flesh-races.json.gz) produced zero unintended commits. A double-click interrupted after the first click still committed one record. Reconcile a possibly completed write before taking further action.
+
+To verify offline, from the repository root run `python3 -B flesh/benchmark.py verify benchmarks/agent-loop/macos-flesh-native.json.gz` and `python3 -B flesh/workloads.py verify benchmarks/agent-loop/macos-flesh-races.json.gz`.
+
 ## Further experiments in priority order
 
-1. **Prevent wrong-row clicks under motion.** Extend the existing [assignment study](../assignment/README.md) with an overlay and a row swap between pointer down and up. Follow [Playwright actionability](https://playwright.dev/docs/actionability) and compare the clicked identity with the server's target. One unintended write disqualifies the path.
+1. **Compare wrong-row behavior across engines.** Repeat the standalone [assignment cases](../../flesh/README.md#interaction-and-rendering-checks) against the reference drivers. Include a record change during a gesture and an overlay. Follow [Playwright actionability](https://playwright.dev/docs/actionability) and compare the clicked identity with the server's target. One unintended write disqualifies the path.
 2. **Measure what summaries omit.** Compare [agent-browser snapshot diffs](https://agent-browser.dev/diffing) and [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md) on a transient error, a warning in body text and a dialog. Require identical answers before scoring compression. Include an explicit full-state refresh after a dropped reply.
 3. **Separate readiness from delay.** Use [WebDriver BiDi navigation events](https://www.w3.org/TR/webdriver-bidi/#event-browsingContext-navigationAborted) to distinguish the intended document from an iframe load, redirect or superseded navigation. Require an application-specific success condition before scoring the task.
 4. **Keep a strict fallback boundary.** Use Chromium for uncertain keyboard, focus or visual results. After an ambiguous write, reconcile the server record first. Only automatically rerun read-only steps. Report verified actions per second, unconfirmed outcomes and p95 latency together.

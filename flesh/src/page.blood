@@ -1,0 +1,212 @@
+namespace flesh
+
+@derive(Copy)
+priv struct Target { node: base.NodeId, root: js.Root }
+
+priv struct DocumentState {
+    sequence: u64 = 0
+    heap: Option<u32> = .None
+    by_node: Map<u32, str> = Map.new()
+    targets: Map<str, Target> = Map.new()
+    previous: Option<Observation> = .None
+}
+
+fn forget(mut doc: DocumentState) {
+    // Names are never recycled, even after a page or cookie reset.
+    doc.heap = .None
+    doc.by_node = Map.new()
+    doc.targets = Map.new()
+    doc.previous = .None
+}
+
+priv fn before_navigation(mut p: web.Page, mut doc: DocumentState) {
+    // Same-document navigations and failed loads can leave the old heap alive.
+    let top = p.top
+    if doc.heap.is_some() && p.open_heap(top) is .Some(h) {
+        for key in doc.targets.keys_view() {
+            if doc.targets.lookup(key) is .Some(t) { p.runtimes[h.ix].unroot(t.root) }
+        }
+        p.close_heap(h)
+    }
+    forget(mut doc)
+}
+
+priv fn hold(mut p: web.Page, node: base.NodeId) -> js.Root fails { BrowserError } {
+    let top = p.top
+    let h = p.open_heap(top) ?? fail problem("missing document")
+    let wrapper = web.wrap_node(mut p.runtimes[h.ix], node)
+    let root = p.runtimes[h.ix].root(wrapper)
+    p.close_heap(h)
+    root
+}
+
+priv fn resolve(mut p: web.Page, doc: DocumentState, step: Step) -> base.NodeId fails { BrowserError } {
+    if !step.key.is_empty() {
+        let target = doc.targets.get(step.key) ?? fail problem("stale reference")
+        if !p.flesh_connected(target.node, target.root) { fail problem("stale reference") }
+        return target.node
+    }
+    if !step.role.is_empty() {
+        let match_node = base.NO_NODE
+        let n = p.host.doc.at(p.host.doc.root).first
+        let visited: u64 = 0
+        while n.is_some() {
+            visited += 1
+            if visited > 10000 { fail problem("role search incomplete") }
+            if p.host.doc.at(n).kind is .Element && role_of(p.host.doc, n) == step.role &&
+                web.flesh_visible(mut p.host, n) && control_name(p.host.doc, n, step.role) == step.name {
+                if match_node.is_some() { fail problem("ambiguous target") }
+                match_node = n
+            }
+            n = p.host.doc.next_in(n, p.host.doc.root)
+        }
+        return match_node
+    }
+    let list = css.parse_selector(step.selector) ?? fail problem("invalid selector")
+    let nodes = css.query(p.host.doc, p.host.doc.root, list, false)
+    if nodes.len() > 1 { fail problem("ambiguous target") }
+    if nodes.is_empty() { base.NO_NODE } else { nodes[0] }
+}
+
+priv fn attr(d: dom.Document, n: base.NodeId, name: str) -> str {
+    let a = d.atoms.find(name) ?? return ""
+    if d.attr(n, a) is .Some(s) { base.own(s) } else { "" }
+}
+
+priv fn supported_role(role: str) -> bool {
+    role is "button" | "link" | "heading" | "checkbox" | "radio" | "textbox" | "combobox" | "switch" | "tab"
+}
+
+priv fn role_of(d: dom.Document, n: base.NodeId) -> str {
+    let role = attr(d, n, "role")
+    if supported_role(role) { return role }
+    let tag = d.atoms.text(d.at(n).name)
+    match tag {
+        "button" | "summary" => "button"
+        "h1" | "h2" | "h3" | "h4" | "h5" | "h6" => "heading"
+        "a" if !attr(d, n, "href").is_empty() => "link"
+        "input" => match std.text.ascii_lower_str(attr(d, n, "type")) {
+            "checkbox" => "checkbox", "radio" => "radio"
+            "button" | "submit" | "reset" | "image" => "button"
+            "" | "text" | "search" | "url" | "tel" | "email" => "textbox"
+            _ => ""
+        }
+        "textarea" => "textbox"
+        "select" => "combobox"
+        _ => ""
+    }
+}
+
+priv fn bounded(s: str, mut truncated: bool) -> str {
+    if s.len() <= 160 { return base.own(s) }
+    truncated = true
+    base.own(s[..s.floor_char_boundary(160)])
+}
+
+// Observations and locators share a single naming rule. Compare the entire
+// normalized label before truncating anything for transmission.
+priv fn control_name(d: dom.Document, n: base.NodeId, role: str) -> str {
+    let name = ""
+    let by = web.collapse(attr(d, n, "aria-labelledby"))
+    if !by.is_empty() {
+        for id in by.split(" ") {
+            if d.atoms.find(id) is .Some(a) {
+                let other = d.by_id(d.root, a)
+                if other.is_some() { name.push(" "); name.push(d.text_content(other)) }
+            }
+        }
+        name = web.collapse(name)
+    }
+    if name == "" { name = attr(d, n, "aria-label") }
+    if name == "" && (role is "textbox" | "checkbox" | "radio" | "switch" | "combobox") {
+        let id = attr(d, n, "id")
+        let label = d.find(d.root, base.atom.LABEL)
+        while label.is_some() {
+            if d.is_element(label, base.atom.LABEL) {
+                let target = attr(d, label, "for")
+                if (!id.is_empty() && target == id) || (target.is_empty() && d.is_inclusive_ancestor(label, n)) {
+                    name.push(" ")
+                    name.push(d.text_content(label))
+                }
+            }
+            label = d.next_in(label, d.root)
+        }
+    }
+    if name == "" && role == "button" && d.is_element(n, base.atom.INPUT) {
+        let kind = std.text.ascii_lower_str(attr(d, n, "type"))
+        if kind is "button" | "submit" | "reset" { name = attr(d, n, "value") }
+        if kind == "image" { name = attr(d, n, "alt") }
+    }
+    if name == "" && role is "button" | "heading" | "link" | "tab" { name = d.text_content(n) }
+    if name == "" { name = attr(d, n, "placeholder") }
+    if name == "" { name = attr(d, n, "title") }
+    web.collapse(name)
+}
+
+priv fn describe(d: dom.Document, n: base.NodeId, key: str, role: str, mut truncated: bool) -> str {
+    let label = bounded(control_name(d, n, role), mut truncated)
+    let row = "{\"ref\":${std.json.encode(key)},\"role\":${std.json.encode(role)},\"name\":${std.json.encode(label)}"
+    if web.flesh_blocked(d, n) { row.push(",\"disabled\":true") }
+    if role is "checkbox" | "radio" | "switch" {
+        let checked = if d.is_element(n, base.atom.INPUT) { web.HTMLInputElement_checked(d, n) } else { attr(d, n, "aria-checked") == "true" }
+        row.push(",\"checked\":$checked")
+    }
+    row.push("}")
+    row
+}
+
+/// Root wrappers while they can still be referenced. Detached arena slots may
+/// otherwise be reused even though the document itself has not changed.
+priv fn capture(mut rt: js.Runtime, mut doc: DocumentState, title: str) -> str {
+    // Links, forms and page scripts can navigate without an explicit goto.
+    // Never compute a delta against a different document's DOM.
+    if doc.heap != .Some(rt.serial) {
+        forget(mut doc)
+        doc.heap = .Some(rt.serial)
+    }
+    let next: Map<str, Target> = Map.new()
+    let order: Map<u32, str> = Map.new()
+    let elements: Vec<str> = []
+    let truncated = false
+    let visited: u64 = 0
+    let n = rt.host.doc.at(rt.host.doc.root).first
+    while n.is_some() {
+        visited += 1
+        if visited > 10000 { truncated = true; break }
+        if rt.host.doc.at(n).kind is .Element {
+            let role = role_of(rt.host.doc, n)
+            if !role.is_empty() && web.flesh_visible(mut rt.host, n) {
+                if elements.len() >= 100 { truncated = true; break }
+                let key = doc.by_node.get(n.ix) ?? ""
+                let old = doc.targets.lookup(key)
+                if old is .Some(t) && rt.owns(t.root) {
+                    next.insert(key.clone(), t)
+                } else {
+                    doc.sequence += 1
+                    key = "e${doc.sequence}"
+                    let wrapper = web.wrap_node(mut rt, n)
+                    next.insert(key.clone(), Target { node: n, root: rt.root(wrapper) })
+                }
+                order.insert(n.ix, key.clone())
+                elements.push(describe(rt.host.doc, n, key, role, mut truncated))
+            }
+        }
+        n = rt.host.doc.next_in(n, rt.host.doc.root)
+    }
+    for key in doc.targets.keys_view() {
+        if !next.contains(key) && doc.targets.lookup(key) is .Some(t) { rt.unroot(t.root) }
+    }
+    doc.targets = move next
+    doc.by_node = move order
+    let label = bounded(title, mut truncated)
+    "{\"title\":${std.json.encode(label)},\"elements\":[${std.text.join(elements, ",")}],\"truncated\":$truncated}"
+}
+
+priv fn snapshot(mut p: web.Page, mut doc: DocumentState) -> str fails { BrowserError } {
+    let title = p.title()
+    let top = p.top
+    let h = p.open_heap(top) ?? fail problem("missing document")
+    let page = capture(mut p.runtimes[h.ix], mut doc, title)
+    p.close_heap(h)
+    page
+}

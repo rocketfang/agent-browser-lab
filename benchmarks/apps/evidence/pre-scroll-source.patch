@@ -1,0 +1,154 @@
+--- a/flesh/engine/flesh_input.blood
++++ b/flesh/engine/flesh_input.blood
+@@ -33,7 +33,7 @@
+     own && node.ix < p.host.doc.nodes.len() && connected(p.host.doc, node)
+ }
+ 
+-pub fn Page.flesh_release(mut p: Page, root: js.Root) {
++priv fn release_input(mut p: Page, root: js.Root) {
+     let top = p.top
+     if p.open_heap(top) is .Some(h) {
+         p.runtimes[h.ix].unroot(root)
+@@ -200,19 +200,13 @@
+     fail unavailable()
+ }
+ 
+-/// Keep the original node pinned while scrolling and rechecking its locator.
+-/// Nothing in the readiness loop dispatches the requested input.
+-pub struct FleshAim {
+-    pub hit: base.NodeId
+-    pub point: base.Point
+-    pub revealed: bool
+-}
+-
+-pub fn Page.flesh_ready(mut p: Page, node: base.NodeId, root: js.Root, op: str, until: u64)
+-    -> FleshAim fails { LoadError } {
++/// Like the engine's input_ready, require two stable bounds and a successful
++/// hit test. The originally resolved node stays pinned across the frame wait.
++pub fn Page.flesh_input(mut p: Page, node: base.NodeId, root: js.Root, op: str, value: str, selector: str, events: Vec<(str, bool, bool)>, until: u64)
++    fails { LoadError } {
++    defer release_input(mut p, root)
+     p.host.deadline = until
+     let before: Option<base.Rect> = .None
+-    let revealed = false
+     loop {
+         if now() >= until || !p.flesh_connected(node, root) { fail unavailable() }
+         // Wait only before dispatch. A click or input already attempted may
+@@ -230,60 +224,48 @@
+         }
+         let screen = base.Rect { x: 0.0, y: 0.0, w: p.host.view.size.w, h: p.host.view.size.h }
+         let rect = r.intersect(screen)
+-        if !rect.is_empty() {
+-            let stable = if before is .Some(old) { old == r } else { false }
+-            if !stable {
+-                before = .Some(r)
+-                flesh_frame(mut p, until)?
+-                continue
+-            }
++        if rect.is_empty() {
++            let pos = p.host.view.scroll
++            input_scroll_to(mut p.host.view, pos.x + r.x + (r.w - screen.w) * 0.5, pos.y + r.y + (r.h - screen.h) * 0.5)
++        } else if before is .Some(old) && old == r {
+             let x = rect.x + rect.w * 0.5
+             let y = rect.y + rect.h * 0.5
+             let hit = hit_test(mut p.host, x, y)
+-            if hit.is_some() && p.host.doc.is_inclusive_ancestor(node, hit) {
+-                return FleshAim { hit, point: base.Point { x, y }, revealed }
+-            }
+-        }
+-        // A point inside the viewport can still be clipped by an ancestor.
+-        // The engine reveals inner scrollports first and leaves visible axes
+-        // alone. Let scroll handlers run before measuring fresh stable bounds.
+-        scroll_to_node(mut p.host, node)
+-        revealed = true
+-        before = .None
++            if hit.is_none() || !p.host.doc.is_inclusive_ancestor(node, hit) {
++                input_frame(mut p, until)
++                continue
++            }
++            if op == "fill" {
++                let top = p.top
++                let h = p.open_heap(top) ?? fail unavailable()
++                p.runtimes[h.ix].set_deadline(until)
++                let ok = type_field(mut p.runtimes[h.ix], node, value)
++                p.close_heap(h)
++                if !ok { fail unavailable() }
++                return
++            }
++            if op == "keySequence" {
++                flesh_keys(mut p, node, root, events, until)?
++                return
++            }
++            if op == "press" && key_info(value).key == " " {
++                flesh_keys(mut p, node, root, [(base.own(value), true, false), (base.own(value), false, false)], until)?
++                return
++            }
++            if op == "press" {
++                send_input(mut p, InputAction { kind: .Key, node, text: base.own(value) })?
++                return
++            }
++            let kind: InputKind = match op {
++                "hover" => .Move
++                "dblclick" => .Double
++                "click" => .Click
++                _ => fail unavailable()
++            }
++            send_input(mut p, InputAction { kind, node: hit, flesh_owner: node, text: base.own(selector), at: base.Point { x, y } })?
++            return
++        }
++        before = .Some(r)
+         flesh_frame(mut p, until)?
+     }
+ }
+-
+-/// Dispatch once. An error after this boundary may already have had effects.
+-pub fn Page.flesh_input(mut p: Page, node: base.NodeId, root: js.Root, aim: FleshAim, op: str, value: str, selector: str, events: Vec<(str, bool, bool)>, until: u64)
+-    fails { LoadError } {
+-    if now() >= until { fail unavailable() }
+-    if op == "fill" {
+-        let top = p.top
+-        let h = p.open_heap(top) ?? fail unavailable()
+-        p.runtimes[h.ix].set_deadline(until)
+-        let ok = type_field(mut p.runtimes[h.ix], node, value)
+-        p.close_heap(h)
+-        if !ok { fail unavailable() }
+-        return
+-    }
+-    if op == "keySequence" {
+-        flesh_keys(mut p, node, root, events, until)?
+-        return
+-    }
+-    if op == "press" && key_info(value).key == " " {
+-        flesh_keys(mut p, node, root, [(base.own(value), true, false), (base.own(value), false, false)], until)?
+-        return
+-    }
+-    if op == "press" {
+-        send_input(mut p, InputAction { kind: .Key, node, text: base.own(value) })?
+-        return
+-    }
+-    let kind: InputKind = match op {
+-        "hover" => .Move
+-        "dblclick" => .Double
+-        "click" => .Click
+-        _ => fail unavailable()
+-    }
+-    send_input(mut p, InputAction { kind, node: aim.hit, flesh_owner: node, text: base.own(selector), at: aim.point })?
+-}
+--- a/flesh/src/batch.blood
++++ b/flesh/src/batch.blood
+@@ -160,14 +160,7 @@
+                 if p.flesh_value_is(n, step.value) { return }
+             } else {
+                 let pin = hold(mut p, n)?
+-                defer p.flesh_release(pin)
+-                let aim = p.flesh_ready(n, pin, step.op, deadline)?
+-                // A scroll handler may have recycled the same node for a
+-                // different record. Never transfer an action to a new match.
+-                if aim.revealed && resolve(mut p, doc, step)? != n {
+-                    fail problem("target changed during scroll")
+-                }
+-                p.flesh_input(n, pin, aim, step.op, step.value, step.selector, step.events, deadline)?
++                p.flesh_input(n, pin, step.op, step.value, step.selector, step.events, deadline)?
+                 return
+             }
+         }

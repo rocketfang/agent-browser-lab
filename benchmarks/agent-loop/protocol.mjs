@@ -64,6 +64,9 @@ export function receipt(reply, id, count) {
 }
 
 export const arms = ['playwright', 'step-full', 'step-delta', 'batch-delta', 'batch-none'];
+// Keep the original four Bloodwright modes. The fifth now measures a full
+// observation in one call rather than invoking the Playwright reference.
+export const fleshArms = [...arms.slice(1), 'batch-full'];
 export const faults = ['wrong', 'duplicate', 'partial', 'stale'];
 export const expected = 'River Bend';
 export const steps = [
@@ -84,13 +87,13 @@ export function actionsFor(fault, ref) {
 }
 
 export function groups(arm, actions = steps) {
-  assert(arms.includes(arm));
+  assert(arms.includes(arm) || arm === 'batch-full');
   assert(actions.length > 0 && actions.length <= 32, 'invalid batch length');
   return arm.startsWith('step-') ? actions.map(a => [a]) : [actions];
 }
 
 export function observationMode(arm) {
-  assert(arms.includes(arm));
+  assert(arms.includes(arm) || arm === 'batch-full');
   return arm === 'playwright' ? 'none' : arm.split('-')[1];
 }
 

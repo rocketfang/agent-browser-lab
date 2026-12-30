@@ -1,0 +1,162 @@
+{
+  "scope": "Native Blood layout methods on supplied boxes. Point inside clipped rectangle only. No DOM, port discovery, paint, stacking, elementFromPoint, click dispatch or browser timing.",
+  "engine": "a14972a33970b607dfe22ae0657918fe6bc9c643",
+  "controlSource": "b118ebec98ec3acd262f7586c3aaed3d9bfbbf1c20a9eae1c4ebc3b93c4cdd79",
+  "compilerSHA256": "b63916a706b804d85dfa66f17904ecd581747d8e4ccf19b5f2de89813626609d",
+  "patchSHA256": "374c82a77d37fc9b4c13a2a3471b4ef5c32797636fbbc79b9a0c1ebde7d3d5fa",
+  "baselineSHA256": "1d6d96e9b45470f38cb44c945fd9a340e5507fae1ecde16e691b7898a2027428",
+  "testSHA256": "a28e28e5b5049d6ded9a89ad9e85233399bf9b85eb9344c61c050aad258b7074",
+  "runnerSHA256": "d86d272ed172e042f23f264001147a7e0f2d74b122e806c43a277ed623e716e1",
+  "candidateTreeSHA256": "e09bb87edf701cad1e4bd081d0a4672adaa0f9fbbf0f789a9f7e29a8c2ce81b3",
+  "probeSHA256": "dc863b6f74961790b1b787e0aba44cfaafc2d7bda09c2b732365c5ea8c571def",
+  "checks": "Reversible staging, tamper rejection, geometry controls and edge guards passed",
+  "columns": [
+    "mode",
+    "position",
+    "control [top,height,inside]",
+    "candidate [top,height,inside]"
+  ],
+  "fixtureSHA256": "d4c5b5475517a93844083974c8bc64fbc4417ac8b892e76c7062bd6a468a4b36",
+  "controlBinarySHA256": "d527d03f5652ecb7710c61cbaa092f53ef4bf6ff09a47c824331762b9ece2525",
+  "controlTreeSHA256": "422c36aa6fd801fe5fcf0166fae961e67ef3a188db19ed2d2a7aca8c96951d00",
+  "baseBuilderSHA256": "a564700a47cbbb33f435933d88ff1ef3bc34c834be4ea0a6b35f8dde51680a6a",
+  "patchedBuilderSHA256": "f140c34a4a2fd31416d6cc362553729c2f5daf99b92f1562612b2950ce92c8ff",
+  "compiler": "Blood 0.0.21, single worker, development LLVM, O0, LTO off, offline",
+  "control": "The original browser rows are in baseline.json. Both versions of the scroll and pin functions ran in the same native component test. Reference values came from the fixture, using the offsets observed in Flesh.",
+  "dimensions": "[control, candidate], each [top, clipped height, point inside]. Exact matches. The isolated test supplies the layout tree and scrollport. Real hit order and dispatched clicks still require the full engine.",
+  "result": {
+    "all": {
+      "cases": 36,
+      "control": 26,
+      "candidate": 36,
+      "regressions": 0,
+      "repaired": 10,
+      "dimensions": [
+        [
+          26,
+          28,
+          30
+        ],
+        [
+          36,
+          36,
+          36
+        ]
+      ]
+    },
+    "cell": {
+      "cases": 9,
+      "control": 4,
+      "candidate": 9,
+      "regressions": 0,
+      "repaired": 5,
+      "dimensions": [
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ]
+    },
+    "row": {
+      "cases": 9,
+      "control": 4,
+      "candidate": 9,
+      "regressions": 0,
+      "repaired": 5,
+      "dimensions": [
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ]
+    },
+    "group": {
+      "cases": 9,
+      "control": 9,
+      "candidate": 9,
+      "regressions": 0,
+      "repaired": 0,
+      "dimensions": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ]
+    },
+    "static": {
+      "cases": 9,
+      "control": 9,
+      "candidate": 9,
+      "regressions": 0,
+      "repaired": 0,
+      "dimensions": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ]
+    }
+  },
+  "rows": [
+    ["cell","start",[40,30,true],[40,30,true]],
+    ["cell","pinned",[-60,0,false],[10,30,true]],
+    ["cell","release",[-240.5,0,false],[29.5,19.5,false]],
+    ["cell","clipped",[-10,20,false],[-10,20,false]],
+    ["cell","approach",[20,30,true],[20,30,true]],
+    ["cell","threshold",[10,30,true],[10,30,true]],
+    ["cell","limit",[-260,0,false],[10,30,true]],
+    ["cell","nested",[-0.5,9.5,false],[30,30,true]],
+    ["cell","past",[-319,0,false],[-49,0,false]],
+    ["row","start",[40,30,true],[40,30,true]],
+    ["row","pinned",[-60,0,false],[10,30,true]],
+    ["row","release",[-240.5,0,false],[29.5,19.5,false]],
+    ["row","clipped",[-10,20,false],[-10,20,false]],
+    ["row","approach",[20,30,true],[20,30,true]],
+    ["row","threshold",[10,30,true],[10,30,true]],
+    ["row","limit",[-260,0,false],[10,30,true]],
+    ["row","nested",[-0.5,9.5,false],[30,30,true]],
+    ["row","past",[-319,0,false],[-49,0,false]],
+    ["group","start",[40,30,true],[40,30,true]],
+    ["group","pinned",[10,30,true],[10,30,true]],
+    ["group","release",[29.5,19.5,false],[29.5,19.5,false]],
+    ["group","clipped",[-10,20,false],[-10,20,false]],
+    ["group","approach",[20,30,true],[20,30,true]],
+    ["group","threshold",[10,30,true],[10,30,true]],
+    ["group","limit",[10,30,true],[10,30,true]],
+    ["group","nested",[30,30,true],[30,30,true]],
+    ["group","past",[-49,0,false],[-49,0,false]],
+    ["static","start",[40,30,true],[40,30,true]],
+    ["static","pinned",[-60,0,false],[-60,0,false]],
+    ["static","release",[-240.5,0,false],[-240.5,0,false]],
+    ["static","clipped",[-10,20,false],[-10,20,false]],
+    ["static","approach",[20,30,true],[20,30,true]],
+    ["static","threshold",[10,30,true],[10,30,true]],
+    ["static","limit",[-260,0,false],[-260,0,false]],
+    ["static","nested",[-0.5,9.5,false],[-0.5,9.5,false]],
+    ["static","past",[-319,0,false],[-319,0,false]]
+  ]
+}

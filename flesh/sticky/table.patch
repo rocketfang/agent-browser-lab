@@ -1,0 +1,84 @@
+--- a/flesh/build.py
++++ b/flesh/build.py
+@@ -21,6 +21,7 @@
+ DRIVER = WORK / "driver"
+ SDK = ROOT / ".venv/blood-sdk-0.0.21"
+ OUTPUT = ROOT / "dist/flesh"
++LAYOUT_TREE = Path("pkg/layout/tree.blood")
+ TABLE = Path("pkg/engine/web/gen_table.blood")
+ IO = Path("pkg/netio/io.blood")
+ FONT_LOADER = Path("pkg/engine/web/loader_fonts.blood")
+@@ -134,6 +135,48 @@
+         changed = changed.replace(before, after)
+     check(staged in (raw, changed), f"Unexpected staged changes in {path}")
+     return raw, changed
++
++
++def sticky_sources():
++    # Keep the scrollport selected by layout.stick and write the displacement
++    # back in the original row/group coordinates. Only vertical travel changes.
++    anchor = b"/// Reapply pins after restoring scroll offsets."
++    helper = b"""// Sticky cells and rows use their nearest table's content edges. Translate
++// the normal position through a row and optional group without walking past
++// a nested table or reusing the pinned box's displacement from the last frame.
++priv fn sticky_table_y(t:Tree,n:u32,y:f32) -> (u32,f32) {
++    let p = t.boxes[n].origin
++    let b = p
++    let offset = y
++    if t.boxes[n].kind is .TableCell {
++        if b == NONE || !(t.boxes[b].kind is .TableRow) { return (p,y) }
++        offset += t.boxes[b].y - t.boxes[b].scroll_y
++        b = t.boxes[b].origin
++    }
++    if b != NONE && t.boxes[b].kind is .TableGroup {
++        offset += t.boxes[b].y - t.boxes[b].scroll_y
++        b = t.boxes[b].origin
++    }
++    if b != NONE && t.boxes[b].kind is .Table { return (b,offset) }
++    (p,y)
++}
++
++"""
++    height = b"        let ph = if p == a { t.boxes[p].scroll_h } else { parent.h - bd.t - bd.b }"
++    bounds = b"""        let by = if t.boxes[n].kind is .TableCell | .TableRow {
++            sticky_table_y(t,n,pin.y)
++        } else { (p,pin.y) }
++        let cb = t.boxes[by.0]
++        let ph = if by.0 == a { cb.scroll_h } else { cb.h - cb.border.t - cb.border.b }"""
++    edits = [
++        (anchor, helper + anchor),
++        (height, bounds),
++        (b"let min_y = bd.t + pad.t - pin.y",
++         b"let min_y = cb.border.t + cb.padding.t - by.1"),
++        (b"let max_y = bd.t + ph - pad.b - height - pin.y",
++         b"let max_y = cb.border.t + ph - cb.padding.b - height - by.1"),
++    ]
++    return reversible(LAYOUT_TREE, edits, b"priv fn sticky_table_y(")
+ 
+ 
+ def pointer_sources(path):
+@@ -229,6 +272,8 @@
+         # previously staged forms build. Reject any other transformation.
+         if root == BROWSER and name == TABLE.as_posix():
+             hashed = hashlib.sha256(table_sources()["full"]).digest()
++        elif root == BROWSER and name == LAYOUT_TREE.as_posix():
++            hashed = hashlib.sha256(sticky_sources()[0]).digest()
+         elif root == BROWSER and name == IO.as_posix():
+             hashed = hashlib.sha256(io_sources()[0]).digest()
+         elif root == BROWSER and name == FONT_LOADER.as_posix():
+@@ -274,6 +319,7 @@
+ def stage(profile):
+     files = {path.name: path.read_text() for path in (HERE / "src").glob("*.blood")}
+     write_generated(BROWSER / TABLE, table_sources()[profile])
++    write_generated(BROWSER / LAYOUT_TREE, sticky_sources()[1])
+     write_generated(BROWSER / IO, io_sources()[1])
+     write_generated(BROWSER / FONT_LOADER, font_sources()[1])
+     for relative in (INPUT_PAGE, INPUT_MOUSE):
+@@ -288,6 +334,7 @@
+     notices = [
+         "Flesh 0.1.0\n", (ROOT / "LICENSE").read_text(),
+         f"Blood Browser v{BROWSER_VERSION}, {BROWSER_REV}. Flesh adds a native input adapter.",
++        "Flesh bounds vertical sticky table cells and rows in pkg/layout/tree.blood.",
+         "Flesh disables disk profiles in pkg/netio/io.blood.",
+         "Flesh limits outstanding font index requests in pkg/engine/web/loader_fonts.blood.",
+         "Flesh rechecks click targets in pkg/engine/web/input_page.blood and input_mouse.blood.",

@@ -1,0 +1,76 @@
+--- a/benchmarks/apps/audit.py
++++ b/benchmarks/apps/audit.py
+@@ -13,8 +13,7 @@
+ 
+ from cases import (APPS, CAPS, DRIVERS, FAULTS, FRAMEWORK, GESTURES, VIEWPORT, expected_log, fixture, plan)
+ from inputs import PACKAGES, WEB, encode, sha, source_hashes
+-from machines import (BROWSER, CHROME_SHA, FLESH_SHA, FLESH_SOURCE, PRE_SCROLL_BINARY, PRE_SCROLL_INPUTS,
+-                      PRE_SCROLL_SOURCE, PW, require, source_id, strict_json)
++from machines import BROWSER, CHROME_SHA, FLESH_SHA, PW, require, source_id, strict_json
+ from matrix import ORDERS, visits
+ from server import page
+ 
+@@ -92,33 +91,16 @@
+         return rgb
+ 
+ 
+-def verify_build(env):
+-    require((env["playwright"], env["chromium"], env["shellSHA"]) == (PW, BROWSER, CHROME_SHA),
+-            "Unexpected Chromium or Playwright build")
+-    current = source_hashes()
+-    if env["source"] == PRE_SCROLL_SOURCE:
+-        require(env["fleshSHA"] == PRE_SCROLL_BINARY and sha(encode(env["inputs"])) == PRE_SCROLL_INPUTS,
+-                "Changed pre-scroll build or manifest")
+-        # Only build selection and the offline verifier changed. The workflow,
+-        # site, client, timing loop, matrix, and comparison drivers stay fixed.
+-        exceptions = {"benchmarks/apps/audit.py", "benchmarks/apps/machines.py"}
+-        require(current.keys() == env["inputs"].keys()
+-                and all(current[k] == env["inputs"][k] for k in current.keys() - exceptions),
+-                "Pre-scroll benchmark inputs changed")
+-    else:
+-        require(len(FLESH_SHA) == 64 and env["fleshSHA"] == FLESH_SHA
+-                and env["source"] == FLESH_SOURCE == source_id() and env["inputs"] == current,
+-                "Unexpected Flesh build or inputs")
+-
+-
+ def verify(report):
+     require(report["version"] == 1 and report["complete"] is True, "Partial run")
+     require(dt.datetime.fromisoformat(report["ended"]) > dt.datetime.fromisoformat(report["started"]),
+             "Bad session times")
+     env = report["environment"]
+-    verify_build(env)
++    require((env["playwright"], env["chromium"], env["shellSHA"], env["fleshSHA"]) ==
++            (PW, BROWSER, CHROME_SHA, FLESH_SHA), "Unexpected binaries")
+     require(env["arch"] == "arm64" and tuple(env["viewport"]) == VIEWPORT, "Wrong host or viewport")
+     require(env["packages"] == {k: v[0] for k, v in PACKAGES.items()}, "Wrong framework versions")
++    require(env["source"] == source_id() and env["inputs"] == source_hashes(), "Input sources changed")
+     require(report["health"]["pressure"] == 1, "Pressure at handoff")
+     for path in WEB.iterdir():
+         if path.suffix in (".js", ".css"):
+--- a/benchmarks/apps/machines.py
++++ b/benchmarks/apps/machines.py
+@@ -24,13 +24,7 @@
+ BROWSER = "161.0.8219.4"
+ PW = "1.66.1"
+ NODE = Path(shutil.which("node") or "/nonexistent").resolve()
+-# The first session stays verifiable after a new executable replaces dist/flesh.
+-# Historical digests are for offline scoring only. Never launch a mismatched binary.
+-PRE_SCROLL_SOURCE = "28797e4febc8851ce78ba6c09c2fb51ed391683e27f0ad9d811be8e3bbdb33b9"
+-PRE_SCROLL_BINARY = "bd9358494c549f01658ffa7958de0ea0e30ab494dee13e0d6b3116cc09af0bf3"
+-PRE_SCROLL_INPUTS = "a5abfefc104db6911270dd185af42ebcf3b663bbe8e402db1bd97f4cedf0e72b"
+-FLESH_SOURCE = "b118ebec98ec3acd262f7586c3aaed3d9bfbbf1c20a9eae1c4ebc3b93c4cdd79"
+-FLESH_SHA = "d527d03f5652ecb7710c61cbaa092f53ef4bf6ff09a47c824331762b9ece2525"
++FLESH_SHA = "bd9358494c549f01658ffa7958de0ea0e30ab494dee13e0d6b3116cc09af0bf3"
+ CHROME_SHA = "b2385885acf7cf1ce8623b8e47eb8512b148a5ba48faa821f2da0bbaad70fb3b"
+ 
+ 
+@@ -43,9 +37,6 @@
+ def versions():
+     require(sys.platform == "darwin" and platform.machine() == "arm64", "Apple Silicon macOS required")
+     require(file_sha(SHELL) == CHROME_SHA and file_sha(OUTPUT) == FLESH_SHA, "Review changed browser binary")
+-    version = subprocess.check_output([OUTPUT, "--version"], timeout=8, text=True).strip()
+-    require(source_id() == FLESH_SOURCE and version.endswith(f" {FLESH_SOURCE} grouped"),
+-            "Flesh must match the pinned source and profile")
+     require(strict_json((CORE / "package.json").read_text())["version"] == PW, "Wrong Playwright")
+     item = next(i for i in strict_json((CORE / "browsers.json").read_text())["browsers"]
+                 if i["name"] == "chromium-headless-shell")
