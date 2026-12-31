@@ -9,7 +9,9 @@ import socket
 import subprocess
 import tempfile
 import time
+from collections import deque
 from contextlib import contextmanager, suppress
+from urllib.parse import urldefrag, urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
 LOCAL = build_opener(ProxyHandler({}))
@@ -22,25 +24,36 @@ def local_port():
         return sock.getsockname()[1]
 
 
-class CDP:
+class MouseDispatchError(RuntimeError):
+    """Describe the input boundary without claiming to know application state."""
+
+    def __init__(self, phase, press_attempted, cause):
+        self.phase = phase
+        self.outcome = "indeterminate" if press_attempted else "before_press"
+        super().__init__(f"{self.outcome} during {phase}. Do not replay. {cause}")
+
+
+class CDPSession:
+    """One attached target, with input pinned to the last verified navigation."""
+
+    timeout = 8
+
     def __init__(self, ws):
         self.ws = ws
         self.serial = itertools.count()
         self.sid = None
-        self.events = []
+        self.document = None
+        self._press_attempted = False
+
+    def attach(self):
         targets = self.command("Target.getTargets")["targetInfos"]
         target = next(t["targetId"] for t in targets if t["type"] == "page")
         self.sid = self.command("Target.attachToTarget", targetId=target, flatten=True)[
             "sessionId"
         ]
         self.command("Page.enable")
-        self.command(
-            "Emulation.setDeviceMetricsOverride",
-            width=SIZE[0],
-            height=SIZE[1],
-            deviceScaleFactor=1,
-            mobile=False,
-        )
+        self.command("Page.setLifecycleEventsEnabled", enabled=True)
+        self.command("Network.enable")
 
     def receive(self, deadline):
         left = deadline - time.monotonic()
@@ -48,52 +61,155 @@ class CDP:
             raise TimeoutError("Browser did not reply")
         return json.loads(self.ws.recv(timeout=left))
 
-    def command(self, method, **params):
+    def command(self, method, *, pending=None, **params):
+        if method != "Input.dispatchMouseEvent":
+            return self._request(method, pending=pending, **params)
+
+        phase = params["type"]
+        try:
+            # A move or press can navigate the page before the next phase.
+            self.check_document()
+            if phase in ("mousePressed", "mouseReleased"):
+                # A handler can save before either reply reaches us.
+                self._press_attempted = True
+            reply = self._request(method, **params)
+            if phase == "mouseReleased":
+                # Drain an intervening navigation even if the reply came first.
+                self.check_document()
+                self._press_attempted = False
+            return reply
+        except Exception as cause:
+            # No cleanup release or retry. Require an explicit verified navigation.
+            self.document = None
+            raise MouseDispatchError(phase, self._press_attempted, cause) from cause
+
+    def _request(self, method, *, pending=None, **params):
         ident = next(self.serial)
         envelope = dict(id=ident, method=method, params=params)
         if self.sid:
             envelope["sessionId"] = self.sid
         self.ws.send(json.dumps(envelope))
-        deadline = time.monotonic() + 8
+        deadline = time.monotonic() + self.timeout
         while True:
             reply = self.receive(deadline)
-            if reply.get("id") == ident:
+            if reply.get("id") == ident and reply.get("sessionId", self.sid) == self.sid:
                 if "error" in reply:
                     raise RuntimeError(reply["error"])
                 return reply["result"]
-            if reply.get("sessionId") == self.sid and reply.get("method") in (
-                "Page.frameNavigated",
-                "Page.loadEventFired",
-            ):
-                self.events.append(reply)
+            if reply.get("sessionId") != self.sid:
+                continue
+            if pending is not None:
+                # Commits and even the load can precede the navigation reply.
+                if reply.get("method") in (
+                    "Page.frameNavigated",
+                    "Page.frameDetached",
+                    "Page.navigatedWithinDocument",
+                    "Page.lifecycleEvent",
+                    "Network.requestWillBeSent",
+                ):
+                    pending.append(reply)
+            elif self.document:
+                self.check_event(reply)
+
+    def root_frame(self):
+        return self.command("Page.getFrameTree")["frameTree"]["frame"]
+
+    def check_document(self, same_url=None):
+        if not self.document:
+            raise RuntimeError("No verified document for input")
+        try:
+            root = self.root_frame()
+            identity = root["id"], root.get("loaderId")
+            if identity != self.document or root.get("unreachableUrl"):
+                raise RuntimeError("Document changed before input")
+            if same_url and root["url"] + root.get("urlFragment", "") != same_url:
+                raise RuntimeError("Same-document destination changed")
+        except Exception:
+            self.document = None
+            raise
+
+    def check_event(self, event):
+        frame_id, loader = self.document
+        method, p = event.get("method"), event.get("params", {})
+        frame = p.get("frame", {})
+        replaced = (
+            method == "Page.frameNavigated"
+            and frame.get("id") == frame_id
+            and (frame.get("loaderId") != loader or frame.get("unreachableUrl"))
+        )
+        detached = method == "Page.frameDetached" and p["frameId"] == frame_id
+        if replaced or detached:
+            self.document = None
+            raise RuntimeError("Verified document was replaced")
 
     def goto(self, url):
-        self.events.clear()
-        result = self.command("Page.navigate", url=url)
-        if result.get("errorText"):
-            raise RuntimeError(result["errorText"])
-        deadline = time.monotonic() + 8
-        seen = False
-        while True:
-            event = self.events.pop(0) if self.events else self.receive(deadline)
+        self.document = None
+        before = self.root_frame()
+        pending = deque()
+        result = self.command("Page.navigate", url=url, pending=pending)
+        if result.get("errorText") or result.get("isDownload"):
+            raise RuntimeError(result.get("errorText") or "Unexpected download")
+        frame_id = result["frameId"]
+        # Only a same-document navigation can inherit the previous loader.
+        # It must also produce a matching within-document event and snapshot.
+        same = "loaderId" not in result
+        loader = before.get("loaderId") if same else result["loaderId"]
+        if not frame_id or frame_id != before["id"] or not loader:
+            raise RuntimeError("Unverified navigation identity")
+
+        deadline = time.monotonic() + self.timeout
+        destination = urldefrag(url).url
+        committed = loaded = False
+        while pending or not loaded:
+            event = pending.popleft() if pending else self.receive(deadline)
             if event.get("sessionId") != self.sid:
                 continue
-            if event.get("method") == "Page.frameNavigated":
-                frame = event["params"]["frame"]
-                seen |= frame["id"] == result["frameId"] and frame["url"] == url
-            if seen and event.get("method") == "Page.loadEventFired":
-                break
+            method, p = event.get("method"), event.get("params", {})
+            if method == "Page.frameNavigated":
+                frame = p["frame"]
+                if frame["id"] != frame_id:
+                    continue
+                if (
+                    same
+                    or frame.get("loaderId") != loader
+                    or frame.get("unreachableUrl")
+                    or urldefrag(frame["url"]).url != destination
+                ):
+                    raise RuntimeError("Unexpected main document")
+                committed = True
+            elif p.get("frameId") != frame_id:
+                continue
+            elif method == "Page.frameDetached":
+                raise RuntimeError("Main frame detached")
+            elif method == "Page.navigatedWithinDocument" and same:
+                if p["url"] != url:
+                    raise RuntimeError("Unexpected same-document destination")
+                loaded = True
+            elif p.get("loaderId") == loader:
+                if method == "Page.lifecycleEvent" and p["name"] == "load" and committed:
+                    loaded = True
+                elif (
+                    method == "Network.requestWillBeSent"
+                    and p.get("type") == "Document"
+                    and "redirectResponse" in p
+                    and not committed
+                    and not same
+                ):
+                    # Follow only a proven redirect chain on the fixture origin.
+                    source = urldefrag(p["redirectResponse"]["url"]).url
+                    target = urldefrag(p["request"]["url"]).url
+                    status = p["redirectResponse"].get("status")
+                    if (
+                        source != destination
+                        or urlsplit(target)[:2] != urlsplit(url)[:2]
+                        or status not in (301, 302, 303, 307, 308)
+                    ):
+                        raise RuntimeError("Unexpected navigation redirect")
+                    destination = target
 
-    def evaluate(self, expression):
-        msg = self.command(
-            "Runtime.evaluate",
-            expression=expression,
-            returnByValue=True,
-            awaitPromise=True,
-        )
-        if msg.get("exceptionDetails"):
-            raise RuntimeError(msg["exceptionDetails"].get("text", "Evaluation failed"))
-        return msg["result"].get("value")
+        self.document = (frame_id, loader)
+        self.check_document(url if same else None)
+        self._press_attempted = False
 
     def click(self, selector, point):
         x, y = point
@@ -107,6 +223,30 @@ class CDP:
                 button="left",
                 clickCount=1,
             )
+
+
+class CDP(CDPSession):
+    def __init__(self, ws):
+        super().__init__(ws)
+        self.attach()
+        self.command(
+            "Emulation.setDeviceMetricsOverride",
+            width=SIZE[0],
+            height=SIZE[1],
+            deviceScaleFactor=1,
+            mobile=False,
+        )
+
+    def evaluate(self, expression):
+        msg = self.command(
+            "Runtime.evaluate",
+            expression=expression,
+            returnByValue=True,
+            awaitPromise=True,
+        )
+        if msg.get("exceptionDetails"):
+            raise RuntimeError(msg["exceptionDetails"].get("text", "Evaluation failed"))
+        return msg["result"].get("value")
 
     def screenshot(self):
         return base64.b64decode(

@@ -44,6 +44,10 @@ def collect(out, modes=MODES):
 
 
 def score(rows, out, modes=MODES):
+    # A failed or skipped run can carry stale steps and timing when records
+    # are combined. Reject the set before reading images or reporting medians.
+    if any(r.get("pass", True) is not True or r.get("error") for r in rows):
+        raise ValueError("Cannot score a failed, indeterminate or skipped run")
     lookup = {(r["round"], r["visit"], r["engine"]): r for r in rows}
     expected = {(b, v, e) for b in range(4) for v in range(6) for e in modes}
     if set(lookup) != expected or len(rows) != len(expected):

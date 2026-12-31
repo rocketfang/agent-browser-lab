@@ -96,16 +96,7 @@ def client(ws, driver, pw):
                 return res["result"]["value"]
 
             def click(sel, x, y):
-                c.command("Input.dispatchMouseEvent", type="mouseMoved", x=x, y=y)
-                for kind in ["mousePressed", "mouseReleased"]:
-                    c.command(
-                        "Input.dispatchMouseEvent",
-                        type=kind,
-                        x=x,
-                        y=y,
-                        button="left",
-                        clickCount=1,
-                    )
+                c.click(sel, (x, y))
 
             def capture():
                 return base64.b64decode(

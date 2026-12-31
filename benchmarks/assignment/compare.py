@@ -2,7 +2,6 @@
 
 import argparse
 import http.client
-import itertools
 import json
 import os
 import platform
@@ -11,6 +10,7 @@ import signal
 import socket
 import statistics
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -24,6 +24,12 @@ from urllib.request import ProxyHandler, build_opener
 
 from playwright.sync_api import sync_playwright
 from websockets.sync.client import connect
+
+# isolated.sh runs the assignment scripts from this directory.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from agent_browser.engines import CDPSession
 
 HOST = "127.0.0.1"
 PORT = 19278
@@ -89,56 +95,9 @@ class CatalogParser(HTMLParser):
             self.data["items"][-1][1] += text
 
 
-class SimpleCDP:
-    def __init__(self, ws):
-        self.ws = ws
-        self.session = None
-        self.counter = itertools.count(1)
-        self.events = []
-
-    def receive(self):
-        return json.loads(self.ws.recv(timeout=6))
-
-    def command(self, method, **params):
-        ident = next(self.counter)
-        msg = {"id": ident, "method": method, "params": params}
-        if self.session:
-            msg["sessionId"] = self.session
-        self.ws.send(json.dumps(msg))
-        while True:
-            reply = self.receive()
-            if reply.get("id") == ident:
-                if "error" in reply:
-                    raise ValueError(reply["error"])
-                return reply.get("result", {})
-            if reply.get("sessionId") == self.session:
-                self.events.append(reply)
-
-    def attach(self):
-        pages = self.command("Target.getTargets")["targetInfos"]
-        target = next(t["targetId"] for t in pages if t["type"] == "page")
-        self.session = self.command(
-            "Target.attachToTarget", targetId=target, flatten=True
-        )["sessionId"]
-        self.command("Page.enable")
-
-    def navigate(self, url):
-        self.events.clear()
-        response = self.command("Page.navigate", url=url)
-        if response.get("errorText"):
-            raise RuntimeError(response["errorText"])
-        navigated = False
-        while True:
-            event = self.events.pop(0) if self.events else self.receive()
-            if event.get("sessionId") != self.session:
-                continue
-            method = event.get("method")
-            if method == "Page.frameNavigated":
-                frame = event["params"]["frame"]
-                if frame.get("id") == response["frameId"] and frame.get("url") == url:
-                    navigated = True
-            if navigated and method == "Page.loadEventFired":
-                return
+class SimpleCDP(CDPSession):
+    timeout = 6
+    navigate = CDPSession.goto
 
     def extract(self):
         reply = self.command(

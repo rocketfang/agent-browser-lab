@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 from PIL import Image, ImageChops
 
-from .engines import SIZE, launch
+from .engines import SIZE, MouseDispatchError, launch
 
 
 def validate(plan):
@@ -196,18 +196,24 @@ def compare(engines, plan, out, delta, ratio, replay=False, matcher="rgb"):
     out.mkdir(exist_ok=False, parents=True)
     results = {}
     reference = None
+    skip_reason = None
     for engine in engines:
-        if engine != engines[0] and reference is None:
-            results[engine] = {
-                "pass": False,
-                "error": "Skipped after a failed reference",
-            }
+        if skip_reason:
+            results[engine] = {"pass": False, "error": skip_reason}
+            print(engine, "SKIPPED", "-", skip_reason)
             continue
         result = {"pass": False}
+        interrupted = None
         try:
             with example() if plan is None else nullcontext((plan, None)) as (spec, db):
                 with launch(engine) as browser:
-                    row, images = execute(browser, spec, out, engine, db)
+                    try:
+                        row, images = execute(browser, spec, out, engine, db)
+                    except MouseDispatchError as error:
+                        # Preserve the dispatch boundary even if teardown also fails.
+                        if error.outcome == "indeterminate":
+                            interrupted = error
+                        raise
                     result.update(row)
             if engine == engines[0]:
                 reference = images
@@ -241,10 +247,23 @@ def compare(engines, plan, out, delta, ratio, replay=False, matcher="rgb"):
                 )
         except Exception as e:
             result["error"] = f"{type(e).__name__} {e}"
+            if interrupted is not None:
+                if e is not interrupted:
+                    result["error"] = (
+                        f"MouseDispatchError {interrupted}. Cleanup failed. {result['error']}"
+                    )
+                # Only the built-in demo gets a separate ledger per engine.
+                if plan is not None:
+                    skip_reason = f"Skipped after an indeterminate click in {engine}"
+            if engine == engines[0] and not skip_reason:
+                skip_reason = "Skipped after a failed reference"
         results[engine] = result
+        status = "PASS" if result["pass"] else "FAIL"
+        if interrupted is not None:
+            status = "INDETERMINATE"
         print(
             engine,
-            "PASS" if result["pass"] else "FAIL",
+            status,
             result.get("task_ms", "-"),
             result.get("error", result.get("visual", "")),
         )
