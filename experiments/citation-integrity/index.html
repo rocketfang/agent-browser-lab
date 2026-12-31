@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tideworks | Fictional archive</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edece5;color:#193740;font:16px/1.4 Arial,sans-serif}
+main{width:960px;height:600px;position:relative;overflow:hidden}
+header,nav,footer,.row,.tools{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 64px;height:60px;background:#193740;color:#faf6ed}
+strong{font: bold 26px Georgia,serif} small,footer,.tag{font:bold 12px Arial,sans-serif;letter-spacing:1.2px}
+header small{margin-left:20px;color:#b1d9cb}label{font-size:14px}select{margin-left:10px;background:#fff;color:#193740;border:0;border-radius:4px;padding:6px}
+nav{position:absolute;left:64px;top:60px;width:832px;height:94px}
+h1{font:32px Georgia,serif;margin:0 0 4px} p{margin:0;color:#38595c;font-size:15px}
+button{background:#174e50;border:0;color:white;font:bold 15px Arial,sans-serif;padding:13px 20px;border-radius:5px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #d67142;outline-offset:3px}
+.tools{gap:10px}#stage{position:absolute;left:64px;top:154px;width:832px;height:376px;background:#f6efdc;box-shadow:0 4px 12px #19374019}
+#stage img{display:block;width:832px;height:376px}
+.tag{position:absolute;top:22px;left:32px;background:#167568;color:white;padding:0 25px;height:34px;line-height:34px}
+#topic.all{background:#a74727}#page{left:678px;width:122px;background:#193740}
+.row{position:absolute;left:32px;width:768px;height:116px;top:82px;padding:0 24px;border-left:14px solid #a74727;background:#fffaf0}
+.row.b{top:218px;border-color:#167568}.row h2{font:26px Georgia,serif;margin:0 0 5px}
+footer{position:absolute;left:64px;top:555px;width:832px;color:#486266}
+</style>
+<main>
+<header><div><strong>Tideworks</strong><small>FICTIONAL ARCHIVE</small></div>
+<label>Fixture<select id="fault"><option value="clean">Control</option><option value="stale">Previous scan</option><option value="issue">Different issue</option><option value="filter">Lost filter</option></select></label></header>
+<nav><div><h1 id="heading"></h1><p id="detail"></p></div><div class="tools" id="tools"></div></nav>
+<section id="stage" aria-label="Archive content"></section>
+<footer><span>LOCAL RESEARCH FIXTURE &nbsp; / &nbsp; SYNTHETIC RECORDS</span><span id="status" role="status">Opening</span></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const root = '#results?topic=tides&page=2';
+const scans = {
+  A12: ['01011010','01010101','Blue pier closes early','Blue Pier','06 May 1908'],
+  A13: ['10100101','10101010','Eastward current eases','East Jetty','06 May 1908'],
+  B12: ['00111100','11001100','Lantern quay reopens','Lantern Quay','13 May 1908'],
+  B13: ['11000011','00110011','Outer shoal emerges','Outer Shoal','13 May 1908']
+};
+// The accession strip and the tide plot are printed in ONE image. There is
+// no identifier overlay that can silently change while the scan stays old.
+function sheet(key) {
+  const [stamp, chart, headline, station, date] = scans[key];
+  let marks = '';
+  for (let i=0; i<8; i++) {
+    if (stamp[i]==='1') marks += '<rect x="'+(600+i*24)+'" y="38" width="16" height="24"/>';
+    const top = chart[i]==='1' ? 136+(i*7)%39 : 213+(i%4)*6;
+    marks += '<rect x="'+(472+i*40)+'" y="'+top+'" width="24" height="'+(270-top)+'"/>';
+    marks += '<text x="'+(484+i*40)+'" y="292" text-anchor="middle" font-size="13">'+(6+i*2)+'</text>';
+  }
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="832" height="376" viewBox="0 0 832 376">'+
+    '<rect width="832" height="376" fill="#f6efdc"/><g fill="#193740" font-family="Georgia,serif">'+
+    '<text x="36" y="61" font-size="40" font-weight="bold">The Harbour Bulletin</text>'+
+    '<path d="M36 80H796 M36 312H796" stroke="#193740" stroke-width="2"/>'+
+    '<text x="36" y="119" font-size="17">'+date+'   /   Issue '+key[0]+'</text>'+
+    '<text x="36" y="177" font-size="30">'+headline+'</text>'+
+    '<text x="36" y="219" font-size="19">The tide board at '+station+'</text>'+
+    '<text x="36" y="246" font-size="19">records eight readings before dusk.</text>'+
+    '<text x="36" y="273" font-size="19">The evening launch returns at six.</text>'+
+    '<text x="472" y="115" font-size="17">TIDE HEIGHT BY HOUR</text>'+marks+
+    '<text x="36" y="347" font-size="16">Harbour series / '+station+'</text>'+
+    '<text x="682" y="347" font-size="16">Sheet '+key+'</text></g></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+const stage=$('stage'), tools=$('tools'), fault=$('fault');
+const doc = document.documentElement.dataset;
+doc.session = Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+let sequence=0, pops=0;
+function ready(n) {
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if (n!==sequence) return;
+    doc.ready='yes'; $('status').textContent='READY';
+    for (const b of document.querySelectorAll('button')) b.disabled=false;
+  }));
+}
+function go(key) {
+  if (doc.ready!=='yes') return;
+  history.pushState({key:key},'', '#issue/'+key[0]+'/'+key.slice(1));
+  render(key);
+}
+function render(key) {
+  const n=++sequence;
+  doc.sequence=String(n); doc.pops=String(pops); doc.ready='no';
+  $('status').textContent='LOADING'; tools.textContent='';
+  for (const b of document.querySelectorAll('button')) b.disabled=true;
+  if (key==='results') {
+    const lost=fault.value==='filter' && pops>0;
+    $('heading').textContent='Results page 2';
+    $('detail').textContent='Harbour series / May 1908';
+    stage.innerHTML='<span id="topic" class="tag'+(lost?' all':'')+'">'+(lost?'All subjects':'Tides')+'</span><span id="page" class="tag">PAGE 2</span>'+
+      '<article class="row"><div><h2>The Harbour Bulletin</h2><p>06 May 1908 · Issue A · Tides</p></div><button disabled id="open-a">Open issue A</button></article>'+
+      '<article class="row b"><div><h2>The Harbour Bulletin</h2><p>13 May 1908 · Issue B · Tides</p></div><button disabled id="open-b">Open issue B</button></article>';
+    $('open-a').onclick=()=>go('A12'); $('open-b').onclick=()=>go('B12');
+    ready(n); return;
+  }
+  if (!Object.hasOwn(scans,key)) { $('status').textContent='UNKNOWN RECORD'; return; }
+  fault.disabled=true;
+  $('heading').textContent='Issue '+key[0]+' / scan '+key.slice(1);
+  $('detail').textContent='The Harbour Bulletin / '+scans[key][4];
+  const b=document.createElement('button');
+  b.disabled=true; b.id=key.endsWith('12')?'next':'previous';
+  b.textContent=b.id==='next'?'Next scan':'Previous scan';
+  b.onclick=()=>go(key[0]+(b.id==='next'?'13':'12')); tools.appendChild(b);
+  const actual = key==='B13' ? ({stale:'B12',issue:'A13'}[fault.value]||key) : key;
+  // Leave the old image visible while the URL and text have already changed.
+  const img=new Image();
+  img.alt='Newspaper scan'; img.width=832; img.height=376;
+  img.onerror=()=>{if (n===sequence) $('status').textContent='IMAGE ERROR'};
+  img.onload=()=>setTimeout(()=>{
+    if (n!==sequence) return;
+    stage.textContent=''; stage.appendChild(img); ready(n);
+  },60);
+  img.src=sheet(actual);
+}
+window.addEventListener('popstate', e=>{
+  pops++; render(e.state && e.state.key);
+});
+history.replaceState({key:'results'},'',root);
+render('results');
+</script>
+</html>

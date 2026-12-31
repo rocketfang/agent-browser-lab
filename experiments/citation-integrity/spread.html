@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tideworks | Two folios, one canvas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edece5;color:#193740;font:15px Arial,sans-serif}
+main{position:absolute;top:50%;left:50%;width:640px;height:320px;transform:translate(-50%,-50%)}
+header,footer{position:absolute;width:100%;display:flex;align-items:center;justify-content:space-between}
+header{bottom:100%;height:70px}footer{top:100%;height:72px}
+h1{margin:0 0 4px;font:24px Georgia,serif}small{font-size:12px;letter-spacing:1px}
+select,button{color:#193740;background:#fffcf3;font:14px Arial,sans-serif;border:1px solid #879991;border-radius:4px;padding:9px}
+button{font-weight:bold;cursor:pointer}button[aria-pressed=true]{background:#174e50;color:white}
+button:focus-visible,select:focus-visible{outline:3px solid #a74727;outline-offset:2px}
+svg{display:block;overflow:hidden;box-shadow:0 3px 12px #19374029}
+#cover{position:absolute;inset:0;background:#b6c6c2}
+#status{font-size:12px;font-weight:bold}
+</style>
+<main>
+<header><div><h1>Tideworks / Harbour ledger VII</h1><small>FICTIONAL SPREAD &nbsp; · &nbsp; TWO FOLIOS</small></div>
+<label>Fixture <select id="fault">
+<option value="clean">Control</option><option value="zoom">Stale zoom</option>
+<option value="pan">Stale pan</option><option value="swap">Swapped folios</option>
+<option value="cover">Covered crop</option>
+</select></label></header>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" id="spread" viewBox="0 0 1600 800"
+     role="img" aria-label="Two fictional folios from one harbour ledger">
+<rect width="1600" height="800" fill="#eadfc8"/>
+<rect x="796" width="8" height="800" fill="#997553"/>
+<g id="leaves" fill="#193740" font-family="Georgia,serif"></g>
+</svg>
+<div id="cover" hidden></div>
+<footer><div><button id="whole">Full spread</button> <button id="left">42v · 116</button>
+<button id="right">43r · 117</button></div><output id="status"></output></footer>
+</main>
+<script type="application/json" id="manifest">
+{"id":"https://tideworks.invalid/manifest/ledger-vii","type":"Manifest","items":[
+ {"id":"https://tideworks.invalid/canvas/gull","type":"Canvas","width":1600,"height":800,
+ "items":[{"id":"https://tideworks.invalid/paint/page","type":"AnnotationPage","items":[
+ {"id":"https://tideworks.invalid/paint/spread","type":"Annotation","motivation":"painting",
+ "body":{"id":"https://tideworks.invalid/image/gull","type":"Image","format":"image/svg+xml","width":1600,"height":800},
+ "target":"https://tideworks.invalid/canvas/gull"}]}]}]}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const d=document.documentElement.dataset;
+const manifest=JSON.parse($('manifest').textContent);
+const canvas=manifest.items[0];
+d.session=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+d.manifest=manifest.id; d.canvas=canvas.id; d.image=canvas.items[0].items[0].body.id;
+const views={whole:[0,0,1600,800],left:[80,240,640,320],right:[880,240,640,320]};
+const records=[
+ ['42v','116','Lantern Quay','Three bell floats','10010110','00111100'],
+ ['43r','117','Outer Shoal','Six tide gauges','01101001','11000011']
+];
+function leaf(x, [folio,entry,station,cargo,tag,bars]){
+  // Both codes and their fiducials live on the leaf within the same SVG.
+  let marks='';
+  for (let i=0;i<8;i++){
+    if (tag[i]==='1') marks+='<rect x="'+(270+i*40)+'" y="54" width="28" height="28"/>';
+    if (bars[i]==='1') marks+='<rect x="'+(270+i*40)+'" y="238" width="28" height="28"/>';
+  }
+  return '<g transform="translate('+x+' 240)">'+
+    '<text x="0" y="-95" font-size="43">Harbour ledger / VII</text>'+
+    '<text x="0" y="-48" font-size="24">Folio '+folio+' · Spring register</text>'+
+    '<rect width="640" height="320" fill="#f6efdc"/>'+
+    '<rect x="8" y="8" width="24" height="24" fill="#167568"/>'+
+    '<rect x="608" y="8" width="24" height="24" fill="#a74727"/>'+
+    '<rect x="8" y="288" width="24" height="24" fill="#a74727"/>'+
+    '<rect x="608" y="288" width="24" height="24" fill="#167568"/>'+
+    '<text x="45" y="79" font-size="31">Folio '+folio+'</text>'+
+    '<path d="M44 108H596 M44 212H596" stroke="#193740" stroke-width="2"/>'+
+    '<text x="45" y="155" font-size="30" font-weight="bold">'+station+'</text>'+
+    '<text x="45" y="190" font-size="21">'+cargo+' recorded at low water.</text>'+
+    '<text x="45" y="263" font-size="31">Entry '+entry+'</text>'+marks+
+    '<text x="0" y="415" font-size="23">TIDEWORKS / FICTIONAL REGISTER</text></g>';
+}
+let current='whole', epoch=0;
+function show(key) {
+  current=key;
+  const fault=$('fault').value, n=++epoch;
+  const actual=(fault==='zoom' && key==='left')?'whole':(fault==='pan' && key==='right')?'left':key;
+  d.ready='no';
+  d.target=canvas.id+'#xywh=pixel:'+views[key].join(',');
+  $('status').textContent=views[key].join(', ');
+  $('cover').hidden=!(fault==='cover' && key==='right');
+  $('leaves').innerHTML=leaf(80,records[Number(fault==='swap')])+leaf(880,records[Number(fault!=='swap')]);
+  $('spread').setAttribute('viewBox',views[actual].join(' '));
+  for(const name of Object.keys(views)) $(name).setAttribute('aria-pressed',String(key===name));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(n===epoch)d.ready='yes'}));
+}
+for(const name of Object.keys(views)) $(name).onclick=()=>show(name);
+$('fault').onchange=()=>show(current);
+show('whole');
+</script>
+</html>
