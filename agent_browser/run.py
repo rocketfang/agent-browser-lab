@@ -50,7 +50,7 @@ def validate(plan):
 
 
 @contextmanager
-def example():
+def example(*, posts=None):
     """Serve an actual in-memory save and read-back endpoint, scoped to this run."""
     page = Path(__file__).with_name("example.html").read_bytes()
     ledger = {}
@@ -76,6 +76,8 @@ def example():
                 self.send_error(404)
 
         def do_POST(self):
+            if posts is not None:
+                posts.append("received")
             if self.path != "/state" or self.headers.get("Content-Length") != "10":
                 self.send_error(400)
                 return
@@ -84,6 +86,8 @@ def example():
                 self.send_error(409)
                 return
             ledger["record"] = name
+            if posts is not None:
+                posts.append("saved")
             self.reply(b"OK")
 
         def log_message(self, *args):
@@ -152,27 +156,39 @@ def visual(a, b, max_delta, allowance):
         return {"pixels": changed, "fraction": fraction, "pass": fraction <= allowance}
 
 
-def execute(browser, plan, out, engine, ledger=None):
+def execute(browser, plan, out, engine, ledger=None, *, timeline=None):
     validate(plan)
     images = {}
     steps = []
     start = time.perf_counter()
+    if timeline is not None:
+        timeline["navigation"] = start
     browser.goto(plan["url"])
     if browser.evaluate("[innerWidth,innerHeight]") != list(SIZE):
         raise RuntimeError("Viewport mismatch")
     for i, step in enumerate(plan["steps"], 1):
+        if timeline is not None:
+            timeline[f"step:{i}"] = time.perf_counter()
         if "expect" in step:
             value = locate(browser, step["expect"], step["text"])
             steps.append({"step": i, "text": value})
         elif "click" in step:
             selector = step["click"]
-            browser.click(selector, locate(browser, selector))
+            point = locate(browser, selector)
+            if timeline is not None:
+                timeline[f"dispatch:{i}"] = time.perf_counter()
+            browser.click(selector, point)
             steps.append({"step": i, "click": selector})
         else:
             images[str(i)] = browser.screenshot()
+    if timeline is not None:
+        timeline["ledger"] = time.perf_counter()
     if ledger is not None and ledger != {"record": b"River Bend"}:
         raise RuntimeError("Server record does not match")
-    elapsed = (time.perf_counter() - start) * 1000
+    end = time.perf_counter()
+    if timeline is not None:
+        timeline["done"] = end
+    elapsed = (end - start) * 1000
     for step, img in images.items():
         with Image.open(BytesIO(img)) as decoded:
             decoded.load()
